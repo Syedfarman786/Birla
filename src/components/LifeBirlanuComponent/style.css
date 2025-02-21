@@ -1,0 +1,311 @@
+.AboutUsPageMainProfileSec .slider-left-btn {
+  top: 25%;
+  left: 25%;
+}
+.AboutUsPageMainProfileSec .slider-right-btn {
+  top: 25%;
+  right: 25%;
+}
+#home-our-solution-sec .main-heading {
+  margin-bottom: 0;
+}
+.AboutUsPageMainProfileSec {
+  margin-bottom: 5%;
+}
+.tab-heading-slides {
+  width: 100%;
+}
+.company-tab-heading a i.rotate {
+  transform: rotate(180deg);
+}
+.company-tab-heading.for-mobile .tab-heading-slides {
+  background: #fff;
+}
+.company-tab-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.company-tab-heading a {
+  font-size: var(--font-26px);
+  color: #363636;
+  font-family: var(--Avenir-Regular);
+  padding: 16px 33px;
+  background: transparent;
+  border-left: 1px solid #f2f2f2;
+  border-right: 1px solid #f2f2f2;
+  width: auto;
+  text-align: center;
+}
+.company-tab-heading a:last-child {
+  border-right: 0;
+}
+.company-tab-heading a:first-child {
+  border-left: 0;
+}
+.company-tab-heading a.active {
+  background: #a59186;
+  border-color: #a59186;
+  color: #fff;
+  padding: 16px 43px;
+}
+.componay-profile-sec h3 {
+  margin-bottom: 4%;
+  text-align: center;
+}
+.company-content-slides {
+  padding: 3% 2%;
+  background: #ece9e4;
+}
+.company-content-img-slides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3%;
+}
+.company-content-slides-main {
+  display: none;
+}
+.company-content-slides-main.active {
+  display: block;
+}
+.company-tab-heading a.active svg {
+  fill: #fff;
+  stroke: #fff;
+}
+.company-tab-heading a svg {
+  margin-left: 20px;
+}
+.our-solution-sec .slick-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.our-solution-sec .slick-slide {
+  transform: scale(0.6, 0.6);
+  transition: all .5s linear;
+}
+.our-solution-sec .slick-active.slick-current {
+  transform: scale(1.2);
+}
+
+.EmployeeSpeak  .slider-right-btn {
+  right: -3%;
+  top:42%;
+}
+.EmployeeSpeak .slider-left-btn {
+  left: -3%;
+  top: 42%;
+}
+.AboutWhoWeAreSec .slick-track {
+  padding-bottom: 2%;
+}
+.OurPurposeSec .main-heading {
+  margin-bottom: 30px;
+}
+.solution-slider-mode-slider .next-icon {
+  right: -5%;
+}
+.our-solution-sec .main-heading {
+  margin-bottom: 3%;
+}
+
+.about-page-center-mode-slider-sec .our-solution-card {
+  background: unset;
+  box-shadow: unset;
+  padding: 20px;
+  background: #f9f9f9;
+  box-shadow: 3px 18px 19px -14px #c3c3c3;
+}
+.about-page-center-mode-slider-sec .our-solution-card h6 {
+  text-align: center;
+}
+.about-page-center-mode-slider-sec .our-solution-card p {
+  text-align: center;
+  margin-top: 9%;
+  font-size: var(--font-18px);
+  color: #6d6d6d;
+}
+.EmployeeSpeak .slick-track {
+  padding:2% 0 5%;
+}
+.about-page-center-mode-slider-sec
+  .slick-slide.slick-current.slick-active.slick-center
+  p {
+  min-height: auto;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 991px) {
+  .company-tab-heading {
+    row-gap: 12px;
+  }
+  .company-tab-heading a {
+    width: calc(100% / 3);
+  }
+  .company-tab-heading a.active {
+    padding: 16px 10px;
+  }
+  .AboutWhoWeAreSec {
+    margin-top: 8%;
+  }
+  .our-solution-sec .main-heading {
+    margin-bottom: 36px;
+  }
+  .EmployeeSpeak .slick-slider{
+    width: 88%;
+    margin: auto;
+  }
+  .EmployeeSpeak .slider-left-btn{
+    left: -11%;
+  }
+  .EmployeeSpeak .slider-right-btn{
+    right: -11%;
+  }
+}
+
+@media (max-width: 767.99px) {
+  .AboutUsPageMainProfileSec .company-content-slides-main .slider-right-btn {
+    right: -11px;
+    top: 60%;
+  }
+  .AboutUsPageMainProfileSec .company-content-slides-main .slider-left-btn {
+    left: -11px;
+    top: 60%;
+  }
+  #tab3 .slider-left-btn {
+    top: 55%;
+  }
+  .AboutUsPageMainProfileSec #tab3 .slider-right-btn {
+    top: 55%;
+  }
+  .AboutUsPageMainProfileSec .company-content-slides-main {
+    width: 74%;
+    margin: auto;
+  }
+  .AboutUsPageMainProfileSec .company-tab-heading.for-mobile {
+    width: 82%;
+    margin: 14px auto 0;
+  }
+  .AboutWhoWeAreSec .slick-track {
+    padding-bottom: 0 !important;
+  }
+  .componay-profile-sec h3 {
+    margin-bottom: 0;
+    margin-bottom: 6px;
+  }
+  .about-page-center-mode-slider-sec.charminar-slider-sec.latest-project-sec
+    .slick-track {
+    padding-bottom: 3%;
+  }
+  .company-content-slides-main.LeaderShip .newsroom-left-mobile-prev-icon {
+    left: -42px;
+  }
+  .about-page-center-mode-slider-sec .solution-slider-mode-slider {
+    width: 90%;
+    margin: auto;
+  }
+  .about-page-center-mode-slider-sec .prev-icon {
+    left: -6%;
+  }
+  .about-page-center-mode-slider-sec .next-icon {
+    right: -12%;
+  }
+  .AboutUsPageMainProfileSec {
+    margin: 10% 0 10%!important;
+    padding: 8% 0 10% !important;
+  }
+  .AboutUsPageMainProfileSec .newsroom-right-mobile-prev-icon {
+    right: -42px !important;
+  }
+  .our-solution-sec .NewsRoomNav .newsroom-left-mobile-prev-icon {
+    left: -42px;
+  }
+  .our-solution-sec .NewsRoomNav .newsroom-right-mobile-prev-icon {
+    right: -42px;
+  }
+  .mobile-dropdown-for-tab {
+    display: block;
+  }
+  .company-tab-heading a.active {
+    display: block !important;
+  }
+  .company-tab-heading a.active i {
+    color: #fff;
+    opacity: 1;
+    visibility: visible;
+  }
+  .company-tab-heading a i {
+    margin-left: 12px;
+    color: #717171;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .company-tab-heading {
+    flex-direction: column;
+  }
+  .for-desktop {
+    display: none;
+  }
+  .for-mobile {
+    display: block;
+  }
+  .componay-profile-sec.company-sec-for-desktop .container_ {
+    margin: 0 auto 0;
+    width: 90%;
+  }
+  .second-tab-mobile-main {
+    width: 100% !important;
+  }
+  .componay-profile-sec .red-profile-sec {
+    position: unset;
+  }
+  .company-tab-heading.for-mobile .tab-icon-for-slides {
+    display: block;
+  }
+  .componay-profile-sec {
+    margin: 2% 0;
+    background: #ece9e4;
+    padding-top: 23px;
+  }
+  .company-tab-heading a {
+    padding: 11px 6px;
+    width: 100%;
+    border-left: 1px solid transparent;
+    border-right: 1px solid transparent;
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .solution-slider-mode-slider .slick-current.slick-active .our-solution-card {
+    background: #fff;
+    width: 82%;
+  }
+  .our-solution-sec .main-heading {
+    margin-bottom: 24px;
+  }
+  .company-sec-for-mobile .company-content-slides {
+    padding: 5% 4% 4%;
+  }
+  .about-page-center-mode-slider-sec
+    .slick-slide.slick-current.slick-active.slick-center
+    p {
+    padding-bottom: 3%;
+  }
+  .componay-profile-sec .red-profile-sec p {
+    font-size: 12px;
+    min-height: 180px;
+  }
+  .componay-profile-sec .red-profile-sec h6 {
+    margin-top: 8px;
+  }
+  .componay-profile-sec {
+    padding: 11% 0;
+    background: #ece9e4;
+  }
+  .componay-profile-sec .red-profile-sec {
+    left: 28%;
+  }
+}

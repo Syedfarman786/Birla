@@ -1,0 +1,83 @@
+export interface LifeBanner {
+    description : string,
+    desktopBannerImage : string,
+    mobileBannerImage : string,
+    status : number,
+    title : string,
+}
+
+export interface Employees{
+    title : string,
+    video : string
+}
+
+export interface LifeEmployees {
+    buttonLink : string,
+    buttonName : string,
+    employees : Employees[],
+    heading : string,
+    status : number,
+}
+
+export interface LifeInsight{
+    title : string,
+    image : string,
+    description : string
+}
+
+export interface LifeFoundation {
+    heading : string,
+    insight : LifeInsight[],
+    status : number
+}
+
+export interface LifeValues {
+    description : string,
+    image : string, 
+    title : string
+}
+
+export interface LifeBenefits {
+    heading : string,
+    image : string,
+    title : string,
+    values : LifeValues[],
+}
+
+export interface LifeCulture {
+    heading : string,
+    image : string,
+    title : string,
+    values : LifeValues[],
+}
+
+export interface LifeDiversity {
+    heading : string,
+    image : string,
+    title : string,
+    values : LifeValues[],
+}
+
+export interface LifeLeadership {
+    heading : string,
+    image : string,
+    title : string,
+    values : LifeValues[],
+}
+
+export interface PeopleAtBirlaNu {
+    benefits : LifeBenefits,
+    culture : LifeCulture,
+    diversity : LifeDiversity,
+    leadership : LifeLeadership,
+    heading : string,
+    status : number,
+    title : string
+}
+
+export interface LifeBirlaNu {
+    banner : LifeBanner,
+    employees : LifeEmployees
+    foundation : LifeFoundation,
+    peopleAtBirulaNu : PeopleAtBirlaNu
+}

@@ -1,0 +1,553 @@
+/*category banner*/
+.roofing-solution-banner .banner-slide-content{
+    width: 80%!important;
+}
+.slick-track{
+  display:flex;
+}
+ .roofing-solution-banner h1 {
+    color: #fff;
+    text-align: center;
+    font-size: var(--font-80px);
+  }
+  .roofing-solution-banner p {
+    text-align: center;
+    font-size: var(--font-30px);
+  }
+  .roofing-banner-logo {
+    position: absolute;
+    top: 7%;
+    right: 5%;
+    width: 12%;
+  }
+  .roofing-banner-logo img {
+    width: 100%;
+  }
+  .home-banner-slide {
+    position: relative;
+  }
+  .home-banner-slide p{
+    color: #fff;
+  }
+  .banner-slide-content{
+    width: 69%;
+    left: 50%;
+    transform: translate(-50%, 0%);
+  }
+  .roofing-solution-banner .slider-left-btn{
+    border:1px solid #fff;
+  }
+  .roofing-solution-banner .slider-left-btn svg{
+    fill: #fff;
+    stroke: #fff;
+  }
+  .roofing-solution-banner .slider-right-btn{
+    border:1px solid #fff;
+  }
+  .roofing-solution-banner .slider-right-btn svg{
+    fill: #fff;
+    stroke: #fff;
+  }
+  
+  /*category pagination*/
+  .pagination-content {
+    font-size: var(--font-21px);
+    color: #333333;
+    text-align: center;
+    margin: 3% 0 2%;
+  }
+  .roofing-page-pagination {
+    margin: 2% 0 1.5%;
+  }
+  
+  /*charminar latest sec*/
+  .latest-project-sec .slick-track {
+    padding: bottom 0;
+  }
+  .latest-project-sec .slick-slide {
+    margin: 0 28px;
+  }
+  
+  /*charminar slider sec*/
+  .CategoryPageCharminarSlider .main-heading{
+    margin-bottom:25px;
+  }
+  .charminar-slider-sec .slick-slide {
+    margin: 0 15px;
+  }
+  .charminar-slider-sec .slick-slide img {
+    width: 100%;
+  }
+  .charminar-slider-sec .our-solution-card h3 {
+    color: #464646;
+    font-size: var(--font-26px);
+    font-family: var(--AvenirLTStd-Heavy);
+    text-align: left;
+    margin-top: 5%;
+    min-height: 50px;
+  }
+  .charminar-slider-sec .our-solution-card p {
+    color: #333333;
+    font-size: var(--font-16px);
+    font-family: var(--Avenir-Regular);
+    text-align: left;
+    margin: 9px 0 16px;
+  }
+  .charminar-slider-sec .our-solution-card a {
+    border: 1px solid var(--red-color);
+    color: var(--red-color);
+    font-family: var(--AvenirLTStd-Heavy);
+  }
+  .charminar-slider-sec .our-solution-sec {
+    padding-top: 0 !important;
+  }
+  /*subcategory css*/
+  .subCategoryListing .our-solution-card {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  /*charminar-promise-sec*/
+  .CategoryPageCharminarSlider .slider-left-btn{
+    left:-2%;
+  }
+  .CategoryPageCharminarSlider .slick-track{
+    display: flex;
+  }
+  .CategoryPageCharminarSlider .slider-right-btn{
+    right:2%;
+  }
+  .charminar-promise-sec{
+    margin:5% 0;
+  }
+  .charminar-promise-sec .customer-slider {
+    width: 50%;
+    margin: auto;
+  }
+  .charminar-content-sec {
+    width: 80%;
+    margin: auto;
+  }
+  .charminar-promise-sec .charminar-content-sec h3 {
+    margin-bottom: 0.8%;
+  }
+  .charminar-content-sec p {
+    text-align: center;
+    margin-bottom: 3%;
+    font-size: var(--font-21px);
+    color: #6d6d6d;
+    font-family: var(--Avenir-Regular);
+  }
+  
+  /*advantage sec*/
+  .advantage-sec .state-sec-inner {
+    gap: 10%;
+    display: flex;
+  }
+  .advantage-sec .state-sec-inner > div {
+    column-gap: 3%;
+    text-align: left;
+    display: flex;
+  }
+  .advantage-sec h3 {
+    margin-bottom: 2%;
+  }
+  .advantage-sec .state-sec-inner span {
+    color: var(--icon-heading-color);
+    font-family: var(--AvenirLTStd-Heavy);
+    font-size: var(--font-26px);
+  }
+  
+  /*latest project sec*/
+  .latest-project-sec{
+    margin:5% 0;
+  }
+  .latest-project-sec .slider-left-btn{
+    left:-4%;
+  }
+  .latest-project-sec .slider-right-btn{
+    right: -4%;
+  }
+  .latest-project-sec.key-clients-sec .our-solution-card {
+    height: unset;
+  }
+  .latest-project-sec.key-clients-sec .our-solution-card img {
+    height: unset;
+  }
+  .latest-project-sec.key-clients-sec {
+    margin-bottom: 5%;
+  }
+  .latest-project-sec .our-solution-card {
+    padding: 0;
+    box-shadow: none;
+    background: unset;
+  }
+  .latest-project-sec .our-solution-card p {
+    text-align: center;
+    color: #464646;
+    font-size: var(--font-26px);
+    margin: 25px 0 0;
+  }
+  .latest-project-sec .main-heading {
+    margin-bottom: 2%;
+  }
+  .roofing-page-customer-sec {
+    margin: 1% 0 6%;
+  }
+  .latest-project-sec.key-clients-sec .slick-slide img {
+    width: 72%;
+  }
+  .key-mobile-sec {
+    gap: 3%;
+  }
+  .key-mobile-sec img {
+    width: 100%;
+  }
+
+  /* customer sec */
+  .customer-sec-main .slider-left-btn{
+    top: 35%;
+    left: -4%;
+  }
+  .customer-sec-main .slider-right-btn{
+    top: 35%;
+    right: -4%;
+  }
+  .customer-slider .slick-slide {
+    margin: 0 20px;
+  }
+  .customer-profile-sec span {
+    width: 90px;
+    height: 90px
+  }
+  .customer-profile-sec h6 {
+    font-size: 20px;
+    text-align: left
+  }
+  .customer-profile-sec p {
+    text-align: left
+  } 
+  .customer-sec-main .main-heading {
+    margin-bottom: 2%
+}
+
+.customer-left-sec>img,.customer-right-sec>img {
+    width: 100%
+}
+
+.customer-sec-main {
+    margin: 5% 0
+}
+
+.customer-profile-sec span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 115px;
+    height: 115px;
+    border-radius: 100%
+}
+
+.customer-profile-sec span img {
+    width: 100%
+}
+.customer-sec-main .slick-track{
+  display:flex;
+}
+.customer-profile-sec {
+    margin-top: 4%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 18px
+}
+
+.customer-profile-sec h6 {
+    color: #363636;
+    font-family: var(--AvenirLTStd-Heavy);
+    line-height: 1.5;
+    font-size: var(--font-32px)
+}
+
+.customer-profile-sec p {
+    color: #818181;
+    font-family: var(--Avenir-Regular);
+    font-size: var(--font-18px)
+}
+
+
+  /*start certificate page css*/
+  .certificate-state-sec .state-sec-inner {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .benefits-sec .state-sec-inner {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 30px;
+  }
+  .benefits-sec .state-sec-inner > div {
+    column-gap: 5%;
+    display: flex;
+    align-items: center;
+  }
+  .certificate-state-sec.benefits-sec p {
+    text-align: left;
+  }
+  .certificate-state-sec.benefits-sec img {
+    width: 36px;
+    margin-bottom: 0;
+    height: 36px;
+  }
+  .certificate-state-sec .main-heading {
+    margin-bottom: 3%;
+  }
+  .benefits-sec .main-heading {
+    margin-bottom: 3%;
+  }
+  .related-products-btn {
+    background: var(--red-color);
+    color: #fff;
+    margin: 0 auto 5%;
+  }
+  
+  /* key section of the category page*/
+  .mobile-key-slides {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  #solution-slider-mode-slider6 {
+    display: none;
+  }
+  /* category page css */
+.CategoryPageCharminarSlider .our-solution-card {
+  background: unset;
+  padding: unset;
+  box-shadow: none;
+}
+.pagination-content {
+  width: 89%;
+  margin: 3% auto 5%;
+}
+.CategoryPageCharminarSlider .our-solution-card h3 {
+  min-height: unset;
+}
+.CategoryPageCharminarSlider .slick-slide {
+  margin: 0 0 0 50px;
+}
+#solution-slider-mode-slider3 {
+  width: 96%;
+  margin-left: auto;
+}
+.charminar-promise-sec .main-heading span {
+  text-transform: capitalize;
+}
+/*start sub category page*/
+.productListings .our-solution-card {
+  padding: 32px 32px 48px 32px;
+}
+.productListings .our-solution-card img {
+  width: 100%;
+}
+.customer-slider iframe{
+  border-radius:12px;
+}
+.state-sec-main p {
+  color: #535353;
+  font-size: var(--font-21px)
+}
+.PageCharminarSlider .slick-track{
+  display:flex;
+}
+.latest-project-sec .slick-track{
+  display:flex;
+}
+
+
+
+
+/* start media */
+
+@media (max-width:1599px){
+  .customer-profile-sec span {
+    width: 90px;
+    height: 90px
+}
+}
+
+@media (max-width:1199px){
+  /*category page*/
+  #solution-slider-mode-slider3 {
+    width: 100%;
+  }
+  .productDetailSlider {
+    flex-direction: column;
+  }
+  .productDetailSlider .productSlidercontainer {
+    width: 100%;
+    margin-bottom: 6%;
+  }
+  .productDetailSlider .productDetailsMain {
+    width: 100%;
+  }
+}
+
+@media (max-width:991px){
+  #solution-slider-mode-slider3 {
+    width: 78%;
+    margin: auto
+}
+.CategoryPageCharminarSlider .slider-left-btn{
+  left: -11%;
+  top: 28%;
+}
+.CategoryPageCharminarSlider .slider-right-btn{
+  right: -11%;
+  top: 28%;
+}
+.CategoryPageCharminarSlider .slick-slide{
+  margin: 0;
+}
+/*charminar promise sec */
+.charminar-promise-sec .customer-slider {
+  width: 100%;
+}
+.key-clients-sec {
+  margin-bottom: 10%!important;
+}
+.charminar-promise-sec .customer-left-sec {
+  width: 100% !important;
+}
+.key-clients-sec .slick-slide img {
+  width: 40%;
+}
+
+/*category or roofing solution page*/
+.advantage-sec .state-sec-inner {
+  gap: 4%;
+}
+.charminar-promise-sec {
+  margin-top: 8%;
+}
+
+}
+
+@media (max-width:767.99px){
+  .customer-profile-sec span {
+    width: 62px;
+    height: 62px
+  }
+  .customer-profile-sec h6 {
+    font-size: 18px;
+    text-align: left
+  }
+
+  .customer-profile-sec p {
+      text-align: left
+  }
+  .latest-project-sec .slick-track{
+    display:flex;
+  }
+  .latest-project-sec.key-clients-sec .slick-slide img{
+    margin: auto;
+  }
+  .customer-slider iframe {
+    height: 200px;
+  }
+  .latest-project-sec .main-heading {
+    margin-bottom: 5%;
+  }
+  /* catgory page */
+  .roofing-page-customer-sec .customer-sec-inner {
+    width: 90%;
+    margin: auto;
+  }
+  .state-sec-main.advantage-sec {
+    padding: 6% 0 6%;
+  }
+  .roofing-banner-logo {
+    width: 185px;
+    transform: translate(-50%, 0%);
+    right: 0;
+    left: 50%;
+    top: 7%;
+    display: none;
+  }
+  .roofing-banner-logo img {
+    width: 100%;
+  }
+  .roofing-solution-banner {
+    height: 350px !important;
+  }
+  .roofing-solution-banner div{
+    height:100%;
+  }
+  .roofing-solution-banner .slider-left-btn{
+    height: 28px;
+  }
+  .roofing-solution-banner .slider-right-btn{
+    height: 28px;
+  }
+  .roofing-solution-banner .home-banner-slide > img {
+    object-position: center !important;
+  }
+  .pagination-content {
+    margin: 8% 0 9%;
+    width: 100%;
+  }
+  .key-clients-sec .main-heading {
+    margin-bottom: 9%;
+  }
+  .charminar-content-sec {
+    width: 100%;
+  }
+  .charminar-slider-sec .our-solution-card h3 {
+    text-align: center;
+  }
+  .charminar-slider-sec .our-solution-card p {
+    text-align: center;
+  }
+  .charminar-slider-sec .our-solution-card a {
+    margin: auto;
+  }
+  .charminar-promise-sec {
+    margin-bottom: 5%;
+  }
+  #solution-slider-mode-slider5{
+    display:none;
+  }
+  #solution-slider-mode-slider6{
+    display:block;
+  }
+  .mobile-key-slides {
+    display: grid!important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px
+  }
+  .charminar-content-sec p {
+    margin-bottom: 8%;
+  }
+  .charminar-promise-sec .charminar-content-sec h3 {
+    margin-bottom: 4%;
+  }
+  .advantage-sec .state-sec-inner {
+    row-gap: 13px;
+    flex-direction: column;
+  }
+  .advantage-sec .state-sec-inner svg {
+    width: 65px;
+  }
+  .advantage-sec {
+    padding: 6% 0 7%;
+  }
+  .latest-project-sec .our-solution-card {
+    height: 250px;
+  }
+  .latest-project-sec .our-solution-card img {
+    height: 100%;
+  }
+  .productListings .our-solution-card {
+    padding: 23px 23px 35px;
+  }
+  .CategoryKeySec .main-heading {
+    margin-bottom: 8% !important;
+  }
+}

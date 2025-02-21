@@ -1,0 +1,89 @@
+export interface InvestorBanner{
+    description : string,
+    desktopBannerImage : string,
+    mobileBannerImage : string,
+    status : number,
+    title : string
+}
+
+export interface ConsolidatedData{
+    image : string,
+    description : string,
+    title : string,
+    hoverImage : string
+}
+
+export interface StandaloneData{
+    image : string,
+    description : string,
+    title : string,
+    hoverImage : string
+}
+
+export interface Consolidated{
+    data : ConsolidatedData[],
+    heading : string,
+    status : string,
+}
+
+export interface Standalone{
+    data : StandaloneData[],
+    heading : string,
+    status : string,
+}
+
+export interface FinancialInfo{
+    consolidated : Consolidated,
+    standalone : Standalone,
+    heading : string,
+    status : number
+}
+
+export interface GovernanceCategory{
+    id : number,
+    title : string,
+}
+
+export interface GovernanceSubSectionData{
+    category : number,
+    categoryTitle : string,
+    id : number,
+    isActive : number,
+    link : string,
+    page : string,
+    title : string
+}
+
+export interface GovernanceData{
+    "Board of Directors & its Committees" : GovernanceSubSectionData[],
+    "Corporate Overview" : GovernanceSubSectionData[],
+    "Disclosures Under Regulation 46" : GovernanceSubSectionData[]
+    "Other Disclosures" : GovernanceSubSectionData[]
+    "Investor Contact" : GovernanceSubSectionData[]
+}
+
+export interface InvestorGovernance{
+    category : GovernanceCategory[],
+    data : GovernanceData,
+    heading : string,
+    status : number
+}
+
+export interface Insight{
+    image : string,
+    link : string,
+    title : string
+}
+
+export interface InvestorInsights{
+    heading : string,
+    status : number,
+    insight : Insight[]
+}
+
+export interface InvestorPageData{
+    banner : InvestorBanner,
+    financialInfo : FinancialInfo,
+    governance : InvestorGovernance,
+    insights : InvestorInsights,
+}

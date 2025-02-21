@@ -1,0 +1,69 @@
+.committee-banner{
+    background:#ECE9E4;
+    position:relative;
+    padding:2% 0;
+}
+.committee-banner h1{
+    color: #515151;
+    font-size: var(--font-40px);
+    text-align: center;
+    line-height:1.2;
+}
+.committe-banner-content{
+    width: 100%;
+    height:100%;
+    display:flex;
+    justify-content: center;
+    align-items:center;
+}
+
+/* quarter sec */
+.QuarterGridCard .main-btn{
+    border:1px solid var(--red-color);
+    color: var(--red-color);
+    margin: auto;
+    padding: 3px 15px;
+    column-gap:14px;
+}
+.QuarterGridCard{
+    padding:20px 3% 28px;
+    box-shadow:2px 1px 13px 4px #F2F2F2;
+    transition: all 0.5s linear;
+}
+.QuarterGridCard svg{
+    transition: all 0.5s linear;
+    fill: var(--red-color);
+    stroke: var(--red-color);
+}
+.QuarterGridCard:hover{
+    background:#917261;
+}
+.QuarterGridCard:hover h6{
+    color:#fff;
+}
+.QuarterGridCard:hover .main-btn{
+    color:#917261;
+    background: #fff;
+    border:1px solid #fff;
+}
+.QuarterGridCard:hover svg{
+    fill: #917261;
+    stroke: #917261;
+}
+.QuarterGridCard h6{
+    font-family:var(--AvenirLTStd-Book);
+    color: #363636;
+    font-size: var(--font-24px);
+}
+
+/* start media */
+
+@media (max-width:600px){
+    .QuarterGridSecInner{
+        display: grid;
+        grid-template-columns:1fr;
+    }
+    .QuarterGridCard .main-btn{
+        padding: 0px 15px;
+    }
+}

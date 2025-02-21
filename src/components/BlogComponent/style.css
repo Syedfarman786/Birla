@@ -1,0 +1,116 @@
+.home-building-sec h3 {
+    color: #fff;
+    font-family: var(--AvenirLTStd-Heavy);
+    font-size: var(--font-38px)
+}
+.home-building-sec p {
+    color: #fff;
+    font-size: var(--font-24px);
+    margin: 20px 0;
+    font-family: var(--AvenirLTStd-Light)
+}
+.home-building-sec .banner-slide-content {
+    width: 49% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+}
+.home-building-sec .main-heading {
+    margin-bottom: 4%;
+    color: #363636;
+    font-family: var(--AvenirLTStd-Black)
+}
+.home-building-sec {
+    margin: 2% 0 5%;
+    height: auto!important
+}
+.home-building-sec .banner-slide-content {
+    padding-left: 3%
+}
+.home-banner-slide{
+    position:relative;
+}
+.main-btn:hover{
+    background-color: var(--red-color);
+    border-color: var(--red-color);
+}
+
+/* start media */
+@media (max-width:991px){
+.blog-page-grid{
+    grid-template-columns:1fr 1fr;
+}
+.home-building-sec .home-banner-slide img {
+    height: 245px
+}
+.home-building-sec .banner-slide-content {
+    position: unset !important;
+    transform: unset !important;
+    width: 100% !important;
+    padding-left: 6% !important;
+    padding-right: 6% !important;
+    margin-top: 8px !important;
+    padding-bottom: 4% !important;
+}
+.home-building-sec h3 {
+    color: #393939;
+    font-size: 24px;
+    text-align: center;
+    margin-top:6%;
+    width:100%;
+}
+.home-building-sec p {
+    color: #6d6d6d;
+    font-size: 16px!important;
+    text-align: center;
+    margin-top: 2%
+}
+.home-building-sec .main-btn {
+    border: 1px solid var(--red-color);
+    color: var(--red-color);
+}
+.home-building-sec .main-btn:hover{
+    color: #fff;
+}
+.home-building-sec .main-btn:hover svg{
+    fill: #fff;
+    stroke: #fff;
+}
+.main-btn {
+    padding: 10px 16px 10px;
+    font-size: 12px;
+}
+}
+@media (max-width:767.99px){
+.blog-page-grid{
+    grid-template-columns:1fr;
+    row-gap:18px;
+}
+.m-20{
+    margin: 2rem 2rem 4rem ;
+}
+#csr-sec .container_{
+    margin: 0;
+}
+.home-building-sec .main-btn {
+    border: 1px solid var(--red-color);
+    color: var(--red-color)
+}
+.home-building-sec .main-btn:hover:before {
+    background: #fff
+}
+.home-building-sec .main-btn:before {
+    background: var(--red-color)
+}
+.home-building-sec .main-btn svg {
+    fill: var(--red-color);
+    stroke: var(--red-color);
+    width:12px;
+    margin-bottom: 4px;
+}
+#csr-sec .banner-slide-content .home-banner-btn-main{
+    margin: auto;
+}
+.home-building-sec{
+    margin: 12% 0;
+}
+}

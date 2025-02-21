@@ -1,0 +1,228 @@
+/* csr page css start */
+
+/* banner */
+.banner-slide-content{
+  width: 80%!important;
+}
+.banner-slide-content p{
+  color: #fff;
+  text-align: center;
+  font-size: var(--font-30px);
+}
+
+
+/*direct beneficiar sec*/
+.direct-sec {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3%;
+  }
+  .direct-sec h3 {
+    font-size: var(--font-40px);
+    color: #917261;
+    font-family: var(--AvenirLTStd-Black);
+  }
+  .direct-sec p {
+    font-size: var(--font-30px);
+    color: #333333;
+    font-family: var(--Avenir-Regular);
+  }
+  .direct-sec > div {
+    display: flex;
+    align-items: center;
+    column-gap: 5%;
+    background: #f5f2ee;
+    padding: 5%;
+  }
+  .direct-sec > div img {
+    width: 100px;
+  }
+  .ProductDetailBenefitSec .state-sec-inner p {
+    color: #363636;
+    font-size: var(--font-26px);
+    font-family: var(--Avenir-Regular);
+  }
+  .benefiar-sec .mobile-right-sec p{
+    margin-bottom:20px;
+    font-size: var(--font-21px);
+  }
+  .benefiar-sec .mobile-medical-sec{
+    grid-template-columns: 60% 1fr;
+  }
+  .benefiar-sec .direct-sec-right {
+    background: #f9f9f9;
+  }
+  .benefiar-sec {
+    margin: 3% 0 5%;
+  }
+  .beneficiar-content p {
+    color: #6d6d6d;
+    font-family: var(--Avenir-Regular);
+    font-size: var(--font-24px);
+    margin-bottom: 22px;
+  }
+  .beneficiar-content {
+    margin-top: 4%;
+  }
+  
+  /* health and wealth sec */
+  .mobile-medical-sec {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    gap: 3%;
+    padding-top: 0;
+  }
+  .health-and-well-sec.education-sec .mobile-medical-sec{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mobile-left-sec{
+    padding:20px;
+  }
+  .health-and-well-sec-main-sec .mobile-left-sec{
+    background: #f9f9f9;
+    box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+  }
+  .mobile-left-sec img {
+    width: 100%;
+  }
+  .mobile-right-sec {
+    padding-top: 2.5%;
+  }
+  .mobile-right-sec img {
+    width: 100%;
+  }
+  .mobile-medical-sec > div h2 {
+    font-size: var(--font-36px);
+    color: #3a3a3a;
+    font-family: var(--AvenirLTStd-Black);
+  }
+  .mobile-number-sec h3 {
+    font-family: var(--AvenirLTStd-Black);
+    font-size: var(--font-80px);
+    color: #f06162;
+  }
+  .mobile-medical-sec p {
+    font-size: var(--font-22px);
+    color: #656565;
+    font-family: var(--Avenir-Regular);
+  }
+  .mobile-number-sec p{
+    font-size: var(--font-24px);
+  }
+  .mobile-number-sec {
+    margin: 1.8% 0 3%;
+  }
+  .health-and-well-sec .main-heading {
+    margin-bottom: 3%;
+  }
+  .health-and-well-sec {
+    margin-bottom: 5%;
+  }
+  .mobile-number-main-sec {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .mobile-medical-main-sec {
+    display: flex;
+    flex-direction: column;
+    row-gap: 80px;
+  }
+  .mobile-medical-main-sec .mobile-medical-sec:nth-child(2) {
+    text-align: right;
+  }
+  /* education sec */
+  .education-sec .health-right-content-sec p{
+    text-align: center;
+  }
+  .education-sec .mobile-medical-sec > div {
+    padding: 0;
+  }
+  .education-sec .mobile-left-img-sec{
+    height: 450px;
+    box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+    padding: 20px;
+    background: #f9f9f9;
+  }
+  .education-sec .mobile-right-img-sec{
+    height: 450px;
+    box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+    padding: 20px;
+    background: #f9f9f9;
+  }
+  .education-sec .mobile-medical-sec > div img {
+    width: 100%;
+    height:100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .education-sec .mobile-number-main-sec {
+    justify-content: center;
+    align-items: center;
+  }
+  .education-sec .mobile-medical-sec > div h2 {
+    color: #3A3A3A;
+    text-align: center;
+  }
+  .education-sec .mobile-number-sec h3 {
+    color:#F06162;
+    text-align: center;
+  }
+
+  /* csr page css end */
+
+  /* start media */
+  @media (max-width:991px){
+    .health-and-well-sec.education-sec{
+      margin: 13% 5%;
+    }
+    .health-and-well-sec.education-sec .mobile-medical-sec{
+      grid-template-columns: 1fr;
+    }
+    .about-us-banner h1 {
+      font-size:24px!important;
+    }
+    .benefiar-sec .mobile-medical-sec{
+      grid-template-columns:1fr;
+      row-gap:0;
+    }
+    .mobile-medical-sec{
+      grid-template-columns:1fr;
+    }
+    .direct-sec{
+      display: grid;
+      grid-template-columns:1fr;
+    }
+    .direct-sec p{
+      font-size:22px;
+    }
+    .direct-sec > div img{
+      width:62px;
+    }
+    .beneficiar-content p{
+      text-align: center;
+    }
+    .mobile-medical-sec > div h2{
+      text-align: center;
+    }
+    .mobile-number-main-sec{
+      justify-content: center;
+    }
+    .health-and-well-sec .mobile-number-sec p{
+      font-size:22px;
+    }
+    .mobile-number-sec h3{
+      font-size:55px;
+      text-align: center;
+    }
+    .mobile-medical-sec > div p{
+      text-align: center;
+    }
+    .education-sec {
+      margin:13% 0 0;
+    }
+    .education-sec .mobile-medical-sec > div img{
+      height:390px;
+    }
+  }

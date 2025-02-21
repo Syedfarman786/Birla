@@ -1,0 +1,84 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import AboutBanner from "../../components/AboutComponent/AboutBanner";
+import AboutPagePagination from "../../components/AboutComponent/AboutPagePagination";
+import NewsroomTabSection from "../../components/NewsroomComponent/NewsroomTabSection";
+import { NewroomCMS, NewsroomNews } from "@/services/types/newroomPageType";
+import { PageService } from "@/services/api/endpoints/pageService";
+import "../../components/NewsroomComponent/style.css";
+
+
+const NewsroomPage = () => {
+
+    const [newsroomCMSData, setNewsroomCMSData] = useState<NewroomCMS | null>(null);
+    const [newsroomNewsData, setNewsroomNewsData] = useState<NewsroomNews | null>(null);
+    const [currentPage, setCurrentPage] = useState<number>(1);
+
+    useEffect(() => {
+        getNewsroomCMSData();
+    }, [])
+
+    useEffect(() => {
+        getNewsroomNews(currentPage);
+    }, [currentPage])
+
+    const getNewsroomCMSData = async () => {
+        const response = await PageService.getPageContent<NewroomCMS>("/newsroom");
+        console.log(response, "------------response");
+        setNewsroomCMSData(response);
+    }
+
+    const getNewsroomNews = async (page: number) => {
+        console.log(page, "------------page")
+        const response = await PageService.getPageContent<NewsroomNews>(`newsroom/news?page=${page}`);
+        console.log(response, "--------getNewsroomNews");
+        setNewsroomNewsData(response)
+    }
+
+    const handlePrevious = () => {
+        if (currentPage > 1) {
+            setCurrentPage(currentPage - 1);
+            console.log("trigerred from previouse...")
+        };
+    };
+
+    const handleNext = () => {
+        if (currentPage < (newsroomNewsData?.pagination.lastPage || 1)) {
+            setCurrentPage(currentPage + 1);
+            console.log("trigerred from next...")
+        }
+    };
+
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+        console.log("trigerred from page change...")
+    };
+
+    const breadcrumbData = [
+        { label: "Home", },
+        { label: "Newsroom", href: "/" }
+    ];
+
+    return (
+        <>
+            <AboutBanner heading={newsroomCMSData?.data.title} description={newsroomCMSData?.data.description} desktopImg={newsroomCMSData?.data.desktopBannerImage} mobileImg={newsroomCMSData?.data.mobileBannerImage} status={newsroomCMSData?.status} />
+            <AboutPagePagination items={breadcrumbData} />
+            <Link href="#" className="fixes-label">
+                Reach Us
+            </Link>
+            <NewsroomTabSection newsroomNewsData={newsroomNewsData} currentPage={currentPage} handlePrevious={handlePrevious} handleNext={handleNext} handlePageChange={handlePageChange} />
+            <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
+                <div>
+                    <h3 className="text-center xs:text-[20px]" style={{textTransform: "lowercase"}}>FOR MEDIA QUERIES, PLEASE REACH OUT TO</h3>
+                    <div className="flex items-center justify-center mt-10 gap-20">
+                        <p><img src="img/message-image.png" alt="" />info@birlanu.in</p>
+                        <p><img src="img/phone-image.png" alt="" />+91 40-68249000</p>
+                    </div>
+                </div>
+            </section>
+        </>
+    )
+}
+
+export default NewsroomPage;

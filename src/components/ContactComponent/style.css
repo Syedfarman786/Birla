@@ -1,0 +1,121 @@
+.roofing-solution-banner h1 {
+    color: #fff;
+    text-align: center;
+    font-size: var(--font-80px);
+    width:100%;
+  }
+  .roofing-solution-banner p {
+    text-align: center;
+    font-size: var(--font-30px);
+    color: #fff;
+    width:100%;
+  }
+  .ContactSocialSec h6{
+    font-size:var(--font-28px);
+  }
+  .ContactSocialSec p{
+    font-size:var(--font-24px);
+  }
+  .ContactSocialSec{
+    margin:5% auto;
+  }
+
+  /* corporate css */
+  .ContactCorporateSec h5{
+    font-family:var(--AvenirLTStd-Black);
+  }
+  .ContactCorporateSec p{
+    font-family:var(--AvenirLTStd-Regular);
+  }
+  
+  /* contact address sec */
+  .ContactWriteSec{
+    margin:5% 0;
+  }
+  .WriteUsForm{
+    background: #F9F9F9;
+  }
+  .WriteUsForm input::placeholder{
+    color: #101010;
+  }
+  .ContactInput{
+    border-bottom:1px solid #D8D8D8;
+  }
+  .ContactCorporateSec button{
+    display:flex;
+    align-items:center;
+    column-gap:10px;
+  }
+  .ContactCorporateSec button svg{
+    width:12px;
+    margin-left:7px;
+  }
+  .height{
+    height: 80%;
+  }
+  .ContactFormSec .ContactFormWidth40 img{
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* start media */
+@media (max-width:991px){
+  .ContactFormWidth40{
+    order: 2;
+  }
+  .ContactFormWidth70{
+    order: 1;
+  }
+  .ContactCorporateSec h5{
+    margin-top:12px;
+  }
+}
+
+  @media (max-width:767px){
+    .ContactDetail{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      row-gap:22px;
+    }
+    .ContactCorporateSec{
+      flex-direction: column;
+      margin-top: 10%;
+      margin-bottom: 10%;
+    }
+    .CorporateCard{
+      width:100%;
+    }
+    .height{
+      display:none;
+    }
+    .ContactCorporateSec .w-\[55\%\]{
+      width: 100%;
+    }
+    .ContactCorporateSec h5{
+      width:100%;
+    }
+    .ContactCorporateSec .h-\[300px\] {
+      height:250px;
+    }
+    .ContactWriteSec{
+      flex-direction: column;
+    }
+    .ContactWriteSec .w-\[40\%\]{
+      width:100%;
+      margin: 8% 0;
+    }
+    .ContactWriteSec .w-\[70\%\]{
+      width:100%;
+    }
+    .ContactFirstRow{
+      flex-direction: column;
+    }
+    .ContactSecondRow{
+      flex-direction: column;
+    }
+    .ContactThirdRow{
+      flex-direction: column;
+    }
+
+  }

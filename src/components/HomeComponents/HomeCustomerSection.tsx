@@ -1,0 +1,189 @@
+"use client";
+import React, { useRef } from 'react';
+import Slider from "react-slick"; // Import react-slick
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { CategoryTestimonials } from '@/services/types/categoryPageType';
+
+interface IPropsTestimonial {
+  testimonialData?: CategoryTestimonials
+}
+
+const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
+
+  // console.log(testimonialData, "------------testimonialData")
+
+  const sliderRef = useRef<Slider>(null);
+
+  // Slider settings    
+  function PrevArrow({ onClick }: { onClick: () => void }) {
+    return (
+      <div className="slider-left-btn" onClick={onClick}>
+        <svg
+          id="noun-arrow-3134195"
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="22.703"
+          viewBox="0 0 12 22.703"
+        >
+          <path
+            id="Path_1"
+            data-name="Path 1"
+            d="M35.32,22.445a.644.644,0,0,1-.454.191.622.622,0,0,1-.454-.191l-10.7-10.7a.638.638,0,0,1,0-.907l10.7-10.7a.642.642,0,1,1,.907.907L25.074,11.292,35.32,21.538a.64.64,0,0,1,0,.907Z"
+            transform="translate(-23.523 0.067)"
+            fill="#717171"
+          />
+        </svg>
+      </div>
+    )
+  };
+
+  function NextArrow({ onClick }: { onClick: () => void }) {
+    return (
+      <div className="slider-right-btn" onClick={onClick}>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="22.703"
+          viewBox="0 0 12 22.703"
+        >
+          <g id="noun-arrow-3134195" transform="translate(-23.523 0.067)">
+            <path
+              id="Path_1"
+              data-name="Path 1"
+              d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z"
+              transform="translate(0 0)"
+              fill="#717171"
+            />
+          </g>
+        </svg>
+      </div>
+    )
+  };
+
+  const settings = {
+    slidesToShow: 2,
+    slidesToScroll: 1,
+    arrows: true,
+    dots: false,
+    speed: 300,
+    infinite: true,
+    autoplaySpeed: 5000,
+    autoplay: true,
+    centerMode: true,
+    centerPadding: '0px',
+    prevArrow: <PrevArrow onClick={() => { }} />,
+    nextArrow: <NextArrow onClick={() => { }} />,
+    responsive: [
+      {
+        breakpoint: 991,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
+
+  return (
+    <section className="customer-sec-main">
+      <div className="container_">
+        <h3 className="main-heading">{testimonialData?.heading}</h3>
+        <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
+
+          {testimonialData?.testimonials.map((item, index) => {
+            return (
+              <div className="customer-left-sec" key={index}>
+                <iframe
+                  width="100%"
+                  height="315"
+                  src={item.video}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+                <div className="customer-profile-sec">
+                  <span><img src={item.image} alt="Profile 1" /></span>
+                  <div>
+                    <h6>{item.name}</h6>
+                    <p>{item.designation}</p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+          {/* <div className="customer-left-sec">
+            <iframe
+              width="100%"
+              height="315"
+              src="https://www.youtube.com/embed/hjB8K3x03HI"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+            <div className="customer-profile-sec">
+              <span><img src="img/video-profile-img2.png" alt="Profile 1" /></span>
+              <div>
+                <h6>A. Jagan Mohan Reddy</h6>
+                <p>Sneha Farms Pvt. Ltd.</p>
+              </div>
+            </div>
+          </div>
+          <div className="customer-left-sec">
+            <iframe
+              width="100%"
+              height="315"
+              src="https://www.youtube.com/embed/m05MY8zvYV0"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+            <div className="customer-profile-sec">
+              <span><img src="img/video-profile-img1.png" alt="Profile 2" /></span>
+              <div>
+                <h6>Prateek Deshmukh</h6>
+                <p>Prashanth Deshmukh Associates</p>
+              </div>
+            </div>
+          </div>
+          <div className="customer-left-sec">
+            <iframe
+              width="100%"
+              height="315"
+              src="https://www.youtube.com/embed/hjB8K3x03HI"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+            <div className="customer-profile-sec">
+              <span><img src="img/video-profile-img2.png" alt="Profile 3" /></span>
+              <div>
+                <h6>A. Jagan Mohan Reddy</h6>
+                <p>Sneha Farms Pvt. Ltd.</p>
+              </div>
+            </div>
+          </div>
+          <div className="customer-left-sec">
+            <iframe
+              width="100%"
+              height="315"
+              src="https://www.youtube.com/embed/m05MY8zvYV0"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+            <div className="customer-profile-sec">
+              <span><img src="img/video-profile-img1.png" alt="Profile 4" /></span>
+              <div>
+                <h6>Prateek Deshmukh</h6>
+                <p>Prashanth Deshmukh Associates</p>
+              </div>
+            </div>
+          </div> */}
+        </Slider>
+      </div>
+    </section>
+  );
+};
+
+export default HomeCustomerSection;

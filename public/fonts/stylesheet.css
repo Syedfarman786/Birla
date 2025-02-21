@@ -1,0 +1,29 @@
+/*avenir nxt fonts*/
+@font-face{
+	font-family:Avenir-Regular;
+	src: url('Avenir-Regular.ttf') format('truetype');
+}
+@font-face{
+	font-family:AvenirLTStd-Black;
+	src: url('AvenirLTStd-Black.otf') format('opentype');
+}
+@font-face{
+	font-family:AvenirLTStd-Book;
+	src: url('AvenirLTStd-Book.otf') format('opentype');
+}
+@font-face{
+	font-family:AvenirLTStd-Heavy;
+	src: url('AvenirLTStd-Heavy.otf') format('opentype');
+}
+@font-face{
+	font-family:AvenirLTStd-Light;
+	src: url('AvenirLTStd-Light.otf') format('opentype');
+}
+@font-face{
+	font-family:AvenirLTStd-Medium;
+	src: url('AvenirLTStd-Medium.otf') format('opentype');
+}	
+@font-face{
+	font-family:AvenirLTStd-Roman;
+	src: url('AvenirLTStd-Roman.otf') format('opentype');
+}

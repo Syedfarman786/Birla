@@ -1,0 +1,235 @@
+"use client";
+import React, { useRef } from 'react';
+import Slider from "react-slick"; // Import react-slick
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { useInView } from 'react-intersection-observer';
+import { Newsroom } from '@/services/types/homePageTypes';
+
+interface IPropsNewsroom {
+  homeNewsroomData?: Newsroom
+}
+
+const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
+  // Create a ref for the slider
+  const sliderRef = useRef<Slider>(null);
+
+  console.log(homeNewsroomData, "---------HomeNewsroomData");
+  // Slider settings
+  function PrevArrow({ onClick }: { onClick: () => void }) {
+    return (
+      <div className="slider-left-btn" onClick={onClick}>
+        <svg
+          id="noun-arrow-3134195"
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="22.703"
+          viewBox="0 0 12 22.703"
+        >
+          <path
+            id="Path_1"
+            data-name="Path 1"
+            d="M35.32,22.445a.644.644,0,0,1-.454.191.622.622,0,0,1-.454-.191l-10.7-10.7a.638.638,0,0,1,0-.907l10.7-10.7a.642.642,0,1,1,.907.907L25.074,11.292,35.32,21.538a.64.64,0,0,1,0,.907Z"
+            transform="translate(-23.523 0.067)"
+            fill="#717171"
+          />
+        </svg>
+      </div>
+    )
+  };
+  function NextArrow({ onClick }: { onClick: () => void }) {
+    return (
+      <div className="slider-right-btn" onClick={onClick}>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="22.703"
+          viewBox="0 0 12 22.703"
+        >
+          <g id="noun-arrow-3134195" transform="translate(-23.523 0.067)">
+            <path
+              id="Path_1"
+              data-name="Path 1"
+              d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z"
+              transform="translate(0 0)"
+              fill="#717171"
+            />
+          </g>
+        </svg>
+      </div>
+    )
+  };
+  const settings = {
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    centerMode: true,
+    arrows: true,
+    dots: false,
+    speed: 300,
+    centerPadding: '0px',
+    infinite: true,
+    autoplaySpeed: 5000,
+    autoplay: true,
+    prevArrow: <PrevArrow onClick={() => { }} />,
+    nextArrow: <NextArrow onClick={() => { }} />
+  };
+
+  const { ref: headingRef, inView: isHeadingInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const { ref: subHeadingRef, inView: isSubHeadingInView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const chunkArray = (arr: any[], chunkSize: number) => {
+    const result = [];
+    for (let i = 0; i < arr.length; i += chunkSize) {
+      result.push(arr.slice(i, i + chunkSize));
+    }
+    return result;
+  };
+
+  const groupedNews = chunkArray(homeNewsroomData?.news || [], 3);
+
+  return (
+    <section className="Newsroom-sec home-newsroom-sec HomeNewsroomSec" id="newsroom-sec">
+      <div className="container_">
+        <div className="newsroom-sec-heading">
+          <h3 className="main-heading">Newsroom</h3>
+        </div>
+        <div className="newsroom-sec-inner">
+          <div className="newsroom-left newsletter-left-for-desktop">
+            <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom left" />
+            <span>2020-11-19 11:09:38</span>
+            <h6>{homeNewsroomData?.pin.title}</h6>
+            <p>
+              {homeNewsroomData?.pin.shortDescription}
+            </p>
+            <a href={homeNewsroomData?.pin.link} className="main-btn">
+              Read more
+            </a>
+          </div>
+          <div className="newsroom-left newsletter-left-for-mobile">
+            <Slider ref={sliderRef} {...settings} className="news-left-slider-for-mobile-devices news-letter-mobile-slider">
+              <div>
+                <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+              </div>
+              <div>
+                <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+              </div>
+            </Slider>
+            <span>2020-11-19 11:09:38</span>
+            <h6>{homeNewsroomData?.pin.title}</h6>
+            <p>{homeNewsroomData?.pin.shortDescription}</p>
+            <a href="#" className="main-btn">
+              Read more
+            </a>
+          </div>
+          <div className="newsroom-right">
+            <Slider ref={sliderRef} {...settings} className="newsroom-right-slide-slider">
+              {groupedNews.map((group, groupIndex) => (
+                <div key={groupIndex}>
+                  {group.map((item, index) => (
+                    <div key={item.id || `news-${groupIndex}-${index}`} className="newsroom-slides">
+                      <div className="newsroom-slide-img">
+                        <img src={item.thumbnail} alt={`news-img-${groupIndex}-${index}`} />
+                      </div>
+                      <div className="newsroom-right-content">
+                        <div className="newsroom-right-content-inner">
+                          <span>2020-11-19 11:09:38</span>
+                          <h6>{item.title}</h6>
+                          <a href={item.link} target="_blank" rel="noopener noreferrer">
+                            Read more
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </Slider>
+            {/* <div className="newsroom-slides">
+                  <div className="newsroom-slide-img">
+                    <img src="img/newsletter-right-img1.png" alt="right img 1" />
+                  </div>
+                  <div className="newsroom-right-content">
+                    <div className="newsroom-right-content-inner">
+                      <span>2018-04-19 08:52:00</span>
+                      <h6>BirlaNu launches its first ever TVC campaign – "Together, we Build"</h6>
+                      <a href="#">Read more</a>
+                    </div>
+                  </div>
+                </div>
+                <div className="newsroom-slides">
+                  <div className="newsroom-slide-img">
+                    <img src="img/newsletter-right-img2.png" alt="right img 2" />
+                  </div>
+                  <div className="newsroom-right-content">
+                    <div className="newsroom-right-content-inner">
+                      <span>2017-08-01 15:19:37</span>
+                      <h6>Rules and rains ensure BirlaNu's rise</h6>
+                      <a href="#">Read more</a>
+                    </div>
+                  </div>
+                </div> */}
+            {/* <div className="newsroom-slides">
+                  <div className="newsroom-slide-img">
+                    <img src="img/newsletter-right-img3.png" alt="right img 3" />
+                  </div>
+                  <div className="newsroom-right-content">
+                    <div className="newsroom-right-content-inner">
+                      <span>2018-04-19 08:52:00</span>
+                      <h6>BirlaNu to ‘whistle’ for Chennai Super Kings</h6>
+                      <a href="#">Read more</a>
+                    </div>
+                  </div>
+                </div> */}
+            {/* <div>
+                <div className="newsroom-slides">
+                  <div className="newsroom-slide-img">
+                    <img src="img/newsletter-right-img1.png" alt="right img 1" />
+                  </div>
+                  <div className="newsroom-right-content">
+                    <div className="newsroom-right-content-inner">
+                      <span>2018-04-19 08:52:00</span>
+                      <h6>BirlaNu launches its first ever TVC campaign – "Together, we Build"</h6>
+                      <a href="#">Read more</a>
+                    </div>
+                  </div>
+                </div>
+                <div className="newsroom-slides">
+                  <div className="newsroom-slide-img">
+                    <img src="img/newsletter-right-img2.png" alt="right img 2" />
+                  </div>
+                  <div className="newsroom-right-content">
+                    <div className="newsroom-right-content-inner">
+                      <span>2017-08-01 15:19:37</span>
+                      <h6>Rules and rains ensure BirlaNu's rise</h6>
+                      <a href="#">Read more</a>
+                    </div>
+                  </div>
+                </div>
+                <div className="newsroom-slides">
+                  <div className="newsroom-slide-img">
+                    <img src="img/newsletter-right-img3.png" alt="right img 3" />
+                  </div>
+                  <div className="newsroom-right-content">
+                    <div className="newsroom-right-content-inner">
+                      <span>2018-04-19 08:52:00</span>
+                      <h6>BirlaNu to ‘whistle’ for Chennai Super Kings</h6>
+                      <a href="#">Read more</a>
+                    </div>
+                  </div>
+                </div>
+              </div> */}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HomeNewsRoom;
