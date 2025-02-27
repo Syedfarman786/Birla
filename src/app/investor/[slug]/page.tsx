@@ -3,7 +3,7 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import { BoardMeeting } from "@/services/types/boardMeetingPageType";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import InvestorContact from "../../../components/InvestorContactComponent/page";
+import InvestorContact from "../../../components/InvestorContactComponent/InvestorContact";
 import CommitteInvestorDetailPage from "../../../components/BoardMeetingComponent/BoardMeeting";
 import { InvestorContactData, InvestorPageData } from "@/services/types/investorContactPageType";
 import CommittePage from "../../../components/CommitteeCompositionComponent/CommitteeComposition";

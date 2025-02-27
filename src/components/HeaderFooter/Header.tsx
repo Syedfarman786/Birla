@@ -48,7 +48,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   const [selectedSubCategory, setSelectedSubCategory] = useState<SubHeader | null>(null);
 
   const subCategoryToggle = (category?: SubHeader) => {
-    console.log(category,"---------category")
+    console.log(category, "---------category")
     if (category) {
       setSelectedSubCategory(category); // Set selected category data
       setShowSubCategory(true);
@@ -57,7 +57,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
       setSelectedSubCategory(null);
     }
   };
-  
+
 
   const dropDownData = [
     { id: 1, title: "Roofing Solutions", imagePath: "/img/dropdown1.png" },
@@ -261,7 +261,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                         <Link
                           className={`${pathname === `/${menu.link}` ? "!text-[--red-color]" : "text-black"}`}
                           href={menu.clickable ? `/${menu.link}` : "#"}
-                          // onClick={() => menu.children && subCategoryToggle(menu.children)}
+                        // onClick={() => menu.children && subCategoryToggle(menu.children)}
                         >
                           {menu.name}
                         </Link>
@@ -307,7 +307,14 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
           </div>
           <nav className={`header_nav ${showHeader ? "show" : ""}`}>
             <ul>
-              <li>
+              {header?.map((menu) => {
+                return (
+                  <li key={menu.id}>
+                    <Link href={menu.clickable ? `/${menu.link}` : "#"} onClick={toggleHeader}>{menu.name}</Link>
+                  </li>
+                )
+              })}
+              {/* <li>
                 <Link href="/about-us" onClick={toggleHeader}>About us</Link>
               </li>
               <li className="for-dropdown-hover">
@@ -321,7 +328,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
               </li>
               <li>
                 <Link href="#">Careers</Link>
-              </li>
+              </li> */}
             </ul>
           </nav>
           <div

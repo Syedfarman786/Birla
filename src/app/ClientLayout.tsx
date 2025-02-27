@@ -45,7 +45,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   const getSettingsData = async () => {
     try {
       const response = await PageService.getPageContent<Settings>("/setting");
-      console.log(response, "-----------response");
+      // console.log(response, "-----------response");
       setSettingsData(response);
     } catch (error) {
       console.error("Error fetching settings data:", error);

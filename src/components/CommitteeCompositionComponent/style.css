@@ -242,7 +242,7 @@
     }
     .componay-profile-sec .red-profile-sec p {
         font-size: 12px;
-        min-height: 180px;
+        /* min-height: 180px; */
       }
       .componay-profile-sec .red-profile-sec h6 {
         margin-top: 8px;

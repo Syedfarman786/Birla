@@ -133,7 +133,7 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                     <div className="MakeSecTopContent">
                         <h3 className={`for-desktops`}>{homeMakeData?.heading}</h3>
                         {/* <p>{homeMakeData?.sectionDescription}</p> */}
-                        <p dangerouslySetInnerHTML={{ __html: homeMakeData?.sectionDescription }} />
+                        <div dangerouslySetInnerHTML={{ __html: homeMakeData?.sectionDescription }} />
                         <div className="make-top-img-sec">
                             <img src={homeMakeData?.awardImage1} alt="" />
                             <img src={homeMakeData?.awardImage2} alt="" />

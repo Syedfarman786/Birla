@@ -48,8 +48,8 @@ interface IPropsCharminarData {
 const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
 
     const params = useParams()
-      const category = params?.category as string;
-      console.log(category, "---------slug");
+    const category = params?.category as string;
+    console.log(category, "---------slug");
 
     // console.log(charminarData, "--------subCategoryData")
 
@@ -88,11 +88,12 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                     <h3 className="main-heading">Our Offerings</h3>
                 </div>
                 <div id="solution-slider-mode-slider3">
-                    <Slider {...settings}>
-                        {charminarData?.subcategories.map((item, index) => {
-                            // console.log(item, "-----------item")
-                            return (
-                                // <Link href={`/${category}/${item.slug}`} passHref key={index}>
+                    {charminarData?.subcategories && charminarData?.subcategories.length > 3 ? (
+                        <Slider {...settings}>
+                            {charminarData?.subcategories.map((item, index) => {
+                                // console.log(item, "-----------item")
+                                return (
+                                    // <Link href={`/${category}/${item.slug}`} passHref key={index}>
                                     <div className="our-solution-card" key={index}>
                                         <img src={item.thumbnail} />
                                         <div>
@@ -101,9 +102,45 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                             <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
                                         </div>
                                     </div>
+                                    // </Link>
+                                )
+                            })}
+                        </Slider>
+                    ) : (
+                        <div className="grid grid-cols-4 gap-5">
+                            {charminarData?.subcategories.map((item, index) => {
+                                // console.log(item, "-----------item")
+                                return (
+                                    // <Link href={`/${category}/${item.slug}`} passHref key={index}>
+                                    <div className="our-solution-card" key={index}>
+                                        <img src={item.thumbnail} />
+                                        <div>
+                                            <h3>{item.title}</h3>
+                                            <p>{item.shortDescription}</p>
+                                            <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
+                                        </div>
+                                    </div>
+                                    // </Link>
+                                )
+                            })}
+                        </div>
+                    )}
+                    {/* <Slider {...settings}>
+                        {charminarData?.subcategories.map((item, index) => {
+                            // console.log(item, "-----------item")
+                            return (
+                                // <Link href={`/${category}/${item.slug}`} passHref key={index}>
+                                <div className="our-solution-card" key={index}>
+                                    <img src={item.thumbnail} />
+                                    <div>
+                                        <h3>{item.title}</h3>
+                                        <p>{item.shortDescription}</p>
+                                        <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
+                                    </div>
+                                </div>
                                 // </Link>
                             )
-                        })}
+                        })} */}
                         {/* <div className="our-solution-card">
                             <img src="img/offering1.png" />
                             <div>
@@ -136,7 +173,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                 <a href="#" className="main-btn">Enquire now</a>
                             </div>
                         </div> */}
-                    </Slider>
+                    {/* </Slider> */}
                 </div>
             </div>
         </section>

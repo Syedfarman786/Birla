@@ -57,23 +57,23 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                                         <img src={aboutPurposeSec?.vision.image} alt="" />
                                         {aboutPurposeSec?.vision.heading}
                                     </h6>
-                                    <p>{aboutPurposeSec?.vision.description}</p>
+                                    <div dangerouslySetInnerHTML={{__html : aboutPurposeSec?.vision.description || ""}}></div>
                                 </div>
                                 <div ref={ref}
                                     className={`mission-sec mission-left ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
                                 `}>
                                     <h6>
-                                        <img src={aboutPurposeSec?.mission.image} alt="" />
-                                        {aboutPurposeSec?.mission.heading}
+                                        <img src={aboutPurposeSec?.value.image} alt="" />
+                                        {aboutPurposeSec?.value.heading}
                                     </h6>
                                     <div>
-                                        <ul>
-                                            <li>
+                                        <ul dangerouslySetInnerHTML={{__html : aboutPurposeSec?.value.description || ""}}>
+                                            {/* <li> */}
                                                 {/* <svg id="noun-arrow-3134195" xmlns="http://www.w3.org/2000/svg" width="7.68" height="14.53" viewBox="0 0 7.68 14.53">
                                                     <path id="Path_1" data-name="Path 1" d="M23.653,14.341a.412.412,0,0,0,.29.122.4.4,0,0,0,.29-.122l6.848-6.848a.408.408,0,0,0,0-.581L24.234.063a.411.411,0,1,0-.581.581L30.211,7.2,23.653,13.76a.409.409,0,0,0,0,.581Z" transform="translate(-23.523 0.067)" fill="#484848" />
                                                 </svg> */}
-                                                {aboutPurposeSec?.mission.description}
-                                            </li>
+                                                {/* {aboutPurposeSec?.mission.description} */}
+                                            {/* </li> */}
                                             {/* <li>
                                                 <svg id="noun-arrow-3134195" xmlns="http://www.w3.org/2000/svg" width="7.68" height="14.53" viewBox="0 0 7.68 14.53">
                                                     <path id="Path_1" data-name="Path 1" d="M23.653,14.341a.412.412,0,0,0,.29.122.4.4,0,0,0,.29-.122l6.848-6.848a.408.408,0,0,0,0-.581L24.234.063a.411.411,0,1,0-.581.581L30.211,7.2,23.653,13.76a.409.409,0,0,0,0,.581Z" transform="translate(-23.523 0.067)" fill="#484848" />
@@ -102,13 +102,13 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                             className={`values-sec for-desktop ${isVisible ? "animate__animated animate__fadeInRightBig animate__delay-0.5s" : ""}
                         `}>
                             <span className="diamond-icon">
-                                <img src={aboutPurposeSec?.value.image} alt="" />
-                                {aboutPurposeSec?.value.heading}
+                                <img src={aboutPurposeSec?.mission.image} alt="" />
+                                {aboutPurposeSec?.mission.heading}
                             </span>
                             <div className="values-sec-inner">
-                                <div className="values-sec-cards">
+                                <div className="values-sec-cards" dangerouslySetInnerHTML={{__html : aboutPurposeSec?.mission.description || ""}}>
                                     {/* <h6>Accountability</h6> */}
-                                    <p>{aboutPurposeSec?.value.description}</p>
+                                    {/* <p>{aboutPurposeSec?.value.description}</p> */}
                                 </div>
                                 {/* <div className="values-sec-cards">
                                     <h6>Innovation</h6>
@@ -145,7 +145,8 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                             </span>
                             <div className="values-sec-inner value-sec-mobile-slider">
                                 <div className="values-sec-cards">
-                                    <p>{aboutPurposeSec?.value.description}</p>
+                                    <ul  dangerouslySetInnerHTML={{__html : aboutPurposeSec?.value.description || ""}} />
+                                    {/* <p>{aboutPurposeSec?.value.description}</p> */}
                                 </div>
                             </div>
                         </div>

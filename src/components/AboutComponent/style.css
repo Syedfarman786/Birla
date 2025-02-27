@@ -317,9 +317,12 @@
   gap: 25px;
 }
 .OurPurposeSec .values-sec-inner{
-  grid-template-columns:repeat(2, 1fr);
+  /* grid-template-columns:repeat(2, 1fr); */
   gap:40px;
   height: 85%;
+}
+.OurPurposeSec .values-sec-inner p{
+  margin-bottom: 20px;
 }
 .OurPurposeSec .values-sec-cards{
   text-align:left;
@@ -399,7 +402,7 @@
 }
 .values-sec-inner {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  /* grid-template-columns: repeat(6, 1fr); */
 }
 .values-sec-cards {
   text-align: center;
@@ -861,5 +864,8 @@ transform:scale(1.5);
   .header-logo-for-mobile {
     width: 46%;
     padding-left: 5%;
+  }
+  .values-sec-cards ul li {
+    margin-bottom: 10px;
   }
 }

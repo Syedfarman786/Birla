@@ -11,7 +11,6 @@ import Link from "next/link";
 import "../components/HomeComponents/style.css";
 import { HomePageData } from "@/services/types/homePageTypes";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { useRouter } from "next/navigation";
 
 const HomePage = () => {
 

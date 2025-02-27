@@ -75,7 +75,7 @@ const CharminarLatest = ({ projectData }: IPropsProjectData) => {
     }
 
     const status = parseInt(projectData?.status || "", 10);
-    if (!status) return null; 
+    if (!status) return null;
 
     return (
         <section className="about-page-center-mode-slider-sec charminar-slider-sec latest-project-sec">
@@ -83,8 +83,37 @@ const CharminarLatest = ({ projectData }: IPropsProjectData) => {
                 <div className="container_">
                     <h3 className="main-heading">{projectData?.heading}</h3>
                     <div id="solution-slider-mode-slider4">
-                        <Slider {...settings}>
-                            {projectData?.projects.map((item,index) => {
+                        {projectData?.projects && projectData.projects.length > 2 ? (
+                            <Slider {...settings}>
+                                {projectData?.projects.map((item, index) => {
+
+                                    return (
+                                        <div className="our-solution-card" key={index}>
+                                            <img src={item.image} />
+                                            <div>
+                                                <p>{item.title}</p>
+                                            </div>
+                                        </div>
+                                    )
+                                })}
+                            </Slider>
+                        ) : (
+                            <div className="grid grid-cols-2 gap-36">
+                                {projectData?.projects.map((item, index) => {
+
+                                    return (
+                                        <div className="our-solution-card h-[500px]" key={index}>
+                                            <img src={item.image} className="w-full h-full object-cover object-center" />
+                                            <div>
+                                                <p>{item.title}</p>
+                                            </div>
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        )}
+                        {/* <Slider {...settings}>
+                            {projectData?.projects.map((item, index) => {
 
                                 return (
                                     <div className="our-solution-card" key={index}>
@@ -94,8 +123,8 @@ const CharminarLatest = ({ projectData }: IPropsProjectData) => {
                                         </div>
                                     </div>
                                 )
-                            })}
-                            {/* <div className="our-solution-card">
+                            })} */}
+                        {/* <div className="our-solution-card">
                                 <img src="img/latest1.png" />
                                 <div>
                                     <p>City, State</p>
@@ -125,7 +154,7 @@ const CharminarLatest = ({ projectData }: IPropsProjectData) => {
                                     <p>City, State</p>
                                 </div>
                             </div> */}
-                        </Slider>
+                        {/* </Slider> */}
                     </div>
                 </div>
             </div>

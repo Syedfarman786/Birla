@@ -241,7 +241,7 @@ const CommitteTabSection = ({ committeePersonData }: IPropsCommitteePerson) => {
                                 <Slider {...settings} className="company-content-img-slides company-business-slider">
                                     {committeePersonData?.otherCommittees["audit-committee"].map((item, index) => {
                                         return (
-                                            <div className="company-man-left">
+                                            <div className="company-man-left" key={index}>
                                                 <img src={item.thumbnail} className="w-full" />
                                                 <div className="red-profile-sec">
                                                     <p className="mt-2">{item.designation}</p>

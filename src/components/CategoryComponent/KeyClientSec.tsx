@@ -103,14 +103,35 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
                     </div>
                     <div id="solution-slider-mode-slider6">
                         <div className="mobile-key-slider">
-                            <Slider {...settings}>
+                            {clientData?.clients && clientData.clients.length > 5 ? (
+                                <Slider {...settings}>
+                                    {clientData?.clients.map((item, index) => {
+                                        return (
+                                            <div className="mobile-key-slides" key={index}>
+                                                <img src={item.image} />
+                                            </div>
+                                        )
+                                    })}
+                                </Slider>
+                            ) : (
+                                <div className="grid grid-cols-4">
+                                    {clientData?.clients.map((item, index) => {
+                                        return (
+                                            <div className="mobile-key-slides" key={index}>
+                                                <img src={item.image} />
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            )}
+                            {/* <Slider {...settings}>
                                 {clientData?.clients.map((item, index) => {
                                     return (
                                         <div className="mobile-key-slides" key={index}>
                                             <img src={item.image} />
                                         </div>
                                     )
-                                })}
+                                })} */}
                                 {/* <div className="mobile-key-slides">
                                     <img src="img/key-client-img.png" />
                                     <img src="img/key-client-img.png" />
@@ -129,7 +150,7 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
                                     <img src="img/key-client-img.png" />
                                     <img src="img/key-client-img.png" />
                                 </div> */}
-                            </Slider>
+                            {/* </Slider> */}
                         </div>
                     </div>
                 </div>

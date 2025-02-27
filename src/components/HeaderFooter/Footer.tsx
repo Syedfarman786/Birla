@@ -16,7 +16,7 @@ interface IPropsFooter {
 }
 
 const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescription, footerAddress, mailAddress, mobileNumber, tollFreeNumber }: IPropsFooter) => {
-  console.log(social, "-----------foter1")
+  // console.log(social, "-----------foter1")
   return (
     <footer id="conatc-us">
       <div className="container_">
@@ -188,16 +188,16 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
           <Link href="#" className="mobile-footer-logo">
             <img src="/img/birlanu-logo.png" alt="" />
           </Link>
-          <ul className="mobile-first-ul">
+          {/* <ul className="mobile-first-ul">
             <Link href="/about-us">About us</Link>
             <Link href="#">Solutions</Link>
             <Link href="#">Life at BirlaNu</Link>
             <Link href="#">Contact us</Link>
-          </ul>
+          </ul> */}
           <ul className="mobile-second-ul">
-            {footer3?.map((item, index) => {
+            {footer1?.map((item, index) => {
               return (
-                <Link key={index} href="#">{item.name}</Link>
+                <Link key={index} href={item.link}>{item.name}</Link>
               )
             })}
           </ul>

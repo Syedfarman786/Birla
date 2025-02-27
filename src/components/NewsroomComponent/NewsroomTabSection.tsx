@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaCalendarAlt } from "react-icons/fa";
+import { data } from "jquery";
 
 const tabs = [
     { id: 'tab1', label: 'In the News' },
@@ -100,7 +101,9 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
     const getPressData = async () => {
         console.log(activeTab)
         if (activeTab === 1) {
-            const response = await PageService.getPageContent<NewsroomPressRelease>("newsroom/press-release");
+            const fromDateConvert = fromDate ? fromDate.toISOString() : "";
+            const toDateConvert = toDate ? toDate.toISOString() : "";
+            const response = await PageService.getPageContent<NewsroomPressRelease>(`newsroom/press-release?from=${fromDateConvert}&to=${toDateConvert}`);
             console.log(response, "-------responPress")
             setPressData(response);
         }

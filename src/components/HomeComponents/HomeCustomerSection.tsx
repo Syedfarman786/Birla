@@ -89,7 +89,57 @@ const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
     <section className="customer-sec-main">
       <div className="container_">
         <h3 className="main-heading">{testimonialData?.heading}</h3>
-        <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
+        {testimonialData?.testimonials && testimonialData.testimonials.length > 1 ? (
+          <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
+
+            {testimonialData?.testimonials.map((item, index) => {
+              return (
+                <div className="customer-left-sec" key={index}>
+                  <iframe
+                    width="100%"
+                    height="315"
+                    src={item.video}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                  <div className="customer-profile-sec">
+                    <span><img src={item.image} alt="Profile 1" /></span>
+                    <div>
+                      <h6>{item.name}</h6>
+                      <p>{item.designation}</p>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </Slider>
+        ) : (
+          <div className='flex items-center justify-center'>
+            {testimonialData?.testimonials.map((item, index) => {
+              return (
+                <div className="customer-left-sec" key={index}>
+                  <iframe
+                    width="100%"
+                    height="315"
+                    src={item.video}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                  <div className="customer-profile-sec">
+                    <span><img src={item.image} alt="Profile 1" /></span>
+                    <div>
+                      <h6>{item.name}</h6>
+                      <p>{item.designation}</p>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+        {/* <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
 
           {testimonialData?.testimonials.map((item, index) => {
             return (
@@ -111,7 +161,7 @@ const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
                 </div>
               </div>
             )
-          })}
+          })} */}
           {/* <div className="customer-left-sec">
             <iframe
               width="100%"
@@ -180,7 +230,7 @@ const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
               </div>
             </div>
           </div> */}
-        </Slider>
+        {/* </Slider> */}
       </div>
     </section>
   );
