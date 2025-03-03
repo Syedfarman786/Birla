@@ -166,6 +166,13 @@
 }
 
 @media (max-width: 767.99px) {
+  .home-banner-main.about-us-banner{
+    height: 375px!important;
+  }
+  .home-banner-main.about-us-banner img{
+    object-fit: cover;
+    object-position: center;
+  }
   .AboutUsPageMainProfileSec .company-content-slides-main .slider-right-btn {
     right: -11px;
     top: 60%;

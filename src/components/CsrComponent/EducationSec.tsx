@@ -20,7 +20,7 @@ const EducationSec = ({ educationData }: IPropsEducation) => {
                                 <div className="mobile-left-img-sec">
                                     <img src={item.image} alt="" />
                                 </div>
-                                <div className="health-right-content-sec">
+                                <div className="health-right-content-sec mb-10 md:mb-0">
                                     <h2 className="mt-6">{item.heading}</h2>
                                     <div className="mobile-number-main-sec">
                                         <div className="mobile-number-sec">

@@ -544,6 +544,7 @@ footer h5 {
 }
 
 @media (min-width: 991.99px) {
+ 
   .header-inner-for-desktop {
     -moz-column-gap: 45px;
     column-gap: 45px;
@@ -710,6 +711,9 @@ footer h5 {
 }
 
 @media (max-width: 991px) {
+  .social-icons-main{
+    margin-bottom:20px;
+  }
   .dropdown-for-mobile {
     display: block;
   }

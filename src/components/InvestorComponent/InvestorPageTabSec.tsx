@@ -25,6 +25,12 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
     const sliderRef = useRef<Slider>(null);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
+    useEffect(() => {
+        if (financialData) {
+            setSelectedTab(tabs[0]);
+        }
+    }, [financialData]);
+
     // console.log(financialData, "------------financial")
 
     const toggleDropdown = () => {

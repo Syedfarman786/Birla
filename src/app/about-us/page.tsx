@@ -38,7 +38,7 @@ const AboutUsPage = () => {
       <AboutBanner heading={aboutData?.banner.title} description={aboutData?.banner.description} desktopImg={aboutData?.banner.desktopBannerImage} mobileImg={aboutData?.banner.mobileBannerImage} status={aboutData?.banner.status} />
       <AboutPagePagination items={breadcrumbData} />
       <AboutWhoWeAreSec aboutWhoWeAreData={aboutData?.whoWeAre} />
-      <CompanyProfile aboutCompanyProfileData={aboutData?.companyProfile  }/>
+      <CompanyProfile aboutCompanyProfileData={aboutData?.companyProfile}/>
       <AboutOurPurposeSec aboutPurposeSec={aboutData?.value}/>
       <Link href="#" className="fixes-label">
         Reach us

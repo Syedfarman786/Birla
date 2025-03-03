@@ -58,6 +58,12 @@
 
 /* start media */
 
+@media (max-width:991px){
+    .committee-banner{
+        padding: 10% 0!important;
+    }
+}
+
 @media (max-width:600px){
     .QuarterGridSecInner{
         display: grid;

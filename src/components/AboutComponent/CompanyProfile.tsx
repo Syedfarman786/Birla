@@ -5,12 +5,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { CompanyProfileData } from "@/services/types/aboutPageTypes";
 
-const tabs = [
-    { id: 'tab1', label: 'Leadership messages' },
-    { id: 'tab2', label: 'Our Journey' },
-    { id: 'tab3', label: 'Management Team' },
-    { id: 'tab4', label: 'Brand Story' },
-];
 
 interface IpropsAboutCompanyProfileData {
     aboutCompanyProfileData?: CompanyProfileData
@@ -19,6 +13,13 @@ interface IpropsAboutCompanyProfileData {
 const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileData) => {
 
     console.log(aboutCompanyProfileData, "------------tabsection");
+
+    const tabs = [
+        { id: 'tab1', label: aboutCompanyProfileData?.leadership.heading },
+        { id: 'tab2', label: aboutCompanyProfileData?.journey.heading },
+        { id: 'tab3', label: aboutCompanyProfileData?.team.heading },
+        { id: 'tab4', label: aboutCompanyProfileData?.brandStory.heading },
+    ];
 
     const [activeTab, setActivetab] = useState(0);
     const [selectedTab, setSelectedTab] = useState(tabs[0]);
@@ -44,21 +45,44 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         }
     }, [activeTab]);
 
+    useEffect(() => {
+        if (aboutCompanyProfileData) {
+            setSelectedTab(tabs[0]);
+        }
+    }, [aboutCompanyProfileData]);
+
+    console.log(selectedTab, "--------------selectTab")
+
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);
     };
 
-    const handleTabSelect = (tab: any, index: any) => {
-        setSelectedTab(tab);
-        setIsDropdownOpen(false);
+    // const handleTabSelect = (tab: any, index: any) => {
+    //     setSelectedTab(tab);
+    //     setIsDropdownOpen(false);
+    //     setActivetab(index);
+    //     console.log(index);
+    //     if (index === 0) {
+    //         setIsDropdownOpen(!isDropdownOpen);
+    //     } else {
+    //         setIsDropdownOpen(false);
+    //     }
+    // };
+
+    const handleTabSelect = (tab: any, index: number) => {
+        setSelectedTab({ ...tab }); // Ensure a new object reference to trigger re-render
         setActivetab(index);
-        console.log(index);
+
+        console.log("Selected Index:", index);
+
+        // Ensure dropdown toggles correctly
         if (index === 0) {
-            setIsDropdownOpen(!isDropdownOpen);
+            setIsDropdownOpen((prev) => !prev); // Use functional update to prevent stale state issues
         } else {
             setIsDropdownOpen(false);
         }
     };
+
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -251,6 +275,25 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         <Link href="javascript:void(0)" className={`${activeTab == 3 ? 'active' : ''}`} onClick={() => setActivetab(3)}>{aboutCompanyProfileData?.brandStory.heading}</Link>
                     </div>
                     <div className="company-tab-heading for-mobile">
+                        <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
+                            {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
+                        </Link>
+                        {isDropdownOpen && (
+                            <div className="tab-heading-slides">
+                                <div className="tab-heading-slides-inner">
+                                    {tabs.map((tab, originalIndex) => {
+                                        return (
+                                            tab.id !== selectedTab.id && (
+                                                <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
+                                                    {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
+                                                </Link>
+                                            )
+                                        )
+                                    }
+                                    )}
+                                </div>
+                            </div>
+                        )}
                         {/* <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                             {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
                         </Link> */}
@@ -284,9 +327,8 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                 ))}
                             </div>
                         </div> */}
-                        <div className="tab-heading-slides">
+                        {/* <div className="tab-heading-slides">
                             <div className="tab-heading-slides-inner">
-                                {/* First Tab (Always Visible & Active) */}
                                 <Link
                                     href="javascript:void(0)"
                                     className="active"
@@ -295,7 +337,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                     {selectedTab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
                                 </Link>
 
-                                {/* Dropdown Tabs (Initially Hidden) */}
                                 {isDropdownOpen && (
                                     <div className="dropdown-tabs">
                                         {tabs
@@ -313,7 +354,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                     </div>
                                 )}
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
                 <div className="company-tab-content-sec">
@@ -444,9 +485,9 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         <div className={`company-content-slides-main ${activeTab == 3 ? 'active' : ''}`} id="tab4">
                             <div className="quality-management-sec">
                                 <div className="quality-management-sec-inner-sec">
-                                    <div className="quality-management-card-section">
-                                        <p>{aboutCompanyProfileData?.brandStory.description}
-                                        </p>
+                                    <div className="quality-management-card-section" dangerouslySetInnerHTML={{__html : aboutCompanyProfileData?.brandStory.description || ""}}>
+                                        {/* <p>{aboutCompanyProfileData?.brandStory.description}
+                                        </p> */}
                                         {/* <p>BirlaNu marks the next step inspired by the people we serve and driven by a passion for continuous growth. Rooted in connection, creativity, and sustainability: we empower homeowners, builders, and designers to bring vision to life, crafting innovative buildings and structures that stand the test of time. As the world evolves, we remain committed to shaping spaces where life unfolds and inspiring beautiful, lasting design with our customers at the heart of everything we do. BirlaNu isn’t just a name. It’s a reflection of purpose, a promise to be the partner you trust in building the future.</p> */}
                                     </div>
                                     <div className="quality-image-main for-desktop">

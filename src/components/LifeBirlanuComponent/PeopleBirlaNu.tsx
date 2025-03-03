@@ -247,8 +247,8 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             {lifePeople?.diversity.values
                                                 .slice(columnIndex * itemsMobilePerColumn, (columnIndex + 1) * itemsMobilePerColumn)
                                                 .map((item, index) => (
-                                                    <div className="flex flex-col items-center justify-center" key={index}>
-                                                        <img src={item.image} className="w-[50px] h-[50px]" />
+                                                    <div className="flex flex-col items-center justify-center mt-5 lg:mt-0" key={index}>
+                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
                                                         <p className="mt-3 text-lg text-center">{item.title}</p>
                                                         <p className="mt-2 text-md text-center">
                                                             {item.description}
@@ -260,27 +260,27 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                 </Slider>
                             </div>
                         )
-                            : (<div>
-                                <p className="text-center text-lg">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
-                                <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
-                                    {Array.from({ length: totalColumns }).map((_, columnIndex) => (
-                                        <div key={columnIndex}>
-                                            {lifePeople?.culture.values
-                                                .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
-                                                .map((item, index) => (
-                                                    <div key={index} className="mb-16">
-                                                        <img src={item.image} className="w-[55px] h-[50px]" />
-                                                        <p className="mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
-                                                        <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
-                                                    </div>
-                                                ))}
-                                        </div>
-                                    ))}
-                                    <div className="bg-white p-5 [box-shadow:-5px_21px_13px_-17px_rgba(32,33,36,0.28)] lg:block md:hidden sm:hidden xs:hidden">
-                                        <img src={lifePeople?.benefits.image} className="h-full object-cover" />
+                        : (<div>
+                            <p className="text-center text-lg">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
+                            <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
+                                {Array.from({ length: totalColumns }).map((_, columnIndex) => (
+                                    <div key={columnIndex}>
+                                        {lifePeople?.culture.values
+                                            .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
+                                            .map((item, index) => (
+                                                <div key={index} className="mb-16">
+                                                    <img src={item.image} className="w-[55px] h-[50px]" />
+                                                    <p className="mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
+                                                    <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
+                                                </div>
+                                            ))}
                                     </div>
+                                ))}
+                                <div className="bg-white p-5 [box-shadow:-5px_21px_13px_-17px_rgba(32,33,36,0.28)] lg:block md:hidden sm:hidden xs:hidden">
+                                    <img src={lifePeople?.benefits.image} className="h-full object-cover" />
                                 </div>
-                            </div>)}
+                            </div>
+                        </div>)}
                     </div>
                     <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
                         {isMobile ? (
@@ -288,8 +288,8 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                 {lifePeople?.benefits.values.map((item, index) => {
                                     return (
                                         <div className="flex flex-col items-center justify-center gap-6 px-6 py-8" key={index}>
-                                            <div className="flex flex-col items-center justify-center text-center">
-                                                <img src={item.image} className="w-[50px] h-[50px]" />
+                                            <div className="flex flex-col items-center justify-center text-center mb-5 lg:mb-0">
+                                                <img src={item.image} className="w-[50px] h-[50px] " />
                                                 <p className="mt-4 text-lg">{item.title}</p>
                                                 <p className="mt-2 text-md leading-relaxed">
                                                     {item.description}
@@ -309,7 +309,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                         {lifePeople?.benefits.values.map((item, index) => {
                                             return (
                                                 <div key={index} className="mb-16">
-                                                    <img src={item.image} className="w-[50px] h-[50px]" />
+                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
                                                     <p className="mt-2 text-lg">{item.title}</p>
                                                     <p className="mt-2 text-md">{item.description}</p>
                                                 </div>
@@ -348,7 +348,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                         {lifePeople?.leadership.values.map((item, index) => {
                                             return (
                                                 <div key={index} className="mb-16">
-                                                    <img src={item.image} className="w-[50px] h-[50px]" />
+                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
                                                     <p className="mt-2 text-lg">{item.title}</p>
                                                     <p className="mt-2 text-md">{item.description}</p>
                                                 </div>
@@ -371,7 +371,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             .slice(columnIndex * itemsMobilePerColumn, (columnIndex + 1) * itemsMobilePerColumn)
                                             .map((item, index) => (
                                                 <div className="flex flex-col items-center justify-center" key={index}>
-                                                    <img src={item.image} className="w-[50px] h-[50px]" />
+                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
                                                     <p className="mt-3 text-lg text-center">{item.title}</p>
                                                     <p className="mt-2 text-md text-center">
                                                         {item.description}
@@ -393,7 +393,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
                                                 .map((item, index) => (
                                                     <div key={index} className="mb-16">
-                                                        <img src={item.image} className="w-[50px] h-[50px]" />
+                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain" />
                                                         <p className="mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
                                                         <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
                                                     </div>
