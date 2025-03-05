@@ -12,7 +12,7 @@ const ContactInstitutionInvestor = ({ shareInvestorData }: IPropsShareInvestor) 
         <section className="mb-20 xs:my-[10%]">
             <div className="container_">
                 <div className="lg:my-[4%]">
-                    <h2 className="text-center text-[24px] font-extrabold">
+                    <h2 className="text-center text-[28px]">
                         {shareInvestorData?.heading}
                     </h2>
                 </div>
@@ -23,10 +23,10 @@ const ContactInstitutionInvestor = ({ shareInvestorData }: IPropsShareInvestor) 
                             <img src={item.thumbnail} className="lg:w-[10%] lg:h-[5%] xs:w-[30%] xs:m-auto" />
                             <div>
                                 <div className="flex items-center lg:gap-10 xs:gap-4">
-                                    <p className="text-[22px] text-[#363636] mt-5">{item.name}</p>
+                                    <p className="text-[22px] text-[#363636] mt-5" style={{fontFamily : "var(--AvenirLTStd-Heavy)"}}>{item.name}</p>
                                     <p className="lg:text-[16px] xs:text-[14px] text-[#363636] lg:mt-5 xs:mt-6">({item.designation})</p>
                                 </div>
-                                <p className="text-[15px] text-[#363636] mt-2">{item.address}</p>
+                                <p className="text-[16px] text-[#363636] mt-2">{item.address}</p>
                                 <div className="lg:flex lg:gap-6 xs:gap-3 mt-5 items-center">
                                     <div className="flex gap-4 xs:mt-2">
                                         <img src="/img/noun-phone.png" className="w-[20px] h-[18px]" />

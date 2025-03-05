@@ -51,7 +51,7 @@
   
   /*category pagination*/
   .pagination-content {
-    font-size: var(--font-21px);
+    font-size: var(--font-24px);
     color: #333333;
     text-align: center;
     margin: 3% 0 2%;
@@ -188,7 +188,7 @@
     margin: 25px 0 0;
   }
   .latest-project-sec .main-heading {
-    margin-bottom: 2%;
+    margin-bottom: 4%;
   }
   .roofing-page-customer-sec {
     margin: 1% 0 6%;
@@ -227,7 +227,7 @@
     text-align: left
   } 
   .customer-sec-main .main-heading {
-    margin-bottom: 2%
+    margin-bottom: 4%
 }
 
 .customer-left-sec>img,.customer-right-sec>img {
@@ -235,7 +235,7 @@
 }
 
 .customer-sec-main {
-    margin: 5% 0
+    margin: 8% 0
 }
 
 .customer-profile-sec span {
@@ -362,6 +362,97 @@
 }
 
 
+.HomeProjectSec .slick-slide{
+  transform: scale(0.6, 0.6);
+}
+.HomeProjectSec .slick-center{
+  transform: scale(1);
+}
+.HomeProjectSec {
+  padding-top: 0;
+  margin:5% 0 5%;
+}
+.HomeProjectSec .main-heading{
+  margin-bottom:1%;
+}
+.HomeProjectSec .slick-list{
+  /* padding: 4% 0px 7%!important; */
+  padding: 13px 0px!important;
+}
+.HomeProjectSec .slider-left-btn {
+  left: -5%;
+}
+.HomeProjectSec .slider-right-btn {
+  right: -5%;
+}
+
+.HomeProjectSec .our-solution-sec {
+  padding-bottom: 0 !important;
+}
+.HomeProjectSec .our-solution-card img {
+  width: 100% !important;
+}
+.HomeProjectSec .our-solution-card {
+  margin-top: 30px;
+  background: #f9f9f9;
+}
+.HomeProjectSec .our-solution-card p {
+  margin-top: 6%;
+  font-size: var(--font-28px);
+}
+#home-our-solution-sec .our-solution-sec {
+  padding: 4% 0 0;
+}
+.our-solution-card h6 {
+  color: #464646;
+  font-size: var(--font-24px);
+  font-family: var(--AvenirLTStd-Heavy);
+  margin-top: 11%;
+  text-align: left;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.our-solution-card p {
+  text-align: center;
+  color: #333333;
+  font-size: var(--font-16px);
+  font-family: var(--Avenir-Regular);
+}
+.our-solution-card {
+  padding: 8% 8% 8%;
+  background: #fff;
+  margin-top: 20px;
+  box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+}
+
+.solution-slider-mode-slider .slick-slide {
+  color: #fff;
+  transform: scale(0.8);
+  transition: all 0.5s linear;
+}
+.solution-slider-mode-slider .slick-center,
+.solution-slider-mode-slider
+  .slick-slide[aria-hidden="true"]:not([tabindex="-1"])
+  + .slick-cloned[aria-hidden="true"] {
+  transform: scale(1.1);
+}
+.solution-slider-mode-slider .slick-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.solution-slider-mode-slider .slick-arrow img {
+  cursor: pointer;
+}
+.center-mode-slick-slider
+  .slick-slide.slick-center
+  .solution-slider-mode-slider
+  .our-solution-card
+  h6 {
+  text-align: left;
+}
+
 
 
 /* start media */
@@ -426,6 +517,34 @@
 }
 .charminar-promise-sec {
   margin-top: 8%;
+}
+
+
+.HomeProjectSec .slick-slider.solution-slider-mode-slider{
+  width: 82%;
+  margin: auto;
+}
+
+.HomeProjectSec .our-solution-card{
+  padding:6% 8% 7%!important;
+}
+.HomeProjectSec .slider-right-btn{
+  right: -13%;
+}
+.HomeProjectSec .slider-left-btn{
+  left: -13%;
+}
+.HomeProjectSec {
+  margin: 8% 0 10%;
+}
+#home-our-solution-sec .our-solution-sec{
+  padding: 6% 0 11%;
+}
+.our-solution-sec .main-heading{
+  margin-bottom:0;
+}
+#home-our-solution-sec .slick-track{
+  padding-bottom:0;
 }
 
 }
@@ -549,5 +668,8 @@
   }
   .CategoryKeySec .main-heading {
     margin-bottom: 8% !important;
+  }
+  .solution-slider-mode-slider .slick-current.slick-active {
+    text-align: center;
   }
 }

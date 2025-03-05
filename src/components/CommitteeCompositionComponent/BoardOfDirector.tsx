@@ -15,9 +15,9 @@ const BoardOfDirector = ({ boardData }: IPropsBoard) => {
     console.log(committee, "----params")
     return (
         <>
-            <div className="BoardOfDirectorSec mb-12">
+            <div className="BoardOfDirectorSec my-12">
                 <div className="container_">
-                    <h3 className="main-heading mb-5">{boardData?.firstDeparment.title}</h3>
+                    <h3 className="main-heading mb-10">{boardData?.firstDeparment.title}</h3>
                     <div className="BoardOfDirectorSec-inner">
                         {boardData?.firstCommittees.map((item, index) => {
                             return (

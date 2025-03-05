@@ -96,7 +96,7 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
     <section id="home-our-solution-sec" className="home-page-slick-center-mode-slider HomeProductSec">
       <div className="our-solution-sec">
         <div className="container_">
-          <h3 className={`main-heading`}>Products</h3>
+          <h2 className={`main-heading`}>Products</h2>
           <Slider ref={sliderRef} {...settings} className="center-mode-slick-slider solution-slider-mode-slider">
 
             {homeProductsData?.map((product, index) => {

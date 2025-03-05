@@ -98,7 +98,7 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
     <section className="Newsroom-sec home-newsroom-sec HomeNewsroomSec" id="newsroom-sec">
       <div className="container_">
         <div className="newsroom-sec-heading">
-          <h3 className="main-heading">Newsroom</h3>
+          <h2 className="main-heading">Newsroom</h2>
         </div>
         <div className="newsroom-sec-inner">
           <div className="newsroom-left newsletter-left-for-desktop">

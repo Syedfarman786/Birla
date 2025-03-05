@@ -53,19 +53,19 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                                 <div ref={ref}
                                     className={`mission-sec ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
                                 `}>
-                                    <h6>
+                                    <h5>
                                         <img src={aboutPurposeSec?.vision.image} alt="" />
                                         {aboutPurposeSec?.vision.heading}
-                                    </h6>
+                                    </h5>
                                     <div dangerouslySetInnerHTML={{__html : aboutPurposeSec?.vision.description || ""}}></div>
                                 </div>
                                 <div ref={ref}
                                     className={`mission-sec mission-left ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
                                 `}>
-                                    <h6>
+                                    <h5>
                                         <img src={aboutPurposeSec?.value.image} alt="" />
                                         {aboutPurposeSec?.value.heading}
-                                    </h6>
+                                    </h5>
                                     <div>
                                         <ul dangerouslySetInnerHTML={{__html : aboutPurposeSec?.value.description || ""}}>
                                             {/* <li> */}

@@ -45,7 +45,7 @@ interface IPropsProjectData {
 
 const CharminarLatest = ({ projectData }: IPropsProjectData) => {
 
-    // console.log(projectData, "----------projectData");
+    console.log(projectData, "----------projectData");
 
     const settings = {
         slidesToShow: 3,
@@ -112,49 +112,6 @@ const CharminarLatest = ({ projectData }: IPropsProjectData) => {
                                 })}
                             </div>
                         )}
-                        {/* <Slider {...settings}>
-                            {projectData?.projects.map((item, index) => {
-
-                                return (
-                                    <div className="our-solution-card" key={index}>
-                                        <img src={item.image} />
-                                        <div>
-                                            <p>{item.title}</p>
-                                        </div>
-                                    </div>
-                                )
-                            })} */}
-                        {/* <div className="our-solution-card">
-                                <img src="img/latest1.png" />
-                                <div>
-                                    <p>City, State</p>
-                                </div>
-                            </div>
-                            <div className="our-solution-card">
-                                <img src="img/latest2.png" />
-                                <div>
-                                    <p>City, State</p>
-                                </div>
-                            </div>
-                            <div className="our-solution-card">
-                                <img src="img/latest3.png" />
-                                <div>
-                                    <p>City, State</p>
-                                </div>
-                            </div>
-                            <div className="our-solution-card">
-                                <img src="img/latest1.png" />
-                                <div>
-                                    <p>City, State</p>
-                                </div>
-                            </div>
-                            <div className="our-solution-card">
-                                <img src="img/latest2.png" />
-                                <div>
-                                    <p>City, State</p>
-                                </div>
-                            </div> */}
-                        {/* </Slider> */}
                     </div>
                 </div>
             </div>

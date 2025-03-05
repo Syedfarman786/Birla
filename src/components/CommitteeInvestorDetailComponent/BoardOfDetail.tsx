@@ -17,7 +17,8 @@ const BoardOfDetail = ({informationDetail} : IPropsInformationDetail) =>{
                     <div className="CkBirlaSec">
                         <img src={informationDetail?.thumbnail} alt="" />
                         <div className="CkBirlaSecCOntent">
-                            <h6>{informationDetail?.name} <br /> {informationDetail?.position} and {informationDetail?.designation}</h6>
+                            <h6 className="mb-3" style={{fontFamily : "var(--AvenirLTStd-Heavy)"}}>{informationDetail?.name}</h6>
+                            <h6 className="mb-6"> {informationDetail?.position} and {informationDetail?.designation}</h6>
                             <p>{informationDetail?.shortDescription}</p>
                         </div>
                     </div>

@@ -85,7 +85,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
             <div className="charminar-slider-sec-main">
                 <div className="container_">
                     <p className="pagination-content">{charminarData?.description}</p>
-                    <h3 className="main-heading">Our Offerings</h3>
+                    <h2 className="main-heading">Our Offerings</h2>
                 </div>
                 <div id="solution-slider-mode-slider3">
                     {charminarData?.subcategories && charminarData?.subcategories.length > 3 ? (

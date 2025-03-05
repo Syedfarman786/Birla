@@ -15,7 +15,7 @@ const CharminarPromiseSec = ({promiseData} : IPropsPromiseData) =>{
         <section className="customer-sec-main charminar-promise-sec">
             <div className="container_">
                 <div className="charminar-content-sec">
-                    <h3 className="main-heading">{promiseData?.heading}</h3>
+                    <h2 className="main-heading">{promiseData?.heading}</h2>
                     <p>{promiseData?.description}</p>
                 </div>
                 <div className="customer-sec-inner customer-slider">

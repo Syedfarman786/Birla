@@ -16,8 +16,8 @@ const CharminarAdvantageSec = ({ advantageData }: IPropsAdvantageData) => {
         <section className="state-sec-main advantage-sec">
             <div className="container_">
                 {/* <h3 className="main-heading">The <span>BirlaNu</span> Advantage</h3> */}
-                <h3 className="main-heading">{advantageData?.heading}</h3>
-                <div className="state-sec-inner">
+                <h2 className="main-heading mb-[4%]">{advantageData?.heading}</h2>
+                <div className="state-sec-inner lg:mx-20">
                     {advantageData?.advantages.map((item, index) => {
                         return (
                             <div key={index}>

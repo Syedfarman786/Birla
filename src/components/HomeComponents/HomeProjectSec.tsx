@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState, } from "react";
 import Slider from "react-slick"; // Import react-slick
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { useInView } from "react-intersection-observer";
 import { Projects } from "@/services/types/homePageTypes";
 
 interface IPropsHomeProject {
@@ -103,13 +102,13 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
             <section className="about-page-center-mode-slider-sec HomeProjectSec">
                 <div className="our-solution-sec">
                     <div className="container_">
-                        <h3 className={`main-heading`}>Projects</h3>
+                        <h2 className="main-heading">Projects</h2>
                         {homeProjectData && homeProjectData?.length > 3 ?
                             <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
                                 {homeProjectData?.map((item, index) => {
                                     return (
                                         <div className="our-solution-card" key={index}>
-                                            <img src={item.thumbnail} />
+                                            <img src={item.thumbnail || item.image} />
                                             <div>
                                                 <p>{item.title}</p>
                                             </div>
@@ -126,7 +125,7 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
                                         {homeProjectData?.map((item, index) => {
                                             return (
                                                 <div className="our-solution-card" key={index}>
-                                                    <img src={item.thumbnail} />
+                                                    <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>
                                                     </div>
@@ -139,7 +138,7 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
                                         { homeProjectData?.map((item, index) => {
                                             return (
                                                 <div className="our-solution-card" key={index}>
-                                                    <img src={item.thumbnail} />
+                                                    <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>
                                                     </div>

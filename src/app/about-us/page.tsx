@@ -30,7 +30,7 @@ const AboutUsPage = () => {
 
   const breadcrumbData = [
     { label: "Home" },
-    { label: "About us", href: "/" }
+    { label: aboutData?.banner.title, href: "/" }
   ];
 
   return (

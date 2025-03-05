@@ -330,7 +330,7 @@ background: #fff;
   color: #fff;
   font-size: var(--font-24px);
   margin: 20px 0;
-  font-family: var(--AvenirLTStd-Light);
+  font-family: var(--Avenir-Regular);
 }
 .home-building-sec .main-heading {
   margin-bottom: 4%;
@@ -338,7 +338,7 @@ background: #fff;
   font-family: var(--AvenirLTStd-Black);
 }
 .home-building-sec {
-  margin: 2% 0 5%;
+  margin: 10% 0 5%;
   height: auto !important;
 }
 /*state sec*/
@@ -474,7 +474,7 @@ background: #fff;
   width: 100%;
 }
 .home-newsroom-sec {
-  margin-bottom: 5%;
+  margin: 10% 0;
 }
 .company-content-slides-main.LeaderShip .NewsRoomNav {
   margin: 0;
@@ -787,6 +787,10 @@ background: #fff;
   fill: #fff;
   stroke: #fff;
 }
+.what-makes-us-description p{
+  font-size: 20px;
+}
+
 /* start media  */
 @media (max-width: 991px) {
   /* home make sec */ 

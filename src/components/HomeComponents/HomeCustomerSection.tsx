@@ -88,7 +88,7 @@ const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
   return (
     <section className="customer-sec-main">
       <div className="container_">
-        <h3 className="main-heading">{testimonialData?.heading}</h3>
+        <h2 className="main-heading">{testimonialData?.heading}</h2>
         {testimonialData?.testimonials && testimonialData.testimonials.length > 1 ? (
           <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
 

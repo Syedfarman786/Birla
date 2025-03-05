@@ -11,13 +11,13 @@ const ContactShareSubSection = ({shareSubData} : IPropsShareSub) => {
     return (
         <section className="mt-20">
             <div className="container_ grid lg:grid-cols-[35%_61%] gap-[4%]">
-                <div className="bg-[#ECE9E4] p-10 justify-center items-center flex" dangerouslySetInnerHTML={{__html : shareSubData?.left.description || ""}}>
+                <div className="bg-[#ECE9E4] p-10 justify-center items-center flex reach-investor" dangerouslySetInnerHTML={{__html : shareSubData?.left.description || ""}}>
                     {/* <p className="text-[20px] text-[#363636] text-center">
                         To access the online <br/> Dispute Resolution platform, <br/> please <a className="text-[--red-color] underline">click here</a>
                     </p> */}
                 </div>
                 <div className="bg-[#ECE9E4] p-10">
-                    <p className="text-[20px] text-[#363636]">
+                    <p className="text-[20px] text-[#363636]" style={{fontFamily : "var(--AvenirLTStd-Heavy)"}}>
                         {shareSubData?.right.title}
                     </p>
                     <p className="text-[#363636] mt-4">

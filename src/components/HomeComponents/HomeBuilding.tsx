@@ -25,9 +25,9 @@ const HomeBuilding = ({homeBuildingData} : IPropsHomeBuilding) => {
   return (
     <section className="home-banner-main home-building-sec" id="csr-sec">
       <div className="container_">
-        <h3 className={`main-heading`}>
+        <h2 className="main-heading" style={{textTransform : "unset"}}>
           {homeBuildingData?.heading}
-        </h3>
+        </h2>
         <div className="home-banner-inner banner-slider">
           <div className="home-banner-slide">
             <img src={homeBuildingData?.image} alt="" />

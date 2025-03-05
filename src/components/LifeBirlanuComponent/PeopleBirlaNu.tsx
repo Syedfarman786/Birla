@@ -261,7 +261,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                             </div>
                         )
                         : (<div>
-                            <p className="text-center text-lg">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
+                            <p className="text-center text-xl">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
                             <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
                                 {Array.from({ length: totalColumns }).map((_, columnIndex) => (
                                     <div key={columnIndex}>
@@ -270,7 +270,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             .map((item, index) => (
                                                 <div key={index} className="mb-16">
                                                     <img src={item.image} className="w-[55px] h-[50px]" />
-                                                    <p className="mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
+                                                    <p className="font-bold mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
                                                     <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
                                                 </div>
                                             ))}
@@ -310,7 +310,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             return (
                                                 <div key={index} className="mb-16">
                                                     <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
-                                                    <p className="mt-2 text-lg">{item.title}</p>
+                                                    <p className="mt-2 text-lg font-bold">{item.title}</p>
                                                     <p className="mt-2 text-md">{item.description}</p>
                                                 </div>
                                             )
@@ -349,7 +349,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             return (
                                                 <div key={index} className="mb-16">
                                                     <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
-                                                    <p className="mt-2 text-lg">{item.title}</p>
+                                                    <p className="mt-2 text-lg font-bold">{item.title}</p>
                                                     <p className="mt-2 text-md">{item.description}</p>
                                                 </div>
                                             )
@@ -394,7 +394,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 .map((item, index) => (
                                                     <div key={index} className="mb-16">
                                                         <img src={item.image} className="w-[50px] h-[50px] object-contain" />
-                                                        <p className="mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
+                                                        <p className="mt-2 sm:mt-2 lg:mt-2 text-lg font-bold">{item.title}</p>
                                                         <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
                                                     </div>
                                                 ))}

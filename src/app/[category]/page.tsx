@@ -11,29 +11,48 @@ import KeyClientsec from "../../components/CategoryComponent/KeyClientSec";
 import CharminarLatest from "../../components/CategoryComponent/CharminarLatest";
 import SubCategoryList from "../../components/CategoryComponent/subCategoryList";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { CategoryData } from "@/services/types/categoryPageType";
-import { useParams } from 'next/navigation';
+import { CategoryData, Projects } from "@/services/types/categoryPageType";
+import { notFound, useParams, useRouter } from 'next/navigation';
 import AboutBanner from "../../components/AboutComponent/AboutBanner";
 import "../../components/CategoryComponent/style.css";
+import NotFound from "../[...not-found]/page";
+import Awards from "@/components/HomeComponents/HomeProjectSec";
+// import "../../components/HomeComponents/style.css";
 
 const solutionPage = () => {
 
   const params = useParams()
+  const router = useRouter();
   const category = params?.category as string;
   console.log(category, "---------slug");
+  // console.log("good the console runs")
 
   const [categoryData, setCategoryData] = useState<CategoryData | null>(null);
 
-  useEffect(() => {
-    getCategoryData();
-  }, [])
-
-  const getCategoryData = async () => {
-    const response = await PageService.getPageContent<CategoryData>(`category/${category}`);
-    console.log(response, "--------response");
-    setCategoryData(response)
+  if (category === "not-found") {
+    NotFound();
   }
 
+  
+  const getCategoryData = async () => {
+    try {
+
+      console.log("good the console runs")
+      const response = await PageService.getPageContent<CategoryData>(`category/${category}`);
+      if (!response) {
+        router.push("/not-found"); // Use Next.js's notFound instead of router.push
+      }
+      console.log(response, "--------response");
+      setCategoryData(response)
+    }catch (error){
+      console.log("Error : ", error);
+      router.push("/not-found");
+    }
+  }
+  
+  useEffect(() => {
+    getCategoryData();
+  }, [category])
 
   const [isSubCategory, setIsSubCategory] = useState(true);
 
@@ -69,14 +88,51 @@ const solutionPage = () => {
       )}
       <CharminarPromiseSec promiseData={categoryData?.data.promise} />
       <CharminarAdvantageSec advantageData={categoryData?.data.advantage} />
-      <CharminarLatest projectData={categoryData?.data.projects} />
+      <Awards homeProjectData={categoryData?.data.projects.projects} />
       <HomeCustomerSection testimonialData={categoryData?.data.testimonials} />
       <KeyClientsec clientData={categoryData?.data.clients} />
-      <Link href="#" className="fixes-label">
-        Reach out to us
+      <Link href="/contact-us" className="fixes-label">
+        Reach us
       </Link>
     </>
   );
 };
 
 export default solutionPage;
+
+
+// import { notFound } from 'next/navigation';
+// import { PageService } from '@/services/api/endpoints/pageService';
+// import { CategoryData } from '@/services/types/categoryPageType';
+// import CategoryPage from '../../components/CategoryComponent/CategoryPage';
+
+// interface CategoryProps {
+//   params?: { category?: string };  // Make params optional to handle edge cases
+// }
+
+// const Category = async ({ params }: CategoryProps) => {
+//   if (!params?.category) {
+//     console.error("Category param is missing"); 
+//     notFound(); // Handle case where category param is undefined
+//   }
+
+//   console.log("Params:", params.category);
+
+//   try {
+//     // Fetch data using the category from params
+//     const response = await PageService.getPageContent<CategoryData>(`category/${params.category}`);
+
+//     // If the response is invalid, trigger the 404 page
+//     if (!response) {
+//       notFound();
+//     }
+
+//     // Pass the data to the Client Component
+//     return <CategoryPage categoryData={response} />;
+//   } catch (error) {
+//     console.error("Error fetching category data:", error);
+//     notFound(); // Trigger 404 if there's an error
+//   }
+// };
+
+// export default Category;

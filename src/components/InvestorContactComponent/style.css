@@ -17,3 +17,8 @@
     justify-content: center;
     align-items:center;
 }
+
+.reach-investor p{
+    font-family: var(--AvenirLTStd-Heavy);
+    font-size: var(--font-26px);
+}

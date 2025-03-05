@@ -70,7 +70,7 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
     return (
         <section className="about-page-center-mode-slider-sec charminar-slider-sec latest-project-sec key-clients-sec CategoryKeySec">
             <div className="charminar-slider-sec-main">
-                <h3 className="main-heading">Key Clients</h3>
+                <h2 className="main-heading">Key Clients</h2>
                 <div className="container_">
                     <div id="solution-slider-mode-slider5">
                         <Slider {...settings}>

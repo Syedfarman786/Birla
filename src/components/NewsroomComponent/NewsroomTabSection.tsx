@@ -216,11 +216,12 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                             const date = new Date(dateString);
                                             const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')
                                                 }/${date.getFullYear()}`;
+                                            const time = date.toLocaleTimeString(); 
                                             return (
                                                 <div key={index}>
                                                     <img src={item.thumbnail} className="w-full h-[200px]" />
                                                     <div className="px-4 bg-[#fff]">
-                                                        <p className="text-[10px] text-[#707070] pt-4 h-6">{formattedDate}</p>
+                                                        <p className="text-[10px] text-[#707070] pt-4 h-6">{formattedDate} {time}</p>
                                                         <p className="text-lg text-[#000] font-bold pt-4 h-16">{item.title}</p>
                                                         <p className="text-xs text-[#707070] pt-4 h-12 line-clamp-2">{item.shortDescription}</p>
                                                         <button className="px-4 py-2 border-[1px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>

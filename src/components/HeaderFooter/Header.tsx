@@ -135,7 +135,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
               <div className="header-logo-section">
                 <Link href="/" className="header_logo">
                   <img
-                    src={websiteLogo}
+                    src={websiteLogo ? websiteLogo : "/img/home-logo-left.png"}
                     alt="Home Logo Left"
                     width={100}
                     height={50}
@@ -146,7 +146,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                   className="header-right-logo header-logo-for-mobile"
                 >
                   <img
-                    src={websiteLogo}
+                    src={websiteLogo ? websiteLogo : "/img/home-logo-left.png"}
                     alt="Home Logo Right"
                     width={100}
                     height={50}
@@ -285,7 +285,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
 
           <Link href="/" className="header-right-logo header-logo-for-desktop">
             <img
-              src={websiteLogo2}
+              src={websiteLogo2 ? websiteLogo2 : "/img/home-logo-left-2.png"}
               alt="Home Logo Right"
               width={100}
               height={50}

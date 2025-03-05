@@ -475,7 +475,8 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                         return (
                                             <span key={index}>
                                                 <img src={item.image} />
-                                                <p>{item.name} <br /> {item.designation}</p>
+                                                <p className="font-[--AvenirLTStd-Heavy]">{item.name}</p>
+                                                <span>{item.designation}</span>
                                             </span>
                                         )
                                     })}

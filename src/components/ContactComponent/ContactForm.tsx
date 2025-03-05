@@ -171,7 +171,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                             <div className="flex gap-5 w-full mt-5 ContactSecondRow">
                                 <div className="flex items-center justify-center gap-4 border-[#717171] py-1 w-full ContactInput">
                                     <label>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="26.984" viewBox="0 0 25 26.984">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="27.984" viewBox="0 0 25 26.984">
                                             <g id="noun-email-5855540" transform="translate(-16.258 -13.028)">
                                                 <path id="Path_39" data-name="Path 39" d="M151.692,261.151a2.465,2.465,0,0,1,.566,1.576v11.809a2.476,2.476,0,0,1-2.476,2.476H129.734a2.476,2.476,0,0,1-2.476-2.476V262.727a2.466,2.466,0,0,1,.534-1.536.363.363,0,0,1,.095-.167l2.781-2.78v-2.679a1.407,1.407,0,0,1,1.407-1.407h2.679l3.526-3.527a2.061,2.061,0,0,1,2.914,0l3.527,3.527h2.722a1.407,1.407,0,0,1,1.407,1.407v2.722l2.78,2.781a.365.365,0,0,1,.032.036A.394.394,0,0,1,151.692,261.151Zm-23.479.712a1.741,1.741,0,0,0-.228.864v11.809a1.749,1.749,0,0,0,1.749,1.749h20.048a1.749,1.749,0,0,0,1.749-1.749V262.727a1.739,1.739,0,0,0-.239-.883l-9.356,7.174,4.914,3.086a.364.364,0,1,1-.387.616l-5.143-3.23-1.362,1.044a.363.363,0,0,1-.443,0l-1.342-1.029-5.12,3.215a.364.364,0,0,1-.387-.616l4.891-3.071Zm2.454-2.591-2.013,2.013,2.013,1.544Zm5.114-5.114h7.91l-3.012-3.012a1.334,1.334,0,0,0-1.885,0Zm13.067,5.157V262.8l1.973-1.513Zm-9.112,10.472,8.385-6.446v-7.776a.68.68,0,0,0-.68-.68H132.075a.68.68,0,0,0-.68.68v7.8Z" transform="translate(-111 -237)" fill="#212121" fillRule="evenodd" />
                                             </g>
@@ -183,7 +183,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
 
                                 <div className="flex items-center justify-center gap-4 border-[#717171] py-1 w-full ContactInput">
                                     <label>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="25.506" height="25.506" viewBox="0 0 25.506 25.506">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="25.506" height="26.506" viewBox="0 0 25.506 25.506">
                                             <g id="Group_1" data-name="Group 1" transform="translate(-643 -5504)">
                                                 <g id="noun-comment-7411007" transform="translate(643 5504)">
                                                     <path id="Path_736" data-name="Path 736" d="M22.752,10.638A12.115,12.115,0,0,1,30.9,31.719a.32.32,0,0,0-.1.247.315.315,0,0,0,.121.239l3.355,2.664H22.752a12.115,12.115,0,1,1,0-24.231ZM35.505,22.753A12.753,12.753,0,1,0,22.752,35.506H35.186a.318.318,0,0,0,.2-.568l-3.782-3a12.716,12.716,0,0,0,3.9-9.182Z" transform="translate(-9.999 -10)" fillRule="evenodd" />
@@ -216,7 +216,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                             {errors.message && <span className="text-red-500">This field is required</span>}
 
 
-                            <button type="submit" className="bg-[var(--red-color)] flex justify-center items-center w-full mt-10 py-2 font-extrabold font-20px text-white" disabled={loading}>
+                            <button type="submit" className="bg-[var(--red-color)] flex justify-center items-center lg:px-14 xs:w-full mt-10 py-2 font-extrabold font-20px text-white" disabled={loading}>
                                 {loading ? (
                                     <span className="loader"></span>
                                 ) : (

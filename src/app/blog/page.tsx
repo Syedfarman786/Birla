@@ -64,7 +64,7 @@ const BlogPage = () => {
                     <button className="border-t-[2px] border-b-[2px] border-[var(--red-color)] px-20 py-3 self-center flex" onClick={loadMoreData}><p>Load More</p></button>
                 </section>
             )}
-            <BlogVideo blogVideoData={blogData?.cms.commitment} />
+            {/* <BlogVideo blogVideoData={blogData?.cms.commitment} /> */}
             <Link href="#" className="fixes-label">
                 Reach us
             </Link>

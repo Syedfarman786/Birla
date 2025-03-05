@@ -78,6 +78,8 @@
   }
   .mobile-left-sec{
     padding:20px;
+    background: #f9f9f9;
+    box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
   }
   .health-and-well-sec-main-sec .mobile-left-sec{
     background: #f9f9f9;
@@ -85,6 +87,7 @@
   }
   .mobile-left-sec img {
     width: 100%;
+    /* width: auto; */
   }
   .mobile-right-sec {
     padding-top: 2.5%;

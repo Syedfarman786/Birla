@@ -87,7 +87,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                 <div className="charminar-slider-sec-main">
                     <div className="container_">
                         <p className="pagination-content">{productsData?.description}</p>
-                        <h3 className="main-heading">Our Offerings</h3>
+                        <h2 className="main-heading">Our offerings</h2>
                         <div id="solution-slider-mode-slider3">
 
                             {productsData?.products && productsData?.products.length > 3 ? (
@@ -101,7 +101,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <div>
                                                     <h3>{item.title}</h3>
                                                     <p>{item.shortDescription}</p>
-                                                    <a href="#" className="main-btn">Enquire now</a>
+                                                    <a href="#" className="main-btn">Know more</a>
                                                 </div>
                                             </div>
                                         )
@@ -116,7 +116,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <div>
                                                     <h3>{item.title}</h3>
                                                     <p>{item.shortDescription}</p>
-                                                    <a href="#" className="main-btn">Enquire now</a>
+                                                    <a href="#" className="main-btn">Know more</a>
                                                 </div>
                                             </div>
                                         )

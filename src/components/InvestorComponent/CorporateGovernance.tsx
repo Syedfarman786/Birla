@@ -14,11 +14,11 @@ const tabs = [
     { id: 'tab5', label: 'Investor Contact' }
 ];
 
-interface IPropsGovernance{
-    governanceData ?: InvestorGovernance
+interface IPropsGovernance {
+    governanceData?: InvestorGovernance
 }
 
-const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
+const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
     const [activeTab, setActivetab] = useState(0);
     const [selectedTab, setSelectedTab] = useState(tabs[0]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -104,98 +104,7 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
             </div>
         )
     };
-    // const settings = {
-    //     slidesToShow: 1,
-    //     slidesToScroll: 1,
-    //     arrows: true,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: true,
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />
-    // };
 
-    // const settings1 = {
-    //     slidesToShow: 5,
-    //     slidesToScroll: 1,
-    //     arrows: true,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: true,
-    //     centerMode: true,
-    //     centerPadding: '0px',
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />,
-    //     responsive: [
-    //         {
-    //             breakpoint: 991,
-    //             settings: {
-    //                 slidesToShow: 3,
-    //                 slidesToScroll: 1,
-    //             },
-    //         },
-    //         {
-    //             breakpoint: 768,
-    //             settings: {
-    //                 slidesToShow: 1,
-    //                 slidesToScroll: 1,
-    //             }
-    //         }
-    //     ],
-    // };
-
-    // const MainSlidersettings = {
-    //     slidesToShow: 1,
-    //     slidesToScroll: 1,
-    //     arrows: true,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: false,
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />,
-    //     asNavFor: thumbnailSlider,
-    // };
-
-    // const thumbnailSlidersettings = {
-    //     slidesToShow: 5,
-    //     slidesToScroll: 1,
-    //     arrows: false,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: false,
-    //     centerMode: true,
-    //     centerPadding: '0px',
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />,
-    //     beforeChange: (current: number, next: number) => setActiveSlide(next),
-    //     asNavFor: mainSlider,
-    //     responsive: [
-    //         {
-    //             breakpoint: 991,
-    //             settings: {
-    //                 slidesToShow: 3,
-    //                 slidesToScroll: 1,
-    //             },
-    //         },
-    //         {
-    //             breakpoint: 768,
-    //             settings: {
-    //                 slidesToShow: 1,
-    //                 slidesToScroll: 1,
-    //             }
-    //         }
-    //     ],
-    // };
-
-    const disclosureData = ["Investors/ Analyst Meet", "Stock Exchange Disclosures", "Board Meeting", "Annual General Meetings", "Postel Ballet", "Subsidiary Financials", "Codes and Policies" , "Terms & Conditions of Appointment of IDs", "Shareholding Pattern", "Credit Rating" , "Familiarization Program", "Secretarial Compliance Report", "Annual Return", "Contact Details of KMPs"]
 
 
     return (
@@ -204,7 +113,7 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
                 <div className="container_">
                     <h3>{governanceData?.heading}</h3>
                     <div className="company-tab-heading !justify-between for-desktop" >
-                        {governanceData?.category.map((item,index) => {
+                        {governanceData?.category.map((item, index) => {
                             return (
                                 <Link key={index} href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)} style={{ fontSize: "var(--font-16px)" }} >{item.title}</Link>
                             )
@@ -239,9 +148,11 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
                         <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                             <div className="disclosure-container">
                                 {governanceData?.data["Corporate Overview"].map((item, index) => (
-                                    <div key={index} className="flex items-center gap-3">
+                                    <div key={index} className="flex items-center gap-2">
                                         <a>
-                                            {item.title}
+                                            <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                {item.title}
+                                            </p>
                                         </a>
                                         <img src="/arrow.svg" className="w-3" />
                                     </div>
@@ -253,7 +164,9 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
                                 {governanceData?.data["Board of Directors & its Committees"].map((item, index) => (
                                     <div key={index} className="flex items-center gap-3">
                                         <a>
-                                            {item.title}
+                                            <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                {item.title}
+                                            </p>
                                         </a>
                                         <img src="/arrow.svg" className="w-3" />
                                     </div>
@@ -265,7 +178,9 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
                                 {governanceData?.data["Disclosures Under Regulation 46"].map((item, index) => (
                                     <div key={index} className="flex items-center gap-3">
                                         <a>
-                                            {item.title}
+                                            <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                {item.title}
+                                            </p>
                                         </a>
                                         <img src="/arrow.svg" className="w-3" />
                                     </div>
@@ -277,7 +192,9 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
                                 {governanceData?.data["Other Disclosures"].map((item, index) => (
                                     <div key={index} className="flex items-center gap-3">
                                         <a>
-                                            {item.title}
+                                            <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                {item.title}
+                                            </p>
                                         </a>
                                         <img src="/arrow.svg" className="w-3" />
                                     </div>
@@ -289,7 +206,9 @@ const CorporateGovernance = ({governanceData} : IPropsGovernance) => {
                                 {governanceData?.data["Investor Contact"].map((item, index) => (
                                     <div key={index} className="flex items-center gap-3">
                                         <a>
-                                            {item.title}
+                                            <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                {item.title}
+                                            </p>
                                         </a>
                                         <img src="/arrow.svg" className="w-3" />
                                     </div>

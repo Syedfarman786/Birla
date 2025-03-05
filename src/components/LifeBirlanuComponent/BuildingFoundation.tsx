@@ -11,7 +11,7 @@ const BuildingFoundation = ({ lifeFoundation }: IPropsLifeFoundation) => {
     return (
         <section className="lg:mt-[100px]">
             <div className="container_">
-                <p className="text-center lg:mx-20">
+                <p className="text-center text-xl lg:mx-20">
                     Lorem ipsum dolor sit amet consectetur adipisicing elit. In minima voluptatibus eius laudantium, itaque numquam. Pariatur a quos sed sunt. Accusantium odit aspernatur dolorum illum eum asperiores, adipisci consequatur ut? Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio explicabo delectus sequi ducimus eveniet doloribus porro veniam. Tempore, ipsa aliquid, quidem vel totam facilis ut possimus debitis enim pariatur ea.
                 </p>
                 <h3 className="text-center mt-14">{lifeFoundation?.heading}</h3>
@@ -34,7 +34,7 @@ const BuildingFoundation = ({ lifeFoundation }: IPropsLifeFoundation) => {
                                 ) : (
                                     <img src={item.image} className="w-100 h-[70px]" />
                                 )}
-                                <p className="text-center">{item.description}</p>
+                                <p className="text-center text-lg">{item.description}</p>
                             </div>
                         );
                     })}

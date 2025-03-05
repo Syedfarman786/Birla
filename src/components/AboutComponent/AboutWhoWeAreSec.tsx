@@ -97,7 +97,7 @@ const Awards = ({aboutWhoWeAreData} : IPropsAboutBanner) => {
 
     return (
         <>
-        <section className="about-page-center-mode-slider-sec AboutWhoWeAreSec">
+        <section className="about-page-center-mode-slider-sec AboutWhoWeAreSec mt-[4%]">
             <div className="our-solution-sec">
                 <div className="container_">
                 <h3 className="main-heading mb-8">{aboutWhoWeAreData?.heading}</h3>
@@ -124,8 +124,8 @@ const Awards = ({aboutWhoWeAreData} : IPropsAboutBanner) => {
                             </div>
 
                         }
-                        <div className="AboutWhoWeAreSecContent">
-                            <p>{aboutWhoWeAreData?.description}</p>
+                        <div className="AboutWhoWeAreSecContent" dangerouslySetInnerHTML={{__html : aboutWhoWeAreData?.description || ""}}>
+                            {/* <p>{aboutWhoWeAreData?.description}</p> */}
                         </div> 
                     </div>
                 </div>

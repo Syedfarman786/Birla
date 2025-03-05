@@ -38,7 +38,8 @@ export interface Section {
 
 export interface Projects {
     title : string,
-    thumbnail : string
+    thumbnail ?: string,
+    image ?: string,
 }
 
 export interface CSR {

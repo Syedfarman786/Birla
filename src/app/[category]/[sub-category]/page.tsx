@@ -6,50 +6,65 @@ import AboutBanner from "../../../components/AboutComponent/AboutBanner";
 import Link from "next/link";
 import { SubCategoryResponse } from "@/services/types/subCategoryPageType";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import "../../../components/SubCategoryComponent/style.css";
+import NotFound from "@/app/[...not-found]/page";
 
 const SubCategory = () => {
 
-    const params = useParams()
-    const subCategory = params["sub-category"] as string;
-    console.log(subCategory, "---------slug");
+  const params = useParams()
+  const router = useRouter()
+  const subCategory = params["sub-category"] as string;
+  console.log(subCategory, "---------slug");
 
-    const [subCategoryData, setSubCategoryData] = useState<SubCategoryResponse | null>(null);
+  if (subCategory === "not-found") {
+    NotFound();
+  }
 
-    useEffect(() => {
-        getSubCategoryData();
-    }, [])
+  const [subCategoryData, setSubCategoryData] = useState<SubCategoryResponse | null>(null);
 
-    const getSubCategoryData = async () => {
-        const response = await PageService.getPageContent<SubCategoryResponse>(`/subcategory/${subCategory}`)
-        console.log(response, "------------response");
-        setSubCategoryData(response);
+  useEffect(() => {
+    getSubCategoryData();
+  }, [])
+
+  const getSubCategoryData = async () => {
+    try{
+
+      const response = await PageService.getPageContent<SubCategoryResponse>(`/subcategory/${subCategory}`)
+      console.log(response, "------------response");
+      if(!response){
+        router.push("/not-found")
+      }
+      setSubCategoryData(response);
+    }catch (error){
+      console.log("Error : ", error);
+      router.push("/not-found")
     }
+  }
 
-    const breadcrumbData = [
-        { label: "Home", href: "/" },
-        { label: "Pipes & Fittings", href: "/category" },
-        { label: "CPVC Pipes and Fittings", href: "" },
-    ];
+  const breadcrumbData = [
+    { label: "Home", href: "/" },
+    { label: "Pipes & Fittings", href: "/category" },
+    { label: "CPVC Pipes and Fittings", href: "" },
+  ];
 
-    const AboutBannerContent = {
-        heading: "CPVC Pipes and Fittings",
-        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum <br /> has been the industry's standard dummy text ever since the 1500s.",
-        img: "/img/sub-category-banner.png"
-    }
+  const AboutBannerContent = {
+    heading: "CPVC Pipes and Fittings",
+    description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum <br /> has been the industry's standard dummy text ever since the 1500s.",
+    img: "/img/sub-category-banner.png"
+  }
 
 
-    return (
-        <>
-            <AboutBanner heading={subCategoryData?.data.title} description={subCategoryData?.data.shortDescription} desktopImg={subCategoryData?.data.thumbnailImage} />
-            <AboutPagePagination items={breadcrumbData} />
-            <ProductListing productData={subCategoryData?.data} />
-            <Link href="#" className="fixes-label">
-                Reach us
-            </Link>
-        </>
-    );
+  return (
+    <>
+      <AboutBanner heading={subCategoryData?.data.title} description={subCategoryData?.data.shortDescription} desktopImg={subCategoryData?.data.thumbnailImage} />
+      <AboutPagePagination items={breadcrumbData} />
+      <ProductListing productData={subCategoryData?.data} />
+      <Link href="#" className="fixes-label">
+        Reach us
+      </Link>
+    </>
+  );
 }
 
 export default SubCategory;
