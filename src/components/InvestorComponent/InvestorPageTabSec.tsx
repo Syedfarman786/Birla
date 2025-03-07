@@ -150,13 +150,14 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                         <div className={`company-content-slides-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                             {isMobile ? (
                                 <div className="financial-card-sec mt-5">
-                                    <div className="container_">
-                                        <Slider ref={sliderRef} {...settings}>
+                                    <div className="grid grid-cols-2 gap-8">
+                                        {/* <Slider ref={sliderRef} {...settings}> */}
                                             {financialData?.consolidated.data.map((item, index) => {
                                                 return (
-                                                    <div className="financial-card" key={index}>
-                                                        <img src={item.image} />
-                                                        <h2>
+                                                    <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
+                                                    onMouseLeave={() => setHoveredIndex(null)}>
+                                                        <img className="w-[50%] h-[50%] object-contain" src={hoveredIndex === index ? item.hoverImage : item.image} />
+                                                        <h2 className="text-xl mt-4">
                                                             {item.title}
                                                         </h2>
                                                         <p>
@@ -165,7 +166,7 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                                                     </div>
                                                 )
                                             })}
-                                        </Slider>
+                                        {/* </Slider> */}
                                     </div>
                                 </div>
                             ) : (

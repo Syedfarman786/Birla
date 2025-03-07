@@ -4,11 +4,11 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { InvestorInsights } from "@/services/types/investorPageType";
 
-interface IPropsReport{
-    reportData ?: InvestorInsights
+interface IPropsReport {
+    reportData?: InvestorInsights
 }
 
-const ImageReport = ({reportData} : IPropsReport) => {
+const ImageReport = ({ reportData }: IPropsReport) => {
     const [isMobile, setIsMobile] = useState(false);
 
     const sliderRef = useRef<Slider>(null);
@@ -85,20 +85,18 @@ const ImageReport = ({reportData} : IPropsReport) => {
     return (
         <div>
             {isMobile ? (
-                <div className="container_">
-                    <Slider ref={sliderRef} {...settings}>
-                        {
-                            reportData?.insight.map((item, index) => (
-                                <div className="text-center" key={index}>
-                                    <img src={item.image} className="mx-auto w-[80%]" />
-                                    <h4>{item.title}</h4>
-                                </div>
-                            ))
-                        }
-                    </Slider>
+                <div className="image-report-container container_">
+                    {
+                        reportData?.insight.map((item, index) => (
+                            <div key={index}>
+                                <img src={item.image} />
+                                <h4>{item.title}</h4>
+                            </div>
+                        ))
+                    }
                 </div>
             ) : (
-                <div className=" image-report-container container_">
+                <div className="image-report-container container_">
                     {
                         reportData?.insight.map((item, index) => (
                             <div key={index}>

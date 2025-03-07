@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import { NewsroomNews, NewsroomPressRelease, NewsroomResourceLibrary } from "@/services/types/newroomPageType";
 import { PageService } from "@/services/api/endpoints/pageService";
@@ -11,7 +10,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaCalendarAlt } from "react-icons/fa";
-import { data } from "jquery";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
 
 const tabs = [
     { id: 'tab1', label: 'In the News' },
@@ -190,7 +191,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                     </div>
                     <div className="company-tab-heading for-mobile">
                         <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                            {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
+                            {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                         </Link>
                         {isDropdownOpen && (
                             <div className="tab-heading-slides">

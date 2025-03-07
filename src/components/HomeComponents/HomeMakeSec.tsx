@@ -295,23 +295,23 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                                         <div className="webContent">
                                             {/* <p>{tab.description}</p> */}
                                             <p dangerouslySetInnerHTML={{ __html: tab.description }} />
-                                            <h6>Recent Developments</h6>
+                                            {/* <h6>Recent Developments</h6>
                                             <div className="seventeen-sec">
                                                 <h2>17 <span>Patents Granted</span></h2>
                                                 <h2>8 <span>PCT Application Granted</span></h2>
-                                            </div>
+                                            </div> */}
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="web-content-sec">
                                         <div className="webContent">
                                             {/* <p>{tab.description}</p> */}
-                                            <p dangerouslySetInnerHTML={{ __html: tab.description }} />
-                                            <h6>Recent Developments</h6>
+                                            <div dangerouslySetInnerHTML={{ __html: tab.description }} />
+                                            {/* <h6>Recent Developments</h6>
                                             <div className="seventeen-sec">
                                                 <h2>17 <span>Patents Granted</span></h2>
                                                 <h2>8 <span>PCT Application Granted</span></h2>
-                                            </div>
+                                            </div> */}
                                         </div>
                                         <div className="webImg">
                                             <img src={tab.image} alt={tab.name} className="h-full" />

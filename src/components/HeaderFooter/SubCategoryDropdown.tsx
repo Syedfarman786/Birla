@@ -13,7 +13,7 @@ interface SubCategoryDropdownProps {
     subCategoryToggle: () => void;
 }
 
-const SubCategoryDropdown: React.FC<SubCategoryDropdownProps> = ({ categoryData, subCategoryToggle }) => {
+const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDropdownProps) => {
     // console.log(categoryData.submenuList.flat().map((item) => console.log(item)), "-----------categoryData");
     return (
         <div className="dropdown-main-inner-sub dekstop-dropdown-icon">

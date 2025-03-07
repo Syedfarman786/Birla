@@ -3,6 +3,9 @@ import { PeopleAtBirlaNu } from "@/services/types/lifeBirlaNuPageType";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Slider from "react-slick";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
 
 const tabs = [
     { id: 'tab1', label: 'Culture' },
@@ -219,7 +222,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                 </div>
                 <div className="company-tab-heading for-mobile">
                     <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                        {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
+                        {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                     </Link>
                     {isDropdownOpen && (
                         <div className="tab-heading-slides">
@@ -386,7 +389,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                             <div>
                                 <p className="text-center text-lg">{lifePeople?.diversity.title}</p>
                                 <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
-                                    {/* <div> */}
                                     {Array.from({ length: totalColumns }).map((_, columnIndex) => (
                                         <div key={columnIndex}>
                                             {lifePeople?.diversity.values

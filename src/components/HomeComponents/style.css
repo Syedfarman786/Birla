@@ -108,8 +108,12 @@
 .webContent p{
   font-size: var(--font-26px);
 }
-.seventeen-sec h5{
+/* .seventeen-sec h5{
   font-size:28px;
+} */
+.webContent h3{
+  font-size:28px;
+  text-align: left !important;
 }
 .HomeMakeThirdTabSlider .slider-left-btn {
   left:-10%;
@@ -286,7 +290,7 @@ background: #fff;
 }
 .MakeSecTopContent p {
   text-align: center;
-  width: 60%;
+  /* width: 60%; */
   margin: auto;
 }
 .make-top-img-sec {
@@ -304,11 +308,11 @@ background: #fff;
   width: 89%;
   margin: auto;
 }
-.seventeen-sec h2 span {
+.webContent h2 span {
   font-family: var(--Avenir-Regular);
   font-size: var(--font-24px);
 }
-.seventeen-sec {
+.webContent {
   display: flex;
   flex-wrap: wrap;
   gap: 6%;
@@ -800,14 +804,14 @@ background: #fff;
   .HomeMakeSec .slider-right-btn{
     top: 50%!important;
   }
-  .seventeen-sec h2{
+  .webContent h2{
     width: 100%;
   }
   .HomeMakeSec .company-tab-content-sec .company-content-slides.container_{
     margin: 0;
   }
   .HomeProductSec .slick-current.slick-active .our-solution-card {
-    padding: 17px 8% 5%;
+    padding: 17px 11% 5%;
   }
   /*home banner*/
   .home-banner-main.roofing-solution-banner p {
@@ -1022,7 +1026,7 @@ background: #fff;
     flex-direction: column;
     row-gap: 27px;
   }
-  .seventeen-sec h5 {
+  .webContent h3 {
     width: 100%;
   }
   .webImg {

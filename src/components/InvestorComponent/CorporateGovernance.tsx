@@ -5,6 +5,10 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { InvestorGovernance } from "@/services/types/investorPageType";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
+
 
 const tabs = [
     { id: 'tab1', label: 'Corporate Overview' },
@@ -118,15 +122,10 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                                 <Link key={index} href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)} style={{ fontSize: "var(--font-16px)" }} >{item.title}</Link>
                             )
                         })}
-                        {/* <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)} style={{ fontSize: "var(--font-16px)" }} >Corporate Overview</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)} style={{ fontSize: "var(--font-16px)" }}>Board of Directors & its Committees</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 2 ? 'active' : ''}`} onClick={() => setActivetab(2)} style={{ fontSize: "var(--font-16px)" }}>Disclosurs Under Regulatio 46</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 3 ? 'active' : ''}`} onClick={() => setActivetab(3)} style={{ fontSize: "var(--font-16px)" }}>Other Disclosures</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 4 ? 'active' : ''}`} onClick={() => setActivetab(4)} style={{ fontSize: "var(--font-16px)" }}>Investor Contact</Link> */}
                     </div>
                     <div className="company-tab-heading for-mobile">
                         <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                            {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
+                            {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                         </Link>
                         {isDropdownOpen && (
                             <div className="tab-heading-slides">
@@ -145,7 +144,31 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                 </div>
                 <div className="container_ company-tab-content-sec max-w-[100%] my-auto mx-[5%]">
                     <div className="company-content-slides !border-none" key={activeTab}>
-                        <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
+
+                        {governanceData?.category.map((category, index) => (
+                            <div
+                                key={category.id}
+                                className={`company-content-slides-main second-tab-mobile-main ${activeTab === index ? "active" : ""
+                                    }`}
+                                id={`tab${index + 1}`}
+                            >
+                                <div className="disclosure-container">
+                                    {/* @ts-ignore */}
+                                    {governanceData?.data[category.title]?.map((item : any, itemIndex : number) => (
+                                        <div key={itemIndex} className="flex items-center gap-3">
+                                            <a>
+                                                <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                    {item.title}
+                                                </p>
+                                            </a>
+                                            <img src="/arrow.svg" className="w-3" />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+
+                        {/* <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                             <div className="disclosure-container">
                                 {governanceData?.data["Corporate Overview"].map((item, index) => (
                                     <div key={index} className="flex items-center gap-2">
@@ -214,7 +237,7 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>

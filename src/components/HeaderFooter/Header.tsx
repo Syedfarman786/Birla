@@ -7,6 +7,8 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { HeaderSection, SubHeader } from "@/services/types/settingsType";
 import DropdownMain from "./DropdownMain";
 import SubCategoryDropdown from "./SubCategoryDropdown";
+import MobileCategoryDropdown from "./MobileCategoryDropdown";
+import MobileSubCategoryDropdown from "./MobileSubCategoryDropdown";
 
 interface IPropsHeader {
   websiteLogo?: string,
@@ -18,6 +20,8 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   const [showHeader, setShowHeader] = useState<boolean>(false);
   const [isSticky, setIsSticky] = useState<boolean>(false);
   const [showSubCategory, setShowSubCategory] = useState<boolean>(false);
+  const [showMobielSubCategory, setShowMobileSubCategory] = useState<boolean>(false);
+  const [showMobileCategory, setShowMobileCategory] = useState(false);
 
   const pathname = usePathname()
 
@@ -46,6 +50,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   // };
 
   const [selectedSubCategory, setSelectedSubCategory] = useState<SubHeader | null>(null);
+  const [selectedMobileSubCategory, setSelectedMobileSubCategory] = useState<SubHeader | null>(null);
 
   const subCategoryToggle = (category?: SubHeader) => {
     console.log(category, "---------category")
@@ -55,6 +60,17 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
     } else {
       setShowSubCategory(false);
       setSelectedSubCategory(null);
+    }
+  };
+
+  const mobileSubCategoryToggle = (category?: SubHeader) => {
+    console.log(category, "---------category")
+    if (category) {
+      setSelectedMobileSubCategory(category); // Set selected category data
+      setShowMobileSubCategory(true);
+    } else {
+      setShowMobileSubCategory(false);
+      setSelectedMobileSubCategory(null);
     }
   };
 
@@ -306,30 +322,29 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
             </Link>
           </div>
           <nav className={`header_nav ${showHeader ? "show" : ""}`}>
-            <ul>
-              {header?.map((menu) => {
-                return (
-                  <li key={menu.id}>
-                    <Link href={menu.clickable ? `/${menu.link}` : "#"} onClick={toggleHeader}>{menu.name}</Link>
-                  </li>
-                )
-              })}
-              {/* <li>
-                <Link href="/about-us" onClick={toggleHeader}>About us</Link>
-              </li>
-              <li className="for-dropdown-hover">
-                <Link href="/products" onClick={toggleHeader}>Products & Services</Link>
-              </li>
-              <li>
-                <Link href="/investor" onClick={toggleHeader}>Investors</Link>
-              </li>
-              <li>
-                <Link href="#">Resources</Link>
-              </li>
-              <li>
-                <Link href="#">Careers</Link>
-              </li> */}
-            </ul>
+            {showMobielSubCategory ? <MobileSubCategoryDropdown selectedMobileSubCategory={selectedMobileSubCategory} mobileSubCategoryToggle={mobileSubCategoryToggle} /> :
+              <ul>
+                {header?.map((menu) => {
+                  return (
+                    <li key={menu.id}>
+                      <Link href={menu.clickable ? `/${menu.link}` : ""} onClick={() => {
+                        if (menu.name === "Products") {
+                          setShowMobileCategory(!showMobileCategory);
+                        } else {
+                          toggleHeader();
+                        }
+                      }}>{menu.name}</Link>
+
+                      {menu.name === "Products" && showMobileCategory && (
+                        <div className="mobile-category-dropdown">
+                          <MobileCategoryDropdown subCategory={menu.children} mobileSubCategoryToggle={mobileSubCategoryToggle} />
+                        </div>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            }
           </nav>
           <div
             className={`ham ${showHeader ? "open" : ""}`}
