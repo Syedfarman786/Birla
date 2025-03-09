@@ -33,7 +33,17 @@ const OfficeAddress = ({ officeDetails }: IPropsOfficeDetails) => {
                                 </svg>
                             </a>
                         </button> */}
-                        <img src={item.image} className="w-[100%] h-[300px]" alt="Corporate Office" />
+                        <div className="relative">
+                            <a href="#">
+                                <img src={item.image} className="w-[100%] h-[300px]" alt="Corporate Office" />
+                                <img src="img/map-img.png" className="mapBtn" alt="" />
+                            </a>
+                        </div>
+                        {/* <div className="mapBtnImageSec">
+                            <a href="#">
+                                <img src=c"img/map-img.png" alt="" />
+                            </a>
+                        </div> */}
                         {index < officeData.length - 1 && (
                             <div className="absolute top-0 right-[-65px] w-[1px] bg-gray-300 h-full" />
                         )}

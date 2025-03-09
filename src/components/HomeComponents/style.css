@@ -42,11 +42,6 @@
   object-fit: cover;
   object-position: center;
 }
-.banner-slide-content {
-  /* padding-left: 3.5%!important; */
-  align-items: flex-start!important;
-  
-}
 .banner-slide-content p {
   color: #fff;
   font-size: var(--font-36px);
@@ -342,7 +337,7 @@ background: #fff;
   font-family: var(--AvenirLTStd-Black);
 }
 .home-building-sec {
-  margin: 10% 0 5%;
+  margin: 5% 0 5%;
   height: auto !important;
 }
 /*state sec*/
@@ -478,7 +473,7 @@ background: #fff;
   width: 100%;
 }
 .home-newsroom-sec {
-  margin: 10% 0;
+  margin:6% 0;
 }
 .company-content-slides-main.LeaderShip .NewsRoomNav {
   margin: 0;
@@ -503,7 +498,10 @@ background: #fff;
   display: block;
 }
 .Newsroom-sec .slick-slide img {
+  height: 128px;
   width: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 .newsletter-left-for-mobile {
   display: none;

@@ -18,7 +18,7 @@ header a i.rotate {
   font-size: var(--font-21px);
   font-family: var(--AvenirLTStd-Heavy);
   margin-top: 3%;
-}
+} 
 header.sticky {
   position: fixed;
   top: 0;
@@ -739,9 +739,6 @@ footer h5 {
     transform: unset;
     margin-left: 6px;
   }
-  .mobile-second-ul a:first-child {
-    width: 43%;
-  }
   .mobile-second-ul a:nth-child(2):after {
     right: -14%;
   }
@@ -786,13 +783,14 @@ footer h5 {
   }
   .for-mobile-footer .footer-follow-us h5 {
     text-align: center;
-    margin-top: 10%;
+    margin-top:7%;
+    margin-bottom: 0;
   }
   .social-icons {
     justify-content: center;
   }
   .for-mobile-footer ul a {
-    width: 25%;
+    width:33%;
     text-align: center;
     position: relative;
     color: #3e3e3e;
@@ -810,6 +808,7 @@ footer h5 {
     top: 50%;
     transform: translate(-50%, -50%);
     right: 0;
+    display:none;
   }
   .for-mobile-footer .footer-follow-us {
     text-align: center;

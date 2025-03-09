@@ -224,9 +224,6 @@
   .disclosure-container .items-center{
     padding: 0 10px;
   }
-  .financial-card-sec{
-    display: unset;
-  }
   .company-tab-heading a.active {
     display: block!important
   }
@@ -247,8 +244,15 @@
   h4{
     margin-top:20px;
   }
+  #tab2 .financial-card-sec {
+    grid-template-columns:1fr 1fr;
+  }
   .financial-card-sec {
     grid-template-columns:1fr;
+    display: grid;
+  }
+  .financial-card img{
+    width: 55%;
   }
   .InvestorPageTabSec .slider-left-btn{
     left: -14%;
@@ -276,7 +280,7 @@
   }
   .image-report-container div {
     position: relative;
-    height: 50%;
+    height:180px;
   }
   .image-report-container div img {
     width: 100%;
@@ -285,11 +289,10 @@
   }
   .image-report-container div h4 {
     position: absolute;
-    bottom: 10px;
+    bottom: 26px;
     color: #fff;
     text-align: center;
     width: 100%;
-    height: 50%;
   }
   .company-tab-heading a.active{
     padding: 16px 29px;
