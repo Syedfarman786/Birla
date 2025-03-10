@@ -18,6 +18,7 @@ export interface Products {
     slug : string,
     shortDescription : string,
     thumbnail : string,
+    externalLink : string,
 }
 
 export interface About {

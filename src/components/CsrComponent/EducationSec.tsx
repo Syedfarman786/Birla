@@ -9,6 +9,8 @@ const EducationSec = ({ educationData }: IPropsEducation) => {
 
     // console.log(educationData, "----------educationData");
 
+    if(!educationData?.status) return null;
+
     return (
         <div className="health-and-well-sec education-sec container_">
             <h2 className="main-heading">{educationData?.heading}</h2>

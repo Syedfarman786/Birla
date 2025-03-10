@@ -25,9 +25,9 @@ const ProductPage = () => {
             <Benefits />
             <ProductDetailPageProfileSec />
             <RelatedProductSec />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach us
-            </Link>
+            </Link> */}
         </>
     );
 }

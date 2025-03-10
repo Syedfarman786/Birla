@@ -23,13 +23,13 @@ export interface StandaloneData{
 export interface Consolidated{
     data : ConsolidatedData[],
     heading : string,
-    status : string,
+    status : number,
 }
 
 export interface Standalone{
     data : StandaloneData[],
     heading : string,
-    status : string,
+    status : number,
 }
 
 export interface FinancialInfo{

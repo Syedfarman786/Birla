@@ -21,7 +21,7 @@ const CommittePage = ({ committeeData }: IPropsCommittee) => {
 
     const breadcrumbData = [
         { label: "Home" },
-        { label: "Investor" },
+        { label: "Investor"},
         { label: "Committee Compositions", href: "/Committee Compositions" },
     ];
 

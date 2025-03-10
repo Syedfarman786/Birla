@@ -37,6 +37,9 @@ import Header from "@/components/HeaderFooter/Header";
 import Footer from "@/components/HeaderFooter/Footer";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { Settings } from "@/services/types/settingsType";
+import Link from "next/link";
+import "./globals.css";
+import "../components/HeaderFooter/HeaderFooterCss.css";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const [settingsData, setSettingsData] = useState<Settings | null>(null);
@@ -67,6 +70,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         websiteLogo2={settingsData?.data.websiteLogo2}
         header={settingsData?.data.header}
       />
+      <Link href={settingsData?.data.reachUsButtonLink || ""} className="fixes-label">
+        {settingsData?.data.reachUsButtonName}
+      </Link>
       {children}
       <Footer
         footer1={settingsData?.data.footer1}

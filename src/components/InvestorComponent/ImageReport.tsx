@@ -13,9 +13,8 @@ const ImageReport = ({ reportData }: IPropsReport) => {
 
     const sliderRef = useRef<Slider>(null);
 
-    console.log(reportData, "-----------reportData");
-
-    // Slider settings    
+    // console.log(reportData, "-----------reportData");
+    
     function PrevArrow({ onClick }: { onClick: () => void }) {
         return (
             <div className="slider-left-btn" onClick={onClick}>
@@ -81,6 +80,8 @@ const ImageReport = ({ reportData }: IPropsReport) => {
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, []);
+
+    if(!reportData?.status) return null;
 
     return (
         <div>

@@ -8,6 +8,9 @@ const BuildingFoundation = ({ lifeFoundation }: IPropsLifeFoundation) => {
 
     // console.log(lifeFoundation, "---------lifefoundation")
 
+   
+    if (!lifeFoundation?.status) return null;
+
     return (
         <section className="lg:mt-[100px]">
             <div className="container_">

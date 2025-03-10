@@ -16,7 +16,7 @@ export interface LifeEmployees {
     buttonName : string,
     employees : Employees[],
     heading : string,
-    status : number,
+    status : string,
 }
 
 export interface LifeInsight{
@@ -71,7 +71,7 @@ export interface PeopleAtBirlaNu {
     diversity : LifeDiversity,
     leadership : LifeLeadership,
     heading : string,
-    status : number,
+    status : string,
     title : string
 }
 

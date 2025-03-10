@@ -24,7 +24,7 @@ const solutionPage = () => {
   const params = useParams()
   const router = useRouter();
   const category = params?.category as string;
-  console.log(category, "---------slug");
+  // console.log(category, "---------slug");
   // console.log("good the console runs")
 
   const [categoryData, setCategoryData] = useState<CategoryData | null>(null);
@@ -36,8 +36,6 @@ const solutionPage = () => {
   
   const getCategoryData = async () => {
     try {
-
-      console.log("good the console runs")
       const response = await PageService.getPageContent<CategoryData>(`category/${category}`);
       if (!response) {
         router.push("/not-found"); // Use Next.js's notFound instead of router.push
@@ -58,7 +56,7 @@ const solutionPage = () => {
 
   const breadcrumbData = [
     { label: "Home" },
-    { label: "Pipes and Fittings", href: "/category" }
+    { label: categoryData?.data.title, href: "/category" }
   ];
   const [customerSectionContent, setCustomerSectionContent] = useState({
     MainHeading: "Testimonials",
@@ -88,12 +86,12 @@ const solutionPage = () => {
       )}
       <CharminarPromiseSec promiseData={categoryData?.data.promise} />
       <CharminarAdvantageSec advantageData={categoryData?.data.advantage} />
-      <Awards homeProjectData={categoryData?.data.projects.projects} />
-      <HomeCustomerSection testimonialData={categoryData?.data.testimonials} />
+      <Awards homeProjectData={categoryData?.data.projects.projects} homeProjectDataStatus={categoryData?.data.projects.status} />
+      <HomeCustomerSection testimonialData={categoryData?.data.testimonials} testimonialDataStatus={categoryData?.data.testimonials.status.toString()} />
       <KeyClientsec clientData={categoryData?.data.clients} />
-      <Link href="/contact-us" className="fixes-label">
+      {/* <Link href="/contact-us" className="fixes-label">
         Reach us
-      </Link>
+      </Link> */}
     </>
   );
 };

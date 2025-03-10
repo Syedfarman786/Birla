@@ -42,6 +42,10 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
         };
     }, []);
 
+    if(!aboutPurposeSec?.status){
+        return null;
+    }
+
     return (
         <>
             <section className="who-we-are-sec innovation-sec OurPurposeSec">

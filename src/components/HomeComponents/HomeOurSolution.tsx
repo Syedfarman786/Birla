@@ -101,7 +101,7 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
 
             {homeProductsData?.map((product, index) => {
               return (
-                <Link href={`/${product.slug}`} passHref key={index}>
+                <Link href={product.externalLink ? `${product.externalLink}` : `/${product.slug}`} passHref key={index}>
                 <div
                   className={`our-solution-card ${index === activeSlide
                       ? 'center-slide'

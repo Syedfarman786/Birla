@@ -141,7 +141,7 @@
   /*advantage sec*/
   .advantage-sec .state-sec-inner {
     gap: 10%;
-    display: flex;
+    /* display: flex; */
   }
   .advantage-sec .state-sec-inner > div {
     column-gap: 3%;

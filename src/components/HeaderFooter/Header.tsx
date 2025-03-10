@@ -277,7 +277,6 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                         <Link
                           className={`${pathname === `/${menu.link}` ? "!text-[--red-color]" : "text-black"}`}
                           href={menu.clickable ? `/${menu.link}` : "#"}
-                        // onClick={() => menu.children && subCategoryToggle(menu.children)}
                         >
                           {menu.name}
                         </Link>
@@ -337,7 +336,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
 
                       {menu.name === "Products" && showMobileCategory && (
                         <div className="mobile-category-dropdown">
-                          <MobileCategoryDropdown subCategory={menu.children} mobileSubCategoryToggle={mobileSubCategoryToggle} />
+                          <MobileCategoryDropdown subCategory={menu.children} mobileSubCategoryToggle={mobileSubCategoryToggle} toggleHeader={toggleHeader} />
                         </div>
                       )}
                     </li>

@@ -6,12 +6,13 @@ import "slick-carousel/slick/slick-theme.css";
 import { CategoryTestimonials } from '@/services/types/categoryPageType';
 
 interface IPropsTestimonial {
-  testimonialData?: CategoryTestimonials
+  testimonialData?: CategoryTestimonials,
+  testimonialDataStatus ?: string
 }
 
-const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
+const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsTestimonial) => {
 
-  // console.log(testimonialData, "------------testimonialData")
+  // console.log(testimonialDataStatus, "------------testimonialData")
 
   const sliderRef = useRef<Slider>(null);
 
@@ -84,6 +85,9 @@ const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
       },
     ],
   };
+
+  const status = parseInt(testimonialDataStatus || "");
+  if (!status) return null;
 
   return (
     <section className="customer-sec-main">
@@ -162,7 +166,7 @@ const HomeCustomerSection = ({ testimonialData }: IPropsTestimonial) => {
               </div>
             )
           })} */}
-          {/* <div className="customer-left-sec">
+        {/* <div className="customer-left-sec">
             <iframe
               width="100%"
               height="315"

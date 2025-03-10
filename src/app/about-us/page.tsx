@@ -40,9 +40,9 @@ const AboutUsPage = () => {
       <AboutWhoWeAreSec aboutWhoWeAreData={aboutData?.whoWeAre} />
       <CompanyProfile aboutCompanyProfileData={aboutData?.companyProfile}/>
       <AboutOurPurposeSec aboutPurposeSec={aboutData?.value}/>
-      <Link href="#" className="fixes-label">
+      {/* <Link href="#" className="fixes-label">
         Reach us
-      </Link>
+      </Link> */}
     </>
   );
 };

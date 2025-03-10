@@ -2,7 +2,11 @@ export interface NewsroomCMSData{
     title : string,
     description : string,
     desktopBannerImage : string,
-    mobileBannerImage : string
+    mobileBannerImage : string,
+    heading : string,
+    phoneNumber : string,
+    email : string,
+    status : number
 }
 
 export interface NewsroomNewsData{

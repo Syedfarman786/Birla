@@ -6,10 +6,11 @@ import "slick-carousel/slick/slick-theme.css";
 import { Projects } from "@/services/types/homePageTypes";
 
 interface IPropsHomeProject {
-    homeProjectData?: Projects[]
+    homeProjectData?: Projects[],
+    homeProjectDataStatus?: string
 }
 
-const Awards = ({ homeProjectData }: IPropsHomeProject) => {
+const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) => {
 
     // Create a ref for the slider
     const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -96,6 +97,13 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
         ],
     };
 
+    if (!homeProjectData?.length) return null;
+
+    // Check status only if it exists
+    const status = homeProjectDataStatus ? parseInt(homeProjectDataStatus) : null;
+
+    // If status exists and is falsy (0, NaN, etc.), return null
+    if (status !== null && !status) return null;
 
     return (
         <>
@@ -104,24 +112,42 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
                     <div className="container_">
                         <h2 className="main-heading">Projects</h2>
                         {homeProjectData && homeProjectData?.length > 3 ?
-                            <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
-                                {homeProjectData?.map((item, index) => {
-                                    return (
-                                        <div className="our-solution-card" key={index}>
-                                            <img src={item.thumbnail || item.image} />
-                                            <div>
-                                                <p>{item.title}</p>
+                            <>
+                                {isMobile ? <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
+                                    {homeProjectData?.map((item, index) => {
+                                        return (
+                                            <div className="our-solution-card" key={index}>
+                                                <img src={item.thumbnail || item.image} />
+                                                <div>
+                                                    <p>{item.title}</p>
+                                                </div>
                                             </div>
-                                        </div>
+                                        )
+                                    })}
+                                </Slider> :
+                                    <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
+                                        {/* <> */}
+                                        {homeProjectData?.map((item, index) => {
+                                            return (
+                                                <div className="our-solution-card" key={index}>
+                                                    <img src={item.thumbnail || item.image} />
+                                                    <div>
+                                                        <p>{item.title}</p>
+                                                    </div>
+                                                </div>
 
-                                    )
-                                })}
-                            </Slider>
+                                            )
+                                        })}
+                                        {/* </> */}
+                                    </Slider>
+                                }
+                            </>
                             :
 
                             <div className="lg:grid lg:grid-cols-3 lg:gap-10">
                                 {isMobile ?
-                                    <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
+                                    <>
+                                        {/* <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider"> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
                                                 <div className="our-solution-card" key={index}>
@@ -132,10 +158,11 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
                                                 </div>
                                             )
                                         })}
-                                    </Slider>
-                                    : 
+                                        {/* </Slider> */}
+                                    </>
+                                    :
                                     <>
-                                        { homeProjectData?.map((item, index) => {
+                                        {homeProjectData?.map((item, index) => {
                                             return (
                                                 <div className="our-solution-card" key={index}>
                                                     <img src={item.thumbnail || item.image} />
@@ -147,7 +174,7 @@ const Awards = ({ homeProjectData }: IPropsHomeProject) => {
                                         }
                                         )}
                                     </>
-                                    
+
                                 }
                             </div>
                         }

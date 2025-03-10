@@ -107,7 +107,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
 
     // console.log(contactForm, "---------contactForm");
 
-    if (!contactForm?.status) return null; 
+    if (!contactForm?.status) return null;
     
     const onSubmit = async (data: object) => {
         setLoading(true);

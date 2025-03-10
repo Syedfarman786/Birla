@@ -48,16 +48,16 @@ const BlogPage = () => {
 
     const breadcrumbData = [
         { label: "Home" },
-        { label: "Blog", href: "/" }
+        { label: blogData?.cms.title, href: "/" }
     ];
 
     return (
         <>
             <AboutBanner heading={blogData?.cms.title} description={blogData?.cms.description} desktopImg={blogData?.cms.desktopBannerImage} mobileImg={blogData?.cms.mobileBannerImage} status={blogData?.status} />
             <AboutPagePagination items={breadcrumbData} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach Us
-            </Link>
+            </Link> */}
             <BlogCard blogCardData={blogData?.data} />
             {currentPage < lastPage && (
                 <section className="flex justify-center ">
