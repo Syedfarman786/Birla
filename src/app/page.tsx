@@ -39,9 +39,9 @@ const HomePage = () => {
       <HomeProjectSec homeProjectData={homePageData?.projects} />
       <HomeBuilding homeBuildingData={homePageData?.csr} />
       <HomeNewsRoom homeNewsroomData={homePageData?.newsroom} />
-      <Link href="/contact-us" className="fixes-label">
+      {/* <Link href="/contact-us" className="fixes-label">
         Reach us
-      </Link>
+      </Link> */}
     </>
   );
 };

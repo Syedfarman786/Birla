@@ -306,7 +306,7 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                                     <div className="web-content-sec">
                                         <div className="webContent">
                                             {/* <p>{tab.description}</p> */}
-                                            <div dangerouslySetInnerHTML={{ __html: tab.description }} />
+                                            <div className="webContentSub" dangerouslySetInnerHTML={{ __html: tab.description }} />
                                             {/* <h6>Recent Developments</h6>
                                             <div className="seventeen-sec">
                                                 <h2>17 <span>Patents Granted</span></h2>
@@ -314,7 +314,7 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                                             </div> */}
                                         </div>
                                         <div className="webImg">
-                                            <img src={tab.image} alt={tab.name} className="h-full" />
+                                            <img src={tab.image} alt={tab.name} className="h-full object-cover" />
                                         </div>
                                     </div>
                                 )}

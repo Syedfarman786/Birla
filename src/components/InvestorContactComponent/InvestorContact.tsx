@@ -37,7 +37,7 @@ const InvestorContact = ({investorData} : IPropsInvestor) => {
     const breadcrumbData = [
         { label: "Home" },
         { label: "Investors" },
-        { label: "Investor Contact", href: "/investor-contact" },
+        { label: investorData?.data.title, href: "/investor-contact" },
     ];
 
     return (

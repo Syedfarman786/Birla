@@ -266,6 +266,10 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         ],
     }
 
+    if(!aboutCompanyProfileData?.status){
+        return null;
+    }
+
     return (
         <>
             <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec">

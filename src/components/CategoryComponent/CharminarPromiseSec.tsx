@@ -9,8 +9,8 @@ interface IPropsPromiseData{
 const CharminarPromiseSec = ({promiseData} : IPropsPromiseData) =>{
 
     // console.log(promiseData, "-------promiseData")
-    const status = parseInt(promiseData?.status || "", 10);
-    if (!status) return null; 
+    const status = parseInt(promiseData?.status || "");
+    if (!status || promiseData?.video === "") return null;
     return(
         <section className="customer-sec-main charminar-promise-sec">
             <div className="container_">

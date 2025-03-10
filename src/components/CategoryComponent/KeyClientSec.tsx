@@ -44,7 +44,7 @@ interface IPropsClient {
 
 const KeyClientsec = ({ clientData }: IPropsClient) => {
 
-    console.log(clientData, "-----clientData");
+    // console.log(clientData, "-----clientData");
 
     const settings = {
         slidesToShow: 5,
@@ -66,6 +66,9 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
             }
         ]
     }
+
+    const status = parseInt(clientData?.status || "");
+    if (!status) return null;
 
     return (
         <section className="about-page-center-mode-slider-sec charminar-slider-sec latest-project-sec key-clients-sec CategoryKeySec">

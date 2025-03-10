@@ -89,6 +89,8 @@ const ProductListing = ({ productData }: IPropsProduct) => {
         nextArrow: <NextArrow onClick={() => { }} />
     }
 
+    if(!productData?.products.length) return null;
+
     return (
         <section className="about-page-center-mode-slider-sec productListings charminar-slider-sec mb-20">
             <div className="charminar-slider-sec-main">

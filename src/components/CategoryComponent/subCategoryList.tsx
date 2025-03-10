@@ -81,6 +81,10 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
         ]
     }
 
+    if(!productsData?.products.length){
+        return null;
+    }
+
     return (
         <>
             <section className="about-page-center-mode-slider-sec subCategoryListing charminar-slider-sec">
@@ -108,7 +112,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                     })}
                                 </Slider>
                             ) : (
-                                <div className="grid grid-cols-3 gap-5">
+                                <div className="grid grid-cols-3 xs:grid xs:grid-cols-1 gap-5">
                                     {productsData?.products.map((item, index) => {
                                         return (
                                             <div className="our-solution-card" key={index}>

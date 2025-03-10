@@ -12,7 +12,7 @@ const BoardOfDirector = ({ boardData }: IPropsBoard) => {
     // console.log(boardData, "-------------borrd")
     const params = useParams();
     const committee = params.slug as string;
-    console.log(committee, "----params")
+    // console.log(committee, "----params")
     return (
         <>
             <div className="BoardOfDirectorSec my-12">
@@ -20,6 +20,7 @@ const BoardOfDirector = ({ boardData }: IPropsBoard) => {
                     <h3 className="main-heading mb-10">{boardData?.firstDeparment.title}</h3>
                     <div className="BoardOfDirectorSec-inner">
                         {boardData?.firstCommittees.map((item, index) => {
+                            if(!item.isActive) return null;
                             return (
                                 <div className="committeProfile" key={index}>
                                     <img src={item.thumbnail} alt="" />

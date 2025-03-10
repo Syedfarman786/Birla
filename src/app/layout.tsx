@@ -1,8 +1,4 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import "../components/HeaderFooter/HeaderFooterCss.css";
-// import Header from "@/components/HeaderFooter/Header";
-// import Footer from "@/components/HeaderFooter/Footer";
 import ClientLayout from "./ClientLayout";
 
 export const metadata: Metadata = {

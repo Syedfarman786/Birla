@@ -95,6 +95,10 @@ const Awards = ({aboutWhoWeAreData} : IPropsAboutBanner) => {
         ],
     };
 
+    if(!aboutWhoWeAreData?.status){
+        return null;
+    }
+
     return (
         <>
         <section className="about-page-center-mode-slider-sec AboutWhoWeAreSec mt-[4%]">

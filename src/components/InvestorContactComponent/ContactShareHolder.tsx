@@ -8,6 +8,8 @@ const ContactShareHolder = ({ shareHolderData }: IPropsShareHolder) => {
 
     // console.log(shareHolderData, "-----------shareHolderData");
 
+    if(!shareHolderData?.status) return null;
+
     return (
         <section>
             <div className="container_">

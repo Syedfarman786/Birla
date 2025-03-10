@@ -11,20 +11,21 @@ import { InvestorPageData } from '@/services/types/investorPageType';
 import "../../components/InvestorComponent/style.css";
 
 
-const breadcrumbData = [
-    { label: "Home"},
-    { label: "Investors",href: "/"  }
-];
 
 const InvestorPage = () => {
-
+    
     const [investorData, setInvestorData] = useState<InvestorPageData | null>(null);
-
+    
     const getInvestorData = async() => {
         const response = await PageService.getPageContent<InvestorPageData>("/investor")
         console.log(response, "------response");
         setInvestorData(response)
     }
+
+    const breadcrumbData = [
+        { label: "Home"},
+        { label: investorData?.banner.title,href: "/"  }
+    ];
 
     useEffect(() => {
         getInvestorData();
@@ -37,9 +38,9 @@ const InvestorPage = () => {
             <InvestorPageTabSec financialData={investorData?.financialInfo} />
             <ImageReport reportData={investorData?.insights} />
             <CorporateGovernance governanceData={investorData?.governance} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach us
-            </Link>
+            </Link> */}
         </>
     );
 };

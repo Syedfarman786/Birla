@@ -11,6 +11,9 @@ interface IPropsLifeBanner {
 
 const AboutBanner = ({heading,description,desktopImg,mobileImg,status} : IPropsLifeBanner) => {
   // console.log(lifeBanner, "--------aboutBannerData");
+  if(!status){
+    return null;
+  }
   return (
     <section className="home-banner-main about-us-banner">
       <div className="home-banner-inner">

@@ -14,9 +14,12 @@ const OfficeAddress = ({ officeDetails }: IPropsOfficeDetails) => {
         { title: "Registered Office", description: ` BirlaNu Limited (formerly known as HIL Limited) Office No 1 & 2, Level 7, SLN Terminus, SY No 133, Near Botanical Garden, Gachibowli, Hyderabad - 500032, Telangana, India`, url: "img/core-img.png" }
     ]
 
+    if(!officeDetails?.length) return null;
+
     return (
         <section className="container_ flex justify-between ContactCorporateSec">
             {officeDetails?.map((item, index) => {
+                if(!item.status) return null;
                 return (
                     <div key={index} className="relative w-[45%] flex flex-col items-center CorporateCard">
                         <h5 className="text-center mb-2">{item.heading}</h5>

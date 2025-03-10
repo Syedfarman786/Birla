@@ -49,7 +49,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
 
     const params = useParams()
     const category = params?.category as string;
-    console.log(category, "---------slug");
+    // console.log(category, "---------slug");
 
     // console.log(charminarData, "--------subCategoryData")
 
@@ -78,6 +78,10 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                 }
             }
         ]
+    }
+
+    if(!charminarData?.subcategories.length){
+        return;
     }
 
     return (

@@ -9,6 +9,8 @@ const HealthAndWellness = ({ healthData }: IPropsHealth) => {
 
     // console.log(healthData, "-----------health");
 
+    if(!healthData?.status) return null;
+
     return (
         <div className="health-and-well-sec health-and-well-sec-main-sec">
             <div className="container_">

@@ -117,14 +117,16 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
         )
     };
 
+    if (!financialData?.status) return null;
+
     return (
         <>
             <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec InvestorPageTabSec" style={{ margin: "5% 0 0" }}>
                 <div className="container_">
                     <h3>{financialData?.heading}</h3>
                     <div className="company-tab-heading for-desktop">
-                        <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{financialData?.standalone.heading}</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)}>{financialData?.consolidated.heading}</Link>
+                        <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{financialData.standalone.status === 1 && financialData?.standalone.heading}</Link>
+                        <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)}>{financialData.consolidated.status === 1 && financialData?.consolidated.heading}</Link>
                     </div>
                     <div className="company-tab-heading for-mobile">
                         <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
@@ -148,65 +150,69 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                 <div className="company-tab-content-sec container_" key={activeTab}>
                     <div className="company-content-slides !border-none" style={{ background: "none", padding: 0 }}>
                         <div className={`company-content-slides-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
-                            {isMobile ? (
+                            {isMobile && financialData.standalone.status === 1 ? (
                                 <div className="financial-card-sec mt-5">
                                     <div className="grid grid-cols-2 gap-8">
                                         {/* <Slider ref={sliderRef} {...settings}> */}
-                                            {financialData?.consolidated.data.map((item, index) => {
-                                                return (
-                                                    <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
-                                                    onMouseLeave={() => setHoveredIndex(null)}>
-                                                        <img className="w-[50%] h-[50%] object-contain" src={hoveredIndex === index ? item.hoverImage : item.image} />
-                                                        <h2 className="text-xl mt-4">
-                                                            {item.title}
-                                                        </h2>
-                                                        <p>
-                                                            {item.description}
-                                                        </p>
-                                                    </div>
-                                                )
-                                            })}
-                                        {/* </Slider> */}
-                                    </div>
-                                </div>
-                            ) : (
-                                <>
-                                    <div className="financial-card-sec" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "30px" }}>
-                                        {financialData?.consolidated.data.map((item, index) => {
+                                        {financialData?.standalone.data.map((item, index) => {
                                             return (
                                                 <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
                                                     onMouseLeave={() => setHoveredIndex(null)}>
-                                                    <img src={hoveredIndex === index ? item.hoverImage : item.image} alt={item.title} />
-                                                    <h2 className="text-center">
+                                                    <img className="w-[50%] h-[50%] object-contain" src={hoveredIndex === index ? item.hoverImage : item.image} />
+                                                    <h2 className="text-xl mt-4">
                                                         {item.title}
                                                     </h2>
-                                                    <p className="text-center">
+                                                    <p>
                                                         {item.description}
                                                     </p>
                                                 </div>
                                             )
                                         })}
+                                        {/* </Slider> */}
                                     </div>
+                                </div>
+                            ) : (
+                                <>
+                                    {financialData.standalone.status === 1 && (
+                                        <div className="financial-card-sec" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "30px" }}>
+                                            {financialData?.standalone.data.map((item, index) => {
+                                                return (
+                                                    <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
+                                                        onMouseLeave={() => setHoveredIndex(null)}>
+                                                        <img src={hoveredIndex === index ? item.hoverImage : item.image} className="mx-auto" alt={item.title} />
+                                                        <h2 className="text-center">
+                                                            {item.title}
+                                                        </h2>
+                                                        <p className="text-center">
+                                                            {item.description}
+                                                        </p>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                    )}
                                 </>
                             )}
                         </div>
                     </div>
                     <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
-                        <div className="financial-card-sec">
-                            {financialData?.standalone.data.map((item, index) => {
-                                return (
-                                    <div className="financial-card" key={index} onMouseEnter={() => setHoveredIndex(index)} onMouseLeave={() => setHoveredIndex(null)}>
-                                        <img src={hoveredIndex === index ? item.hoverImage : item.image} alt={item.title} />
-                                        <h2>
-                                            {item.title}
-                                        </h2>
-                                        <p>
-                                            {item.description}
-                                        </p>
-                                    </div>
-                                )
-                            })}
-                        </div>
+                        {financialData.consolidated.status === 1 && (
+                            <div className="financial-card-sec">
+                                {financialData?.consolidated.data.map((item, index) => {
+                                    return (
+                                        <div className="financial-card" key={index} onMouseEnter={() => setHoveredIndex(index)} onMouseLeave={() => setHoveredIndex(null)}>
+                                            <img src={hoveredIndex === index ? item.hoverImage : item.image} alt={item.title} />
+                                            <h2>
+                                                {item.title}
+                                            </h2>
+                                            <p>
+                                                {item.description}
+                                            </p>
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        )}
                     </div>
                 </div>
             </section >

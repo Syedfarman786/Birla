@@ -33,13 +33,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<Slider>(null);
 
-    useEffect(() => {
-        if (mainSliderRef.current && thumbnailSliderRef.current) {
-            setMainSlider(mainSliderRef.current);
-            setThumbnailSlider(thumbnailSliderRef.current);
-        }
-    }, []);
-
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);
     };
@@ -50,18 +43,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
         setActivetab(index);
         console.log(index);
     };
-
-    useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const handleResize = () => setIsMobile(window.innerWidth <= 768);
-
-            setIsMobile(window.innerWidth <= 768);
-
-            window.addEventListener('resize', handleResize);
-            return () => window.removeEventListener('resize', handleResize);
-        }
-    }, []);
-
 
     function PrevArrow({ onClick }: { onClick: () => void }) {
         return (
@@ -119,95 +100,124 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
         nextArrow: <NextArrow onClick={() => { }} />
     };
 
-    const settings1 = {
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        arrows: true,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: true,
-        centerMode: true,
-        centerPadding: '0px',
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-        responsive: [
-            {
-                breakpoint: 991,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                },
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                }
-            }
-        ],
-    };
+    // const settings1 = {
+    //     slidesToShow: 5,
+    //     slidesToScroll: 1,
+    //     arrows: true,
+    //     dots: false,
+    //     speed: 300,
+    //     infinite: true,
+    //     autoplaySpeed: 5000,
+    //     autoplay: true,
+    //     centerMode: true,
+    //     centerPadding: '0px',
+    //     prevArrow: <PrevArrow onClick={() => { }} />,
+    //     nextArrow: <NextArrow onClick={() => { }} />,
+    //     responsive: [
+    //         {
+    //             breakpoint: 991,
+    //             settings: {
+    //                 slidesToShow: 3,
+    //                 slidesToScroll: 1,
+    //             },
+    //         },
+    //         {
+    //             breakpoint: 768,
+    //             settings: {
+    //                 slidesToShow: 1,
+    //                 slidesToScroll: 1,
+    //             }
+    //         }
+    //     ],
+    // };
 
-    const MainSlidersettings = {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: true,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: false,
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-        asNavFor: thumbnailSlider,
-    };
+    // const MainSlidersettings = {
+    //     slidesToShow: 1,
+    //     slidesToScroll: 1,
+    //     arrows: true,
+    //     dots: false,
+    //     speed: 300,
+    //     infinite: true,
+    //     autoplaySpeed: 5000,
+    //     autoplay: false,
+    //     prevArrow: <PrevArrow onClick={() => { }} />,
+    //     nextArrow: <NextArrow onClick={() => { }} />,
+    //     asNavFor: thumbnailSlider,
+    // };
 
-    const thumbnailSlidersettings = {
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        arrows: false,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: false,
-        centerMode: true,
-        centerPadding: '0px',
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-        beforeChange: (current: number, next: number) => setActiveSlide(next),
-        asNavFor: mainSlider,
-        responsive: [
-            {
-                breakpoint: 991,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                },
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                }
-            }
-        ],
-    };
+    // const thumbnailSlidersettings = {
+    //     slidesToShow: 5,
+    //     slidesToScroll: 1,
+    //     arrows: false,
+    //     dots: false,
+    //     speed: 300,
+    //     infinite: true,
+    //     autoplaySpeed: 5000,
+    //     autoplay: false,
+    //     centerMode: true,
+    //     centerPadding: '0px',
+    //     prevArrow: <PrevArrow onClick={() => { }} />,
+    //     nextArrow: <NextArrow onClick={() => { }} />,
+    //     beforeChange: (current: number, next: number) => setActiveSlide(next),
+    //     asNavFor: mainSlider,
+    //     responsive: [
+    //         {
+    //             breakpoint: 991,
+    //             settings: {
+    //                 slidesToShow: 3,
+    //                 slidesToScroll: 1,
+    //             },
+    //         },
+    //         {
+    //             breakpoint: 768,
+    //             settings: {
+    //                 slidesToShow: 1,
+    //                 slidesToScroll: 1,
+    //             }
+    //         }
+    //     ],
+    // };
+
+    // useEffect(() => {
+    //     const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    //     handleResize();
+    //     window.addEventListener("resize", handleResize);
+    //     return () => window.removeEventListener("resize", handleResize);
+    // }, []);
 
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth <= 768);
         handleResize();
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
+    }, [])
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const handleResize = () => setIsMobile(window.innerWidth <= 768);
+
+            setIsMobile(window.innerWidth <= 768);
+
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (mainSliderRef.current && thumbnailSliderRef.current) {
+            setMainSlider(mainSliderRef.current);
+            setThumbnailSlider(thumbnailSliderRef.current);
+        }
     }, []);
 
     const itemsPerColumn = 3;
     const itemsMobilePerColumn = 2;
     const totalColumns = Math.ceil((lifePeople?.culture.values.length || 0) / itemsPerColumn);
     const totalColumnsMobile = Math.ceil((lifePeople?.culture.values.length || 0) / itemsMobilePerColumn);
+
+    const status = parseInt(lifePeople?.status || "");
+    if (!status) return null;
+
 
     return (
         <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec mt-[10%]">

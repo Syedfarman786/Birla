@@ -44,8 +44,8 @@ const SubCategory = () => {
 
   const breadcrumbData = [
     { label: "Home", href: "/" },
-    { label: "Pipes & Fittings", href: "/category" },
-    { label: "CPVC Pipes and Fittings", href: "" },
+    { label: subCategoryData?.data.categoryTitle, href: "/category" },
+    { label: subCategoryData?.data.title, href: "" },
   ];
 
   const AboutBannerContent = {
@@ -60,9 +60,9 @@ const SubCategory = () => {
       <AboutBanner heading={subCategoryData?.data.title} description={subCategoryData?.data.shortDescription} desktopImg={subCategoryData?.data.thumbnailImage} />
       <AboutPagePagination items={breadcrumbData} />
       <ProductListing productData={subCategoryData?.data} />
-      <Link href="#" className="fixes-label">
+      {/* <Link href="#" className="fixes-label">
         Reach us
-      </Link>
+      </Link> */}
     </>
   );
 }

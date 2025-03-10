@@ -17,7 +17,7 @@ export interface Clients {
 
 export interface CategoryClients{
     heading : string,
-    status : number,
+    status : string,
     clients : Clients[],
 }
 

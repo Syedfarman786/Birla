@@ -42,9 +42,9 @@ const LifeAtBirlaNu = () => {
             <BuildingFoundation lifeFoundation={lifeBirlaNuData?.foundation} />
             <PeopleBirlaNu lifePeople={lifeBirlaNuData?.peopleAtBirulaNu} />
             <EmployeeSpeak lifeEmployee={lifeBirlaNuData?.employees} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach us
-            </Link>
+            </Link> */}
         </>
     )
 }

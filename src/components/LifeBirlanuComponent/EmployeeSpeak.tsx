@@ -4,6 +4,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { LifeEmployees } from "@/services/types/lifeBirlaNuPageType";
+import Link from "next/link";
 
 interface IPropsEmployeeSpeak {
     lifeEmployee?: LifeEmployees
@@ -11,7 +12,7 @@ interface IPropsEmployeeSpeak {
 
 const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
 
-    console.log(lifeEmployee, "---------lifeEmployee");
+    // console.log(lifeEmployee, "---------lifeEmployee");
 
     // Create a ref for the slider
     const sliderRef = useRef<Slider>(null);
@@ -195,6 +196,9 @@ const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
         ],
     };
 
+    const status = parseInt(lifeEmployee?.status || "");
+    if (!status) return null;
+
     return (
         <>
             <section className="about-page-center-mode-slider-sec HomeProjectSec AboutWhoWeAreSec mb-[70px] EmployeeSpeak">
@@ -208,8 +212,8 @@ const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
                                         <div className="our-solution-card" key={index}>
                                             {/* <img src={item.video} /> */}
                                             <iframe width="100%" height="315" src={item?.video}
-                                                    frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                                ></iframe>
+                                                frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            ></iframe>
                                         </div>
                                     )
                                 })}
@@ -233,9 +237,11 @@ const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
                     </div>
                 </div>
                 <div className="container_ flex items-center justify-center">
-                    <button className="bg-[var(--red-color)] px-6 py-2 text-white font-bold mt-4 border-[1px] border-[var(--red-color)] transition-all duration-500 ease-linear hover:bg-white hover:border-[var(--red-color)] hover:text-[var(--red-color)]">
-                        {lifeEmployee?.buttonName}
-                    </button>
+                    <Link href={lifeEmployee?.buttonLink || ""}>
+                        <button className="bg-[var(--red-color)] px-6 py-2 text-white font-bold mt-4 border-[1px] border-[var(--red-color)] transition-all duration-500 ease-linear hover:bg-white hover:border-[var(--red-color)] hover:text-[var(--red-color)]">
+                            {lifeEmployee?.buttonName}
+                        </button>
+                    </Link>
                 </div>
             </section>
         </>

@@ -36,7 +36,7 @@ const CommitteInvestorDetailPage = () => {
         { label: "Home" },
         { label: "Investor" },
         { label: "Committee Compositions" },
-        { label: "CK Birla", href: "/CK-Birla" },
+        { label: subCommitteeData?.data.name, href: "/CK-Birla" },
     ];
 
     return (
@@ -44,9 +44,9 @@ const CommitteInvestorDetailPage = () => {
             <CommitteBanner heading={subCommitteeData?.data.name} />
             <AboutPagePagination items={breadcrumbData} />
             <BoardOfDetail informationDetail={subCommitteeData?.data} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach us
-            </Link>
+            </Link> */}
         </>
     );
 }

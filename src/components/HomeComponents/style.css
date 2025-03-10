@@ -318,6 +318,10 @@ background: #fff;
   gap: 6%;
   row-gap: 10px;
 }
+.webContent .webContentSub div{
+  display: flex;
+  gap: 10%;
+}
 /*home building/community sec*/
 #csr-sec .banner-slide-content{
   padding-left:3.5%!important;

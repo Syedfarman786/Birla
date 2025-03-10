@@ -17,7 +17,7 @@ interface IPropsBoardMeeting{
 
 const CommitteInvestorDetailPage = ({boardMeetingData} : IPropsBoardMeeting) => {
 
-    console.log(typeof(boardMeetingData), "-----------boardMeeting")
+    // console.log(typeof(boardMeetingData), "-----------boardMeeting")
 
     // const params = useParams()
     // const router = useRouter();
@@ -42,7 +42,7 @@ const CommitteInvestorDetailPage = ({boardMeetingData} : IPropsBoardMeeting) => 
     const breadcrumbData = [
         { label: "Home" },
         { label: "Investor" },
-        { label: "2024 Board Meeting", href: "/2024 Board Meeting" },
+        { label: boardMeetingData?.data.title, href: "/2024 Board Meeting" },
     ];
 
     return (

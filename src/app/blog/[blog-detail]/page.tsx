@@ -31,16 +31,16 @@ const BlogDetailsPage = () => {
     const breadcrumbData = [
         { label: "Home"},
         { label: "Blog"},
-        { label: "Blog Detail", href: "/"  }
+        { label: blogDetailData?.data.blog.title, href: "/"  }
     ];
 
     return (
         <>
             <AboutBanner heading={blogDetailData?.data.blog.title} description={blogDetailData?.data.blog.shortDescription} desktopImg={blogDetailData?.data.blog.thumbnail} mobileImg={blogDetailData?.data.blog.thumbnail} status={blogDetailData?.status} />
             <AboutPagePagination items={breadcrumbData} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach Us
-            </Link>
+            </Link> */}
             <BlogDetail blogDetail={blogDetailData?.data} />
             <BlogAlsoLike blogAlsoLike={blogDetailData?.data.relatedBlogs} />
             <Link href="#" className="fixes-label">

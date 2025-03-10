@@ -30,7 +30,7 @@ const NewsroomPage = () => {
     }
 
     const getNewsroomNews = async (page: number) => {
-        console.log(page, "------------page")
+        // console.log(page, "------------page")
         const response = await PageService.getPageContent<NewsroomNews>(`newsroom/news?page=${page}`);
         console.log(response, "--------getNewsroomNews");
         setNewsroomNewsData(response)
@@ -57,26 +57,30 @@ const NewsroomPage = () => {
 
     const breadcrumbData = [
         { label: "Home", },
-        { label: "Newsroom", href: "/" }
+        { label: newsroomCMSData?.data.title, href: "/" }
     ];
 
     return (
         <>
-            <AboutBanner heading={newsroomCMSData?.data.title} description={newsroomCMSData?.data.description} desktopImg={newsroomCMSData?.data.desktopBannerImage} mobileImg={newsroomCMSData?.data.mobileBannerImage} status={newsroomCMSData?.status} />
+            <AboutBanner heading={newsroomCMSData?.data.title} description={newsroomCMSData?.data.description} desktopImg={newsroomCMSData?.data.desktopBannerImage} mobileImg={newsroomCMSData?.data.mobileBannerImage} status={newsroomCMSData?.data.status} />
             <AboutPagePagination items={breadcrumbData} />
-            <Link href="/contact-us" className="fixes-label">
+            {/* <Link href="/contact-us" className="fixes-label">
                 Reach Us
-            </Link>
+            </Link> */}
             <NewsroomTabSection newsroomNewsData={newsroomNewsData} currentPage={currentPage} handlePrevious={handlePrevious} handleNext={handleNext} handlePageChange={handlePageChange} />
-            <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
-                <div>
-                    <h3 className="text-center xs:text-[20px]">For media queries, please reach out to</h3>
-                    <div className="flex items-center justify-center mt-10 gap-20">
-                        <p className="text-lg font-[--Avenir-Regular]"><img src="img/message-image.png" alt="" />info@birlanu.in</p>
-                        <p><img src="img/phone-image.png" alt="" />+91 40-68249000</p>
+
+            {newsroomCMSData?.data.status === 1 && (
+
+                <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
+                    <div>
+                        <h3 className="text-center xs:text-[20px]">For media queries, please reach out to</h3>
+                        <div className="flex items-center justify-center mt-10 gap-20">
+                            <p className="text-lg font-[--Avenir-Regular]"><img src="img/message-image.png" alt="" />info@birlanu.in</p>
+                            <p><img src="img/phone-image.png" alt="" />+91 40-68249000</p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
         </>
     )
 }

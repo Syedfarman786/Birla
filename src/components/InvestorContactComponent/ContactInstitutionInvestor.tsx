@@ -6,7 +6,9 @@ interface IPropsShareInvestor {
 
 const ContactInstitutionInvestor = ({ shareInvestorData }: IPropsShareInvestor) => {
 
-    console.log(shareInvestorData, "--------shareInvestor")
+    // console.log(shareInvestorData, "--------shareInvestor")
+
+    if(!shareInvestorData?.status) return null;
 
     return (
         <section className="mb-20 xs:my-[10%]">

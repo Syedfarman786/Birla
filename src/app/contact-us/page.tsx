@@ -28,15 +28,15 @@ const ContactUsPage = () => {
 
     const breadcrumbData = [
         { label: "Home" },
-        { label: "Contact Us", href: "/" }
+        { label: contactPageData?.banner.title, href: "/" }
     ];
     return (
         <>
             <AboutBanner heading={contactPageData?.banner.title} description={contactPageData?.banner.description} desktopImg={contactPageData?.banner.desktopBannerImage} mobileImg={contactPageData?.banner.mobileBannerImage} status={contactPageData?.banner.status} />
             <AboutPagePagination items={breadcrumbData} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach Us
-            </Link>
+            </Link> */}
             <ContactDetails contactDetails={contactPageData?.contactInfo} />
             <OfficeAddress officeDetails={contactPageData?.officeInfo} />
             <ContactForm contactForm={contactPageData?.contactFormInfo} />
