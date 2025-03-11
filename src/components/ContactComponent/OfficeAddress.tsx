@@ -1,4 +1,5 @@
 import { OfficeInfo } from "@/services/types/contactPageType";
+import Link from "next/link";
 import { title } from "process";
 
 interface IPropsOfficeDetails {
@@ -36,7 +37,18 @@ const OfficeAddress = ({ officeDetails }: IPropsOfficeDetails) => {
                                 </svg>
                             </a>
                         </button> */}
-                        <img src={item.image} className="w-[100%] h-[300px]" alt="Corporate Office" />
+                        <div className="relative">
+                            <img src={item.image} className="w-[100%] lg:h-[392px] h-[240px]" alt="Corporate Office" />
+                            <Link href={item.map} target={item.map ? "_blank" : "_self"}
+                            rel={item.map ? "noopener noreferrer" : undefined}>
+                                <img src="img/map-img.png" className="mapBtn" alt="" />
+                            </Link>
+                        </div>
+                        {/* <div className="mapBtnImageSec">
+                            <a href="#">
+                                <img src=c"img/map-img.png" alt="" />
+                            </a>
+                        </div> */}
                         {index < officeData.length - 1 && (
                             <div className="absolute top-0 right-[-65px] w-[1px] bg-gray-300 h-full" />
                         )}

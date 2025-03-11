@@ -1,3 +1,24 @@
+.LifeAtBirlanuBanner p{
+  color: #333333;
+  font-family:var(--AvenirLTStd-Light);
+  font-size: var(--font-21px);
+  margin: auto;
+}
+.EmployeeCardBorder .border-dashed:nth-child(odd){
+  border-right:0;
+}
+.EmployeeCardBorder .border-dashed:nth-child(6){
+  border-top:1px dashed #e5e7eb;
+}
+.EmployeeCardBorder .border-dashed:nth-child(1){
+  border-right:1px dashed #e5e7eb;
+}
+.EmployeeCardBorder .border-dashed:nth-child(3){
+  border-right:1px dashed #e5e7eb;
+}
+.EmployeeCardBorder .border-dashed:nth-child(5){
+  border-right:1px dashed #e5e7eb;
+}
 .AboutUsPageMainProfileSec .slider-left-btn {
   top: 25%;
   left: 25%;
@@ -29,7 +50,7 @@
 }
 .company-tab-heading a {
   font-size: var(--font-26px);
-  color: #363636;
+  color: #3A3A3A;
   font-family: var(--Avenir-Regular);
   padding: 16px 33px;
   background: transparent;
@@ -75,6 +96,9 @@
 }
 .company-tab-heading a svg {
   margin-left: 20px;
+}
+.PeopleTabSec p{
+  color: #4B4B4B;
 }
 .our-solution-sec .slick-slide img {
   width: 100%;
@@ -137,7 +161,26 @@
   margin-bottom: 20px;
 }
 
+@media (min-width:991px){
+  .EmployeeCardBorder .border-dashed:nth-child(1){
+    border-bottom: 1px dashed #e5e7eb;
+  }
+  .EmployeeCardBorder .border-dashed:nth-child(2){
+    border-right: 1px dashed #e5e7eb;
+    border-bottom: 1px dashed #e5e7eb;
+  }
+  .EmployeeCardBorder .border-dashed:nth-child(4){
+    border-right: 1px dashed #e5e7eb;
+  }
+  .EmployeeCardBorder .border-dashed:nth-child(3){
+    border-right:0;
+  }
+}
+
 @media (max-width: 991px) {
+  .EmployeeCardBorder .border-dashed:nth-child(2){
+    border-right:0;
+  }
   .company-tab-heading {
     row-gap: 12px;
   }
@@ -174,11 +217,11 @@
     object-position: center;
   }
   .AboutUsPageMainProfileSec .company-content-slides-main .slider-right-btn {
-    right: -11px;
+    right: -29px;
     top: 60%;
   }
   .AboutUsPageMainProfileSec .company-content-slides-main .slider-left-btn {
-    left: -11px;
+    left: -29px;
     top: 60%;
   }
   #tab3 .slider-left-btn {
@@ -192,7 +235,7 @@
     margin: auto;
   }
   .AboutUsPageMainProfileSec .company-tab-heading.for-mobile {
-    width: 82%;
+    width: 68%;
     margin: 14px auto 0;
   }
   .AboutWhoWeAreSec .slick-track {

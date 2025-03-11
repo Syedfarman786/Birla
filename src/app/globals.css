@@ -146,6 +146,9 @@ textarea:focus {
   max-width: 100%;
   margin: auto 5.5%;
 }
+header{
+  background: #FCFCF8;
+}
 .slick-arrow {
   z-index: 999 !important;
 }
@@ -285,11 +288,11 @@ p {
   padding: 22px 5px;
   border: 1px solid var(--red-color);
   position: fixed;
-  top: 42vh;
+  top: 41vh;
   right: 0;
   writing-mode: tb;
   transform: rotate(180deg);
-  z-index: 99;
+  z-index: 9;
   transition: all 0.5s linear;
 }
 .fixes-label:hover {
@@ -359,7 +362,7 @@ svg.rotate {
   position: absolute;
   top: 50%;
   transform: translate(0, -50%);
-  z-index: 999;
+  z-index: 99;
   width: 40px;
   height: 40px;
   border: 1px solid #717171;
@@ -383,7 +386,7 @@ svg.rotate {
   fill: #fff;
   stroke: #fff;
 }
-.slider-left-btn:hover svg path{
+.slider-left-btn:hover svg path{  
   fill: #fff;
   stroke: #fff;
 }
@@ -392,7 +395,7 @@ svg.rotate {
   position: absolute;
   top: 50%;
   transform: translate(0, -50%);
-  z-index: 999;
+  z-index: 99;
   width: 40px;
   height: 40px;
   border: 1px solid #717171;

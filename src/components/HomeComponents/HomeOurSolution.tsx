@@ -93,9 +93,9 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
   };
 
   return (
-    <section id="home-our-solution-sec" className="home-page-slick-center-mode-slider HomeProductSec">
-      <div className="our-solution-sec">
-        <div className="container_">
+    <section id="home-our-solution-sec" className="home-page-slick-center-mode-slider HomeProductSec bg-[#F9F9F9] pt-12">
+      <div className="our-solution-secHome">
+        <div className="container_ pb-10">
           <h2 className={`main-heading`}>Products</h2>
           <Slider ref={sliderRef} {...settings} className="center-mode-slick-slider solution-slider-mode-slider">
 
@@ -103,7 +103,7 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
               return (
                 <Link href={product.externalLink ? `${product.externalLink}` : `/${product.slug}`} passHref key={index}>
                 <div
-                  className={`our-solution-card ${index === activeSlide
+                  className={`our-solution-cards ${index === activeSlide
                       ? 'center-slide'
                       : index === (activeSlide + 1) % homeProductsData.length
                         ? 'adjacent-slide move-left'
@@ -122,42 +122,42 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
               );
             })}
 
-            {/* <div className={`our-solution-card ${0 == activeSlide ? 'center-slide' : 1 == activeSlide ? 'adjacent-slide move-left' : 5 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
+            {/* <div className={`our-solution-cards ${0 == activeSlide ? 'center-slide' : 1 == activeSlide ? 'adjacent-slide move-left' : 5 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
               <img src="/img/solution1.png" alt="Walling Solutions" />
               <div>
                 <h6>Walling Solutions</h6>
                 <p>Birla Aerocon provides you with reliable...</p>
               </div>
             </div>
-            <div className={`our-solution-card ${1 == activeSlide ? 'center-slide' : 2 == activeSlide ? 'adjacent-slide move-left' : 0 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
+            <div className={`our-solution-cards ${1 == activeSlide ? 'center-slide' : 2 == activeSlide ? 'adjacent-slide move-left' : 0 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
               <img src="/img/solution2.png" alt="Roofing Solutions" />
               <div>
                 <h6>Roofing Solutions</h6>
                 <p>Charminar, the market leader, offers innovative and eco-friendly roofing and cladding..</p>
               </div>
             </div>
-            <div className={`our-solution-card ${2 == activeSlide ? 'center-slide' : 3 == activeSlide ? 'adjacent-slide move-left' : 1 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
+            <div className={`our-solution-cards ${2 == activeSlide ? 'center-slide' : 3 == activeSlide ? 'adjacent-slide move-left' : 1 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
               <img src="/img/solution3.png" alt="Flooring" />
               <div>
                 <h6>Flooring</h6>
                 <p>Parador is one of the leading global brands known for its high-quality floors. As a German manufacturer of Laminate...</p>
               </div>
             </div>
-            <div className={`our-solution-card ${3 == activeSlide ? 'center-slide' : 4 == activeSlide ? 'adjacent-slide move-left' : 2 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
+            <div className={`our-solution-cards ${3 == activeSlide ? 'center-slide' : 4 == activeSlide ? 'adjacent-slide move-left' : 2 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
               <img src="/img/solution4.png" alt="Pipes & Fittings" />
               <div>
                 <h6>Pipes & Fittings</h6>
                 <p>BirlaNu Pipes and Fittings features a versatile range of high-quality...</p>
               </div>
             </div>
-            <div className={`our-solution-card ${4 == activeSlide ? 'center-slide' : 5 == activeSlide ? 'adjacent-slide move-left' : 3 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
+            <div className={`our-solution-cards ${4 == activeSlide ? 'center-slide' : 5 == activeSlide ? 'adjacent-slide move-left' : 3 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
               <img src="/img/solution5.png" alt="Wall Solution / Putty" />
               <div>
                 <h6>Wall Solution / Putty</h6>
                 <p>BirlaNu Putty is a popular solution that enhances...</p>
               </div>
             </div>
-            <div className={`our-solution-card ${5 == activeSlide ? 'center-slide' : 0 == activeSlide ? 'adjacent-slide move-left' : 4 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
+            <div className={`our-solution-cards ${5 == activeSlide ? 'center-slide' : 0 == activeSlide ? 'adjacent-slide move-left' : 4 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
               <img src="/img/solution6.jpg" alt="Construction Chemicals" />
               <div>
                 <h6>Construction Chemicals</h6>

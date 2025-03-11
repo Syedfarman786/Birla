@@ -12,6 +12,7 @@
   }
   .ContactSocialSec h6{
     font-size:var(--font-28px);
+    font-family: var(--AvenirLTStd-Regular);
   }
   .ContactSocialSec p{
     font-size:var(--font-24px);
@@ -19,13 +20,23 @@
   .ContactSocialSec{
     margin:5% auto;
   }
-
+  .mapBtnImageSec{
+    position: relative;
+  }
+  .mapBtn{
+    position: absolute;
+    right:15px;
+    top:0;
+    width:48px;
+  }
   /* corporate css */
   .ContactCorporateSec h5{
     font-family:var(--AvenirLTStd-Black);
+    color: #363636;
   }
   .ContactCorporateSec p{
     font-family:var(--AvenirLTStd-Regular);
+    color: #302C2C;
   }
   
   /* contact address sec */
@@ -61,11 +72,11 @@
 
   /* start media */
 @media (max-width:991px){
-  .ContactFormWidth40{
-    order: 2;
+  .WriteUsForm h5{
+    text-align: center;
   }
-  .ContactFormWidth70{
-    order: 1;
+  .WriteUsForm p{
+    text-align: center;
   }
   .ContactCorporateSec h5{
     margin-top:12px;
@@ -103,7 +114,7 @@
     }
     .ContactWriteSec .w-\[40\%\]{
       width:100%;
-      margin: 8% 0;
+      margin: 8% 0 0;
     }
     .ContactWriteSec .w-\[70\%\]{
       width:100%;

@@ -220,7 +220,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
 
 
     return (
-        <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec mt-[10%]">
+        <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec mt-[5%]">
             <div className="container_">
                 <h3 className="!mb-2">{lifePeople?.heading}</h3>
                 <p className="text-center lg:text-[22px] font-light mb-[3%]">{lifePeople?.title}</p>
@@ -249,7 +249,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                     )}
                 </div>
             </div>
-            <div className="container_ company-tab-content-sec max-w-[100%] my-auto">
+            <div className="container_ company-tab-content-sec max-w-[100%] my-auto PeopleTabSec">
                 <div className="company-content-slides" key={activeTab}>
                     <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                         {isMobile ? (
@@ -274,7 +274,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                             </div>
                         )
                         : (<div>
-                            <p className="text-center text-xl">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
+                            <p className="text-center text-xl text-[#4B4B4B]">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
                             <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
                                 {Array.from({ length: totalColumns }).map((_, columnIndex) => (
                                     <div key={columnIndex}>
@@ -283,13 +283,13 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             .map((item, index) => (
                                                 <div key={index} className="mb-16">
                                                     <img src={item.image} className="w-[55px] h-[50px]" />
-                                                    <p className="font-bold mt-2 sm:mt-2 lg:mt-2 text-lg">{item.title}</p>
+                                                    <p className="font-bold mt-2 sm:mt-2 lg:mt-2 text-lg text-[#3A3A3A]">{item.title}</p>
                                                     <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
                                                 </div>
                                             ))}
                                     </div>
                                 ))}
-                                <div className="bg-white p-5 [box-shadow:-5px_21px_13px_-17px_rgba(32,33,36,0.28)] lg:block md:hidden sm:hidden xs:hidden">
+                                <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"-6px 67px 10px -66px #848484"}}>
                                     <img src={lifePeople?.benefits.image} className="h-full object-cover" />
                                 </div>
                             </div>
@@ -329,7 +329,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             )
                                         })}
                                     </div>
-                                    <div className="bg-white p-5 [box-shadow:-5px_21px_13px_-17px_rgba(32,33,36,0.28)] lg:block md:hidden sm:hidden xs:hidden">
+                                    <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"-6px 67px 10px -66px #848484"}}>
                                         <img src={lifePeople?.benefits.image} className="h-full object-cover" />
                                     </div>
                                 </div>
@@ -368,7 +368,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             )
                                         })}
                                     </div>
-                                    <div className="bg-white p-5 [box-shadow:-5px_21px_13px_-17px_rgba(32,33,36,0.28)] lg:block md:hidden sm:hidden xs:hidden">
+                                    <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"-6px 67px 10px -66px #848484"}}>
                                         <img src={lifePeople?.leadership.image} className="h-full object-cover" />
                                     </div>
                                 </div>
@@ -412,7 +412,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 ))}
                                         </div>
                                     ))}
-                                    <div className="bg-white p-5 [box-shadow:-5px_21px_13px_-17px_rgba(32,33,36,0.28)] lg:block md:hidden sm:hidden xs:hidden">
+                                    <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"rgb(132, 132, 132) -2px 67px 10px -62px"}}>
                                         <img src="/img/education1.png" className="h-full object-cover" />
                                     </div>
                                 </div>

@@ -271,8 +271,12 @@
   width:90%;
   margin:0 auto 5%;
 }
+.year-card.slide .year-card-inner{
+  width:70px;
+  height:70px;
+}
 .AboutWhoWeAreSec .slick-track{
-  padding-bottom:2%;
+  padding:5% 0;
 }
 .AboutWhoWeAreSecContent p{
   text-align: center;
@@ -286,7 +290,9 @@
   box-shadow: unset;
   padding:20px;
   background: #f9f9f9;
-  box-shadow: 3px 18px 19px -14px #C3C3C3;
+}
+.AboutWhoWeAreSec .our-solution-card{
+  box-shadow:-6px 67px 10px -66px #848484;
 }
 .about-page-center-mode-slider-sec .our-solution-card h6 {
   text-align: center;
@@ -308,7 +314,7 @@
   transition: all .5s linear;
 }
 .our-solution-sec .slick-active.slick-current{
-  transform: scale(1);
+  transform: scale(1.3);
 }
 .AboutWhoWeAreSec .slider-right-btn{
   right: -3%;
@@ -345,9 +351,6 @@
 }
 .OurPurposeSec{
   margin-bottom:5%;
-}
-.OurPurposeSec .mission-sec.mission-left p{
-  margin-left:20px;
 }
 .OurPurposeSec .mission-sec h5 img{
   width:70px;
@@ -407,7 +410,7 @@
   justify-content:space-between;
   align-items: center;
   column-gap: 12px;
-  margin: 20px 0 5% 0;
+  margin: 20px 0 0 0;
   flex-direction: row-reverse;
 }
 .values-sec-inner {
@@ -497,15 +500,15 @@ transform:scale(1.5);
     text-align:left;
     padding: 0 4%;
   }
-  .diamond-icon{
-    padding:0 4%;
-  }
   .about-page-center-mode-slider-sec .slick-slide.slick-current.slick-active.slick-center p {
     min-height:auto;
     margin-bottom: 20px;
   }
 }
 @media (max-width:991px){
+.OurPurposeSec .values-sec{
+  padding: 10px 6% 35px;
+}
 .diamond-icon img{
   width:50px;
   height: 50px;

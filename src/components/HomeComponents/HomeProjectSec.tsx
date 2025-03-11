@@ -107,16 +107,16 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
 
     return (
         <>
-            <section className="about-page-center-mode-slider-sec HomeProjectSec">
+            <section className="about-page-center-mode-slider-sec HomeProjectSec pt-12 pb-12">
                 <div className="our-solution-sec">
                     <div className="container_">
-                        <h2 className="main-heading">Projects</h2>
+                        <h2 className="main-heading mb-5">Projects</h2>
                         {homeProjectData && homeProjectData?.length > 3 ?
                             <>
                                 {isMobile ? <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
                                     {homeProjectData?.map((item, index) => {
                                         return (
-                                            <div className="our-solution-card" key={index}>
+                                            <div className="our-solution-cards " key={index}>
                                                 <img src={item.thumbnail || item.image} />
                                                 <div>
                                                     <p>{item.title}</p>
@@ -129,7 +129,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                         {/* <> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
-                                                <div className="our-solution-card" key={index}>
+                                                <div className="our-solution-cards " key={index}>
                                                     <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>
@@ -150,7 +150,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                         {/* <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider"> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
-                                                <div className="our-solution-card" key={index}>
+                                                <div className="our-solution-cards " key={index}>
                                                     <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>
@@ -164,7 +164,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                     <>
                                         {homeProjectData?.map((item, index) => {
                                             return (
-                                                <div className="our-solution-card" key={index}>
+                                                <div className="our-solution-cards " key={index}>
                                                     <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>

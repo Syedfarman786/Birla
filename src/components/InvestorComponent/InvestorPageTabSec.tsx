@@ -124,11 +124,11 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
             <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec InvestorPageTabSec" style={{ margin: "5% 0 0" }}>
                 <div className="container_">
                     <h3>{financialData?.heading}</h3>
-                    <div className="company-tab-heading for-desktop">
+                    <div className="company-tab-heading">
                         <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{financialData.standalone.status === 1 && financialData?.standalone.heading}</Link>
                         <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)}>{financialData.consolidated.status === 1 && financialData?.consolidated.heading}</Link>
                     </div>
-                    <div className="company-tab-heading for-mobile">
+                    {/* <div className="company-tab-heading for-mobile">
                         <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                             {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
                         </Link>
@@ -145,7 +145,7 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                                 </div>
                             </div>
                         )}
-                    </div>
+                    </div> */}
                 </div>
                 <div className="company-tab-content-sec container_" key={activeTab}>
                     <div className="company-content-slides !border-none" style={{ background: "none", padding: 0 }}>
