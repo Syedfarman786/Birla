@@ -212,7 +212,8 @@
 @media (max-width:991px){
   .AboutUsPageMainProfileSec{
     background: #ECE9E4;
-    margin-top:12%;
+    margin-top:12%!important;
+    padding:5% 0;
   }
   .InvestorPageTabSec .company-tab-heading{
     display: grid;

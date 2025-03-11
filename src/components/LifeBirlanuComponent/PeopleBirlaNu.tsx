@@ -223,7 +223,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
         <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec mt-[5%]">
             <div className="container_">
                 <h3 className="!mb-2">{lifePeople?.heading}</h3>
-                <p className="text-center lg:text-[22px] font-light mb-[3%]">{lifePeople?.title}</p>
+                <p className="text-center lg:text-[22px] font-light mb-[3%] text-[#363636]">{lifePeople?.title}</p>
                 <div className="company-tab-heading for-desktop" >
                     <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)} style={{ fontSize: "var(--font-16px)" }} >{lifePeople?.culture.heading}</Link>
                     <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)} style={{ fontSize: "var(--font-16px)" }}>{lifePeople?.benefits.heading}</Link>
@@ -231,9 +231,14 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                     <Link href="javascript:void(0)" className={`${activeTab == 3 ? 'active' : ''}`} onClick={() => setActivetab(3)} style={{ fontSize: "var(--font-16px)" }}>{lifePeople?.diversity.heading}</Link>
                 </div>
                 <div className="company-tab-heading for-mobile">
+                    
                     <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                         {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                     </Link>
+                    <div className="peopleSerachBar relative w-full for-mobile">
+                        <input type="text" placeholder="Serach here" className="bg-white p-3 text-[#333] w-full" />
+                        {/* <span className="w-[40px] h-[100%] absolute bg-[#a59186] right-[0] top-[0] text-white flex justify-center items-center"><i class="fas fa-search"></i></span> */}
+                    </div>
                     {isDropdownOpen && (
                         <div className="tab-heading-slides">
                             <div className="tab-heading-slides-inner">

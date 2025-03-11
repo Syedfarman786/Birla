@@ -84,7 +84,7 @@
   width: 80%;
 }
 .our-journey-tab-main-sec p {
-  color: #000;
+  color: #2A2A2A;
   font-family: var(--Avenir-Regular);
   font-size: var(--font-28px);
   text-align: center;
@@ -271,10 +271,6 @@
   width:90%;
   margin:0 auto 5%;
 }
-.year-card.slide .year-card-inner{
-  width:70px;
-  height:70px;
-}
 .AboutWhoWeAreSec .slick-track{
   padding:5% 0;
 }
@@ -433,13 +429,13 @@
   color: #242424;
 }
 .year-sec-main .slick-active.slick-current{
-transform:scale(1.5);
+transform:scale(1.4);
 }
 .year-sec-main .slick-active.slick-current .year-card-inner{
   background: #A89286;
   color: #fff;
-  width: 70px;
-  height: 70px;
+  width: 90px;
+  height: 90px;
 }
 .year-sec-main .slick-list{
   padding: 6% 0!important;
@@ -477,6 +473,9 @@ transform:scale(1.5);
   position:absolute;
   transform: translate(-50%, 0);
   /* z-index: -1; */
+}
+.adjacent-slide{
+  transform: scale(1.4);
 }
 .managementTeam .slick-track {
   display:flex;

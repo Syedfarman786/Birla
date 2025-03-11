@@ -50,7 +50,6 @@
 }
 .banner-slide-content p {
   color: #fff;
-  font-size: var(--font-36px);
   font-family: var(--Avenir-Regular);
 }
 .banner-slide-content h1 {
@@ -355,8 +354,8 @@ background: #fff;
 }
 /*state sec*/
 .state-sec-main img {
-  width: auto;
-  /* height: 64px; */
+  width:auto;
+  height:75px;
   object-fit: contain;
   margin-bottom: 16px;
 }
@@ -369,6 +368,8 @@ background: #fff;
   display: grid;
   grid-template-columns: auto auto auto auto;
   justify-content: space-between;
+  width: 90%;
+  margin: auto;
 }
 .state-sec-inner div span{
   font-size: var(--font-24px);
@@ -826,6 +827,9 @@ background: #fff;
 
 /* start media  */
 @media (max-width: 991px) {
+  .state-sec-inner{
+    width: 100%;
+  }
   .HomePageBanner .banner-slide-content p{
     margin-bottom:0;
   }
