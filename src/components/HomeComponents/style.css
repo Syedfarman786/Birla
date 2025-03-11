@@ -616,10 +616,10 @@ background: #fff;
   height: 100%;
 }
 .newsroom-right .slick-slide div{
-  height: 100%;
+  height: auto;
 }
 .newsroom-right .slick-slide div div{
-  height: 100%;
+  height: auto;
 }
 .news-left-slider-for-mobile-devices img {
   display: none;

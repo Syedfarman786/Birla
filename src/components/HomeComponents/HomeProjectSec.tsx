@@ -116,7 +116,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                 {isMobile ? <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
                                     {homeProjectData?.map((item, index) => {
                                         return (
-                                            <div className="our-solution-cards " key={index}>
+                                            <div className="our-solution-cards" key={index}>
                                                 <img src={item.thumbnail || item.image} />
                                                 <div>
                                                     <p>{item.title}</p>
@@ -129,7 +129,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                         {/* <> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
-                                                <div className="our-solution-cards " key={index}>
+                                                <div className="our-solution-cards" key={index}>
                                                     <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>
@@ -150,7 +150,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                         {/* <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider"> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
-                                                <div className="our-solution-cards " key={index}>
+                                                <div className="our-solution-cards" key={index}>
                                                     <img src={item.thumbnail || item.image} />
                                                     <div>
                                                         <p>{item.title}</p>
@@ -164,10 +164,10 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                     <>
                                         {homeProjectData?.map((item, index) => {
                                             return (
-                                                <div className="our-solution-cards " key={index}>
+                                                <div className="our-solution-cards p-8" style={{ boxShadow: "-6px 67px 10px -66px #848484" }} key={index}>
                                                     <img src={item.thumbnail || item.image} />
                                                     <div>
-                                                        <p>{item.title}</p>
+                                                        <p className="text-center">{item.title}</p>
                                                     </div>
                                                 </div>
                                             )

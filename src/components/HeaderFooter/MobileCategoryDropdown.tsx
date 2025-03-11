@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 interface IPropsSubCategory {
     subCategory: SubHeader[];
     mobileSubCategoryToggle: (category: SubHeader) => void;
-    toggleHeader : () => void
+    toggleHeader: () => void
 }
 
 const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHeader }: IPropsSubCategory) => {
@@ -23,9 +23,13 @@ const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHe
                         <div className="MobileCategoryCard" key={item.id}
                             onClick={(e) => {
                                 if (item.clickable) {
-                                    e.preventDefault();
-                                    router.push(`http://localhost:3000/${item.link}`);
-                                    toggleHeader();
+                                    if (item.link.startsWith("https")) {
+                                        router.push(item.link)
+                                    } else {
+                                        e.preventDefault();
+                                        router.push(`http://localhost:3000/${item.link}`);
+                                        toggleHeader();
+                                    }
                                 } else {
                                     e.preventDefault();
                                     mobileSubCategoryToggle(item);

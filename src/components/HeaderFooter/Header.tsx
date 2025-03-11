@@ -315,7 +315,16 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
               <img
                 src="/img/home-logo-left.png"
                 alt="Home Logo Left"
-                width={100}
+                width={50}
+                height={50}
+              />
+            </Link>
+            <div className="bg-gray-300 w-[2px] h-[40px]" />
+            <Link href="/" className="header_logo" onClick={() => setShowHeader(false)}>
+              <img
+                src="/img/home-logo-right.png"
+                alt="Home Logo Left"
+                width={50}
                 height={50}
               />
             </Link>

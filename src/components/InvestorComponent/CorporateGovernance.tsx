@@ -113,7 +113,7 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
 
     return (
         <>
-            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec" style={{ padding: "7% 0 6% 0" }}>
+            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec" style={{ padding: "7% 0 6% 0", margin: 0 }}>
                 <div className="container_">
                     <h3>{governanceData?.heading}</h3>
                     <div className={`company-tab-heading ${governanceData?.category.length < 3 ? "!justify-start" : "!justify-between"} for-desktop`}>

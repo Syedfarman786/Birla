@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import "../globals.css";
-import Link from "next/link";
 import AboutPagePagination from "../../components/AboutComponent/AboutPagePagination";
 import CharminarSliderSec from "../../components/CategoryComponent/CharminarSliderSec";
 import CharminarPromiseSec from "../../components/CategoryComponent/CharminarPromiseSec";
@@ -11,8 +10,8 @@ import KeyClientsec from "../../components/CategoryComponent/KeyClientSec";
 import CharminarLatest from "../../components/CategoryComponent/CharminarLatest";
 import SubCategoryList from "../../components/CategoryComponent/subCategoryList";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { CategoryData, Projects } from "@/services/types/categoryPageType";
-import { notFound, useParams, useRouter } from 'next/navigation';
+import { CategoryData } from "@/services/types/categoryPageType";
+import { useParams, useRouter } from 'next/navigation';
 import AboutBanner from "../../components/AboutComponent/AboutBanner";
 import "../../components/CategoryComponent/style.css";
 import NotFound from "../[...not-found]/page";

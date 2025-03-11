@@ -389,14 +389,14 @@
 .HomeProjectSec .our-solution-sec {
   padding-bottom: 0 !important;
 }
-.HomeProjectSec .our-solution-card img {
+.HomeProjectSec .our-solution-cards img {
   width: 100% !important;
 }
-.HomeProjectSec .our-solution-card {
+.HomeProjectSec .our-solution-cards {
   margin-top: 30px;
   background: #f9f9f9;
 }
-.HomeProjectSec .our-solution-card p {
+.HomeProjectSec .our-solution-cards p {
   margin-top: 6%;
   font-size: var(--font-28px);
 }
@@ -525,7 +525,7 @@
   margin: auto;
 }
 
-.HomeProjectSec .our-solution-card{
+.HomeProjectSec .our-solution-cards{
   padding:6% 8% 7%!important;
 }
 .HomeProjectSec .slider-right-btn{
