@@ -17,6 +17,7 @@ interface IPropsFooter {
 
 const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescription, footerAddress, mailAddress, mobileNumber, tollFreeNumber }: IPropsFooter) => {
   // console.log(social, "-----------foter1")
+  const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
   return (
     <footer id="conatc-us">
       <div className="container_">
@@ -34,7 +35,9 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
             <div className="Quick-links-inner">
               {footer1?.map((item, index) => {
                 return (
-                  <Link key={index} href={item.link}>{item.name}</Link>
+                  <Link key={index} href={item.link.startsWith("https") ? item.link : `${WEB_BASE_URL}${item.link}`}
+                  target={item.link.startsWith("https") ? "_blank" : "_self"}
+                  rel={item.link.startsWith("https") ? "noopener noreferrer" : undefined}>{item.name}</Link>
                 )
               })}
               {/* <a href="#">Walling Solutions</a>

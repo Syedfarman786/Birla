@@ -122,53 +122,55 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                                 <Link key={index} href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)} style={{ fontSize: "var(--font-16px)" }} >{item.title}</Link>
                             )
                         })}
-                </div>
-                <div className="company-tab-heading for-mobile">
-                    <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                        {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
-                    </Link>
-                    {isDropdownOpen && (
-                        <div className="tab-heading-slides">
-                            <div className="tab-heading-slides-inner">
-                                {tabs.map((tab, originalIndex) =>
-                                    tab.id !== selectedTab.id && (
-                                        <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
-                                            {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
-                                        </Link>
-                                    )
-                                )}
+                    </div>
+                    <div className="company-tab-heading for-mobile">
+                        <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
+                            {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
+                        </Link>
+                        {isDropdownOpen && (
+                            <div className="tab-heading-slides">
+                                <div className="tab-heading-slides-inner">
+                                    {tabs.map((tab, originalIndex) =>
+                                        tab.id !== selectedTab.id && (
+                                            <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
+                                                {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
+                                            </Link>
+                                        )
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                    )}
+                        )}
+                    </div>
                 </div>
-            </div>
-            <div className="container_ company-tab-content-sec max-w-[100%] my-auto mx-[5%]">
-                <div className="company-content-slides !border-none" key={activeTab}>
+                <div className="container_ company-tab-content-sec max-w-[100%] my-auto mx-[5%]">
+                    <div className="company-content-slides !border-none" key={activeTab}>
 
-                    {governanceData?.category.map((category, index) => (
-                        <div
-                            key={category.id}
-                            className={`company-content-slides-main second-tab-mobile-main ${activeTab === index ? "active" : ""
-                                }`}
-                            id={`tab${index + 1}`}
-                        >
-                            <div className="disclosure-container">
-                                {/* @ts-ignore */}
-                                {governanceData?.data[category.title]?.map((item: any, itemIndex: number) => (
-                                    <div key={itemIndex} className="flex items-center gap-3">
-                                        <a>
-                                            <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
-                                                {item.title}
-                                            </p>
-                                        </a>
-                                        <img src="/arrow.svg" className="w-3" />
-                                    </div>
-                                ))}
+                        {governanceData?.category.map((category, index) => (
+                            <div
+                                key={category.id}
+                                className={`company-content-slides-main second-tab-mobile-main ${activeTab === index ? "active" : ""
+                                    }`}
+                                id={`tab${index + 1}`}
+                            >
+                                <div className="disclosure-container">
+                                    {/* @ts-ignore */}
+                                    {governanceData?.data[category.title]?.map((item: any, itemIndex: number) => (
+                                        <div key={itemIndex} className="flex items-center gap-3">
+                                            <Link href={item.link.startsWith("https") ? item.link : `/investor/${item.link}`}
+                                                target={item.link.startsWith("https") ? "_blank" : "_self"}
+                                                rel={item.link.startsWith("https") ? "noopener noreferrer" : undefined}>
+                                                <p style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
+                                                    {item.title}
+                                                </p>
+                                            </Link>
+                                            <img src="/arrow.svg" className="w-3" />
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        ))}
 
-                    {/* <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
+                        {/* <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                             <div className="disclosure-container">
                                 {governanceData?.data["Corporate Overview"].map((item, index) => (
                                     <div key={index} className="flex items-center gap-2">
@@ -238,9 +240,9 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                                 ))}
                             </div>
                         </div> */}
+                    </div>
                 </div>
-            </div>
-        </section >
+            </section >
         </>
     );
 }

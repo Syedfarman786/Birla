@@ -1,6 +1,5 @@
 "use client";
 import React, {useEffect, useState} from "react";
-import Link from "next/link";
 import AboutBanner from "../../components/AboutComponent/AboutBanner";
 import AboutPagePagination from "../../components/AboutComponent/AboutPagePagination";
 import CompanyProfile from "../../components/AboutComponent/CompanyProfile";
