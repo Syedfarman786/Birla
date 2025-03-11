@@ -2,6 +2,7 @@
 .InvestorPageTabSec .company-tab-heading a{
     border: 1px solid var(--choco-color);
     padding: 12px 32px;
+    color: #917261;
   }
   .InvestorPageTabSec .company-tab-heading a.active{
     border: 1px solid var(--choco-color);
@@ -81,7 +82,7 @@
 }
 .image-report-container div h4 {
   position: absolute;
-  bottom: 10px;
+  bottom: 22px;
   color: #fff;
   text-align: center;
   width: 100%
@@ -194,6 +195,11 @@
 /* end investor page css */
 
 @media (min-width:991px){
+  .banner-slide-content p{
+    font-size: var(--font-30px);
+    /* width: 70%;
+    margin: 0 auto; */
+  }
   .AboutUsPageMainProfileSec .company-content-slides .flex a{
     min-height: 45px;
   }
@@ -204,6 +210,14 @@
 
 /* start media */
 @media (max-width:991px){
+  .AboutUsPageMainProfileSec{
+    background: #ECE9E4;
+    margin-top:12%;
+  }
+  .InvestorPageTabSec .company-tab-heading{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
   .financial-card-sec {
     grid-template-columns:1fr 1fr;
   }
@@ -212,6 +226,7 @@
 
 @media (max-width:767.99px){
   .AboutUsPageMainProfileSec .company-content-slides-main{
+    background: #ECE9E4;
     width: 100%;
     margin: 20px auto;
   }
@@ -223,6 +238,7 @@
   }
   .disclosure-container .items-center{
     padding: 0 10px;
+    justify-content: center;
   }
   .company-tab-heading a.active {
     display: block!important

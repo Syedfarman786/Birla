@@ -112,7 +112,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
 
     return (
         <>
-            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec" style={{ margin: "7% 0" }}>
+            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec" style={{ margin: "2% 0 3%" }}>
                 <div className="container_">
                     {/* <h3 className="xs:text-[20px]">CORPORATE GOVERNANCE & STATUTORY DISCLOSURES</h3> */}
                     <div className="!justify-between company-tab-heading for-desktop NewsPress">
@@ -220,12 +220,12 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                             const time = date.toLocaleTimeString(); 
                                             return (
                                                 <div key={index}>
-                                                    <img src={item.thumbnail} className="w-full h-[200px]" />
+                                                    <img src={item.thumbnail} className="w-full lg:h-[320px] h-[170px]" />
                                                     <div className="px-4 bg-[#fff]">
-                                                        <p className="text-[10px] text-[#707070] pt-4 h-6">{formattedDate} {time}</p>
-                                                        <p className="text-lg text-[#000] font-bold pt-4 h-16">{item.title}</p>
-                                                        <p className="text-xs text-[#707070] pt-4 h-12 line-clamp-2">{item.shortDescription}</p>
-                                                        <button className="px-4 py-2 border-[1px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>
+                                                        <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{formattedDate} {time}</p>
+                                                        <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>
+                                                        <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-12 line-clamp-2">{item.shortDescription}</p>
+                                                        <button className="px-4 py-2 border-[1px] lg:text-[22px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>
                                                     </div>
                                                 </div>
                                             )
@@ -274,9 +274,9 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                 <div key={index}>
                                                     <img src={item.thumbnail} className="w-full h-[200px]" />
                                                     <div className="px-4 bg-[#fff]">
-                                                        <p className="text-[10px] text-[#707070] pt-4 h-6">{formattedDate}</p>
-                                                        <p className="text-lg text-[#000] font-bold pt-4 h-16">{item.title}</p>
-                                                        <p className="text-xs text-[#707070] pt-4 h-12 line-clamp-2">{item.shortDescription}</p>
+                                                        <p className="text-[15px] text-[#707070] pt-4 h-6 mb-2">{formattedDate}</p>
+                                                        <p className="text-[22px] text-[#000] font-bold pt-4 h-16 mb-3">{item.title}</p>
+                                                        <p className="text-[18px] text-[#707070] pt-4 h-12 line-clamp-2">{item.shortDescription}</p>
                                                         <button className="px-4 py-2 border-[1px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>
                                                     </div>
                                                 </div>
@@ -373,7 +373,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                 >
                                                     {articles.map((article: { title: string; shortDescription: string; date: string }, i: number) => (
                                                         <div key={i} className="border-b-[1px] border-gray-400 border-dashed mb-5">
-                                                            <h4 className="text-lg font-bold text-black mb-2">{article.title}</h4>
+                                                            <h4 className="text-lg font-bold text-black mb-2 text-[#3A3A3A]">{article.title}</h4>
                                                             <p className="text-sm text-gray-400">{article.shortDescription}</p>
                                                             <p className="text-sm text-gray-400">{article.date}</p>
                                                         </div>
@@ -415,7 +415,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                     <div className="grid !gap-10 md:grid-cols-2 lg:grid-cols-3">
                                         {resourceLibraryData?.data.map((item, index) => {
                                             return (
-                                                <div className=" bg-white flex gap-5 p-5" key={index}>
+                                                <div className="bg-white flex gap-5 p-5 ResourcesTabCard" key={index}>
                                                     <img src={item.thumbnail} className="w-[100px] h-auto" />
                                                     <div>
                                                         <p className="text-lg pr-5">{item.title}</p>
