@@ -31,8 +31,8 @@ const LifeAtBirlaNu = () => {
     }
 
     const breadcrumbData = [
-        { label: "Home",},
-        { label: "Life At BirlaNu" ,href: "/" }
+        { label: "Home", href: "/"},
+        { label: "Life At BirlaNu" }
     ];
 
     return (

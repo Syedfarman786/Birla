@@ -15,6 +15,7 @@ const BlogDetailsPage = () => {
     const params = useParams()
     const blogDetailSlug = params["blog-detail"] as string;
     console.log(params, "---------blogslug");
+    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
     const [blogDetailData, setBlogDetailData] = useState<BlogDetailResponse | null>(null);
 
@@ -29,9 +30,9 @@ const BlogDetailsPage = () => {
     }
 
     const breadcrumbData = [
-        { label: "Home"},
-        { label: "Blog"},
-        { label: blogDetailData?.data.blog.title, href: "/"  }
+        { label: "Home", href: "/"},
+        { label: "Blog", href: `${WEB_BASE_URL}/blog`},
+        { label: blogDetailData?.data.blog.title }
     ];
 
     return (
@@ -43,9 +44,6 @@ const BlogDetailsPage = () => {
             </Link> */}
             <BlogDetail blogDetail={blogDetailData?.data} />
             <BlogAlsoLike blogAlsoLike={blogDetailData?.data.relatedBlogs} />
-            <Link href="#" className="fixes-label">
-                Reach us
-            </Link>
         </>
     )
 }

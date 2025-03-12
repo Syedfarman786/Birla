@@ -111,7 +111,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                             })}
                         </Slider>
                     ) : (
-                        <div className="grid grid-cols-4 gap-5">
+                        <div className="grid lg:grid-cols-4 xs:grid-cols-1 gap-5">
                             {charminarData?.subcategories.map((item, index) => {
                                 // console.log(item, "-----------item")
                                 return (

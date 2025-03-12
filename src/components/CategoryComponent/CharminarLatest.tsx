@@ -45,7 +45,7 @@ interface IPropsProjectData {
 
 const CharminarLatest = ({ projectData }: IPropsProjectData) => {
 
-    console.log(projectData, "----------projectData");
+    // console.log(projectData, "----------projectData");
 
     const settings = {
         slidesToShow: 3,

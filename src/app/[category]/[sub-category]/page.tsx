@@ -16,6 +16,7 @@ const SubCategory = () => {
   const router = useRouter()
   const subCategory = params["sub-category"] as string;
   console.log(subCategory, "---------slug");
+  const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
   if (subCategory === "not-found") {
     NotFound();
@@ -44,8 +45,8 @@ const SubCategory = () => {
 
   const breadcrumbData = [
     { label: "Home", href: "/" },
-    { label: subCategoryData?.data.categoryTitle, href: "/category" },
-    { label: subCategoryData?.data.title, href: "" },
+    { label: subCategoryData?.data.categoryTitle, href: `${WEB_BASE_URL}/${params.category}` },
+    { label: subCategoryData?.data.title },
   ];
 
   const AboutBannerContent = {

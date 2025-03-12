@@ -27,7 +27,7 @@ const HomeBanner = ({ homeBannerData }: IPropsHomeBanner) => {
             <div className="home-banner-slide" key={index}>
               <img src={item.bannerImage} alt="" />
               <div className="banner-slide-content container_">
-                <p>{item?.title}</p>
+                <p className="!text-3xl">{item?.title}</p>
                 <h1>{item?.description}</h1>
                 <div className="home-banner-btn-main">
                   <a href={item.buttonUrl} className="main-btn">

@@ -41,7 +41,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
 
 
     const toggleAccordion = (index: number) => {
-    setActiveIndex(prevIndex => (prevIndex === index ? null : index));
+        setActiveIndex(prevIndex => (prevIndex === index ? null : index));
     };
 
     console.log(newsroomNewsData, "---------newsroomData")
@@ -122,15 +122,15 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                             <Link href="javascript:void(0)" className={`${activeTab == 2 ? 'active' : ''}`} onClick={() => setActivetab(2)} style={{ fontSize: "var(--font-16px)" }}>Resource Library</Link>
                         </div>
                         <div className={`flex justify-between items-center`}>
-                        {activeTab === 0 ? (
-                            <>
-                                <input
-                                    type="text"
-                                    placeholder="Search here"
-                                    className="bg-[#EEEEEE] p-2"
-                                />
-                                <FontAwesomeIcon icon={faSearch} className="text-white p-3 bg-[var(--choco-color)]" />
-                            </>
+                            {activeTab === 0 ? (
+                                <>
+                                    <input
+                                        type="text"
+                                        placeholder="Search here"
+                                        className="bg-[#EEEEEE] p-2"
+                                    />
+                                    <FontAwesomeIcon icon={faSearch} className="text-white p-3 bg-[var(--choco-color)]" />
+                                </>
                             ) : activeTab === 1 ? (
                                 <>
                                     <div
@@ -183,9 +183,9 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                     </div>
                                 </>
                             ) : activeTab === 2 ? (
-                                <></> 
+                                <></>
                             ) : (
-                                <></> 
+                                <></>
                             )}
                         </div>
                     </div>
@@ -206,6 +206,16 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                 </div>
                             </div>
                         )}
+                        {activeTab === 0 && (
+                            <div className={`flex items-center my-5`}>
+                                <input
+                                    type="text"
+                                    placeholder="Search here"
+                                    className="bg-[#EEEEEE] p-4 w-full"
+                                />
+                                <FontAwesomeIcon icon={faSearch} className="text-white p-3 bg-[var(--choco-color)]" />
+                            </div>
+                        )}
                     </div>
                     <div className="company-tab-content-sec max-w-[100%] my-auto">
                         <div className="company-content-slides" key={activeTab}>
@@ -217,15 +227,15 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                             const date = new Date(dateString);
                                             const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')
                                                 }/${date.getFullYear()}`;
-                                            const time = date.toLocaleTimeString(); 
+                                            const time = date.toLocaleTimeString();
                                             return (
                                                 <div key={index}>
                                                     <img src={item.thumbnail} className="w-full lg:h-[250px] h-[170px]" />
                                                     <div className="px-4 bg-[#fff]">
                                                         <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{formattedDate} {time}</p>
                                                         <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>
-                                                        <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-12 line-clamp-2">{item.shortDescription}</p>
-                                                        <button className="px-4 py-2 border-[1px] lg:text-[22px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>
+                                                        <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-16 line-clamp-2">{item.shortDescription}</p>
+                                                        <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>
                                                     </div>
                                                 </div>
                                             )
@@ -346,43 +356,43 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                             </div>
                             <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
                                 <div>
-                                {Object.entries(pressData?.data || {}).map(([year, articles], index) => (
-                                    <div key={year} className="PressReleaseTabSlides" style={{ background: "#f9f9f9", padding: "14px 20px" }}>
-                                        <h6
-                                            className="font-semibold text-m mb-5 text-black flex justify-between items-center gap-5 cursor-pointer"
-                                            style={{ color: "#A59186", fontFamily: "var(--AvenirLTStd-Black)" }}
-                                            onClick={() => toggleAccordion(index)}
-                                        >
-                                            {year}
-                                            <img
-                                                src="img/press-release-down-arrow.png"
-                                                className={`arrow PressReleaseIcon ${activeIndex === index ? "rotate-180" : ""}`}
-                                                alt=""
-                                                style={{ width: "22px", transition: "transform 0.3s ease" }}
-                                            />
-                                        </h6>
+                                    {Object.entries(pressData?.data || {}).map(([year, articles], index) => (
+                                        <div key={year} className="PressReleaseTabSlides" style={{ background: "#f9f9f9", padding: "14px 20px" }}>
+                                            <h6
+                                                className="font-semibold text-m mb-5 text-black flex justify-between items-center gap-5 cursor-pointer"
+                                                style={{ color: "#A59186", fontFamily: "var(--AvenirLTStd-Black)" }}
+                                                onClick={() => toggleAccordion(index)}
+                                            >
+                                                {year}
+                                                <img
+                                                    src="img/press-release-down-arrow.png"
+                                                    className={`arrow PressReleaseIcon ${activeIndex === index ? "rotate-180" : ""}`}
+                                                    alt=""
+                                                    style={{ width: "22px", transition: "transform 0.3s ease" }}
+                                                />
+                                            </h6>
 
-                                        <AnimatePresence>
-                                            {activeIndex === index && (
-                                                <motion.div
-                                                    className="PressTabSlideInner"
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: "auto", opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                                                >
-                                                    {articles.map((article: { title: string; shortDescription: string; date: string }, i: number) => (
-                                                        <div key={i} className="border-b-[1px] border-gray-400 border-dashed mb-5">
-                                                            <h4 className="text-lg font-bold mb-2 text-[#3A3A3A]">{article.title}</h4>
-                                                            <p className="text-sm text-gray-400">{article.shortDescription}</p>
-                                                            <p className="text-sm text-gray-400">{article.date}</p>
-                                                        </div>
-                                                    ))}
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-                                ))}
+                                            <AnimatePresence>
+                                                {activeIndex === index && (
+                                                    <motion.div
+                                                        className="PressTabSlideInner"
+                                                        initial={{ height: 0, opacity: 0 }}
+                                                        animate={{ height: "auto", opacity: 1 }}
+                                                        exit={{ height: 0, opacity: 0 }}
+                                                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                                                    >
+                                                        {articles.map((article: { title: string; shortDescription: string; date: string }, i: number) => (
+                                                            <div key={i} className="border-b-[1px] border-gray-400 border-dashed mb-5">
+                                                                <h4 className="text-lg font-bold mb-2 text-[#3A3A3A]">{article.title}</h4>
+                                                                <p className="text-sm text-gray-400">{article.shortDescription}</p>
+                                                                <p className="text-sm text-gray-400">{article.date}</p>
+                                                            </div>
+                                                        ))}
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
+                                        </div>
+                                    ))}
                                 </div>
                                 {/* <div className="pagination-container flex justify-center mt-8">
                                     <button

@@ -17,12 +17,13 @@ interface IPropsCommittee {
 
 const CommittePage = ({ committeeData }: IPropsCommittee) => {
 
-    console.log(committeeData, "---------committeeData");
+    // console.log(committeeData, "---------committeeData");
+    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
     const breadcrumbData = [
-        { label: "Home" },
-        { label: "Investor"},
-        { label: "Committee Compositions", href: "/Committee Compositions" },
+        { label: "Home", href : "/" },
+        { label: "Investor" , href : `${WEB_BASE_URL}/investor`},
+        { label: "Committee Compositions" },
     ];
 
     return (
@@ -31,9 +32,6 @@ const CommittePage = ({ committeeData }: IPropsCommittee) => {
             <AboutPagePagination items={breadcrumbData} />
             <BoardOfDirector boardData={committeeData?.data} />
             <CommitteTabSection committeePersonData={committeeData?.data} />
-            <Link href="#" className="fixes-label">
-                Reach us
-            </Link>
         </>
     );
 }

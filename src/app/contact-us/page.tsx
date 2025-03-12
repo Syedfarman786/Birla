@@ -27,8 +27,8 @@ const ContactUsPage = () => {
 
 
     const breadcrumbData = [
-        { label: "Home" },
-        { label: contactPageData?.banner.title, href: "/" }
+        { label: "Home", href: "/" },
+        { label: contactPageData?.banner.title }
     ];
     return (
         <>

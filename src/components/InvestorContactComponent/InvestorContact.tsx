@@ -17,27 +17,13 @@ interface IPropsInvestor{
 
 const InvestorContact = ({investorData} : IPropsInvestor) => {
 
-    console.log(investorData, "---------investorData");
-
-    // const params = useParams()
-    // const router = useRouter();
-    // const investorContact = params["investor-contact"] as string;
-    // console.log(investorContact, "---------slug");
-    // const [boardMeetingData, setBoardMeetingData] = useState(null);
-
-    // const getInvestorContact = async () => {
-    //     const response = await PageService.getPageContent("investor/investor-contact")
-    //     console.log(response, "----------investor");
-    // }
-
-    // useEffect(() =>{
-    //     getInvestorContact();
-    // }, [])
+    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
+    // console.log(investorData, "---------investorData");
 
     const breadcrumbData = [
-        { label: "Home" },
-        { label: "Investors" },
-        { label: investorData?.data.title, href: "/investor-contact" },
+        { label: "Home", href: "/" },
+        { label: "Investors", href: `${WEB_BASE_URL}/investor`},
+        { label: investorData?.data.title },
     ];
 
     return (

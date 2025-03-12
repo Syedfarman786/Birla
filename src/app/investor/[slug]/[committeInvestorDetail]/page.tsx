@@ -15,6 +15,7 @@ const CommitteInvestorDetailPage = () => {
     const subCommittee = params.committeInvestorDetail as string;
     const committee = params.slug as string;
     // console.log(params, "--------params")
+    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
     const [subCommitteeData, setSubCommitteeData] = useState<CommitteeDetail | null>(null)
 
@@ -33,10 +34,10 @@ const CommitteInvestorDetailPage = () => {
     }, [])
 
     const breadcrumbData = [
-        { label: "Home" },
-        { label: "Investor" },
-        { label: "Committee Compositions" },
-        { label: subCommitteeData?.data.name, href: "/CK-Birla" },
+        { label: "Home", href: "/" },
+        { label: "Investor", href: `${WEB_BASE_URL}/investor` },
+        { label: "Committee Compositions", href: `${WEB_BASE_URL}/investor/${subCommitteeData?.template}` },
+        { label: subCommitteeData?.data.name },
     ];
 
     return (

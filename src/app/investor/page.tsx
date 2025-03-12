@@ -23,8 +23,8 @@ const InvestorPage = () => {
     }
 
     const breadcrumbData = [
-        { label: "Home"},
-        { label: investorData?.banner.title,href: "/"  }
+        { label: "Home", href: "/" },
+        { label: investorData?.banner.title }
     ];
 
     useEffect(() => {

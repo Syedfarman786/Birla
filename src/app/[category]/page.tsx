@@ -54,8 +54,8 @@ const solutionPage = () => {
   const [isSubCategory, setIsSubCategory] = useState(true);
 
   const breadcrumbData = [
-    { label: "Home" },
-    { label: categoryData?.data.title, href: "/category" }
+    { label: "Home", href: "/" },
+    { label: categoryData?.data.title, }
   ];
   const [customerSectionContent, setCustomerSectionContent] = useState({
     MainHeading: "Testimonials",
@@ -96,40 +96,3 @@ const solutionPage = () => {
 };
 
 export default solutionPage;
-
-
-// import { notFound } from 'next/navigation';
-// import { PageService } from '@/services/api/endpoints/pageService';
-// import { CategoryData } from '@/services/types/categoryPageType';
-// import CategoryPage from '../../components/CategoryComponent/CategoryPage';
-
-// interface CategoryProps {
-//   params?: { category?: string };  // Make params optional to handle edge cases
-// }
-
-// const Category = async ({ params }: CategoryProps) => {
-//   if (!params?.category) {
-//     console.error("Category param is missing"); 
-//     notFound(); // Handle case where category param is undefined
-//   }
-
-//   console.log("Params:", params.category);
-
-//   try {
-//     // Fetch data using the category from params
-//     const response = await PageService.getPageContent<CategoryData>(`category/${params.category}`);
-
-//     // If the response is invalid, trigger the 404 page
-//     if (!response) {
-//       notFound();
-//     }
-
-//     // Pass the data to the Client Component
-//     return <CategoryPage categoryData={response} />;
-//   } catch (error) {
-//     console.error("Error fetching category data:", error);
-//     notFound(); // Trigger 404 if there's an error
-//   }
-// };
-
-// export default Category;

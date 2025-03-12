@@ -29,6 +29,7 @@ export interface LifeFoundation {
     heading : string,
     insight : LifeInsight[],
     status : number
+    description : string,
 }
 
 export interface LifeValues {

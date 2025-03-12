@@ -275,7 +275,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                     return (
                       <li key={menu.id} className={menu.children ? "for-dropdown-hover" : ""}>
                         <Link
-                          className={`${pathname === `/${menu.link}` ? "!text-[--red-color]" : "text-black"}`}
+                          className={`${pathname === `/${menu.link}` ? "!text-[--red-color]" : "text-black text-xl"}`}
                           href={menu.clickable ? `/${menu.link}` : "#"}
                         >
                           {menu.name}
@@ -330,7 +330,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
             </Link>
           </div>
           <nav className={`header_nav ${showHeader ? "show" : ""}`}>
-            {showMobielSubCategory ? <MobileSubCategoryDropdown selectedMobileSubCategory={selectedMobileSubCategory} mobileSubCategoryToggle={mobileSubCategoryToggle} /> :
+            {/* {showMobielSubCategory ? <MobileSubCategoryDropdown selectedMobileSubCategory={selectedMobileSubCategory} mobileSubCategoryToggle={mobileSubCategoryToggle} /> :
               <ul>
                 {header?.map((menu) => {
                   return (
@@ -352,7 +352,47 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                   )
                 })}
               </ul>
-            }
+            } */}
+
+            {showMobielSubCategory ? (
+              <MobileSubCategoryDropdown
+                selectedMobileSubCategory={selectedMobileSubCategory}
+                mobileSubCategoryToggle={mobileSubCategoryToggle}
+              />
+            ) : (
+              <>
+                {showMobileCategory && header?.some((menu) => menu.children?.length > 0) ? (
+                  <div className="mobile-category-dropdown">
+                    <MobileCategoryDropdown
+                      subCategory={header.find((menu) => menu.children)?.children}
+                      mobileSubCategoryToggle={mobileSubCategoryToggle}
+                      toggleHeader={toggleHeader}
+                      setShowMobileCategory={setShowMobileCategory}
+                      showMobileCategory={showMobileCategory}
+                    />
+                  </div>
+                ) : (
+                  <ul>
+                    {header?.map((menu) => (
+                      <li key={menu.id}>
+                        <Link
+                          href={menu.clickable ? `/${menu.link}` : ""}
+                          onClick={() => {
+                            if (menu.name === "Products") {
+                              setShowMobileCategory(!showMobileCategory);
+                            } else {
+                              toggleHeader();
+                            }
+                          }}
+                        >
+                          {menu.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
           </nav>
           <div
             className={`ham ${showHeader ? "open" : ""}`}
@@ -364,7 +404,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
           </div>
         </div>
       </div>
-    </header>
+    </header >
   );
 };
 

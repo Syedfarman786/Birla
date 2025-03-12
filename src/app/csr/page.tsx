@@ -26,8 +26,8 @@ const CsrPage = () => {
     }, [])
 
 const breadcrumbData = [
-    { label: "Home",  },
-    { label: csrData?.banner.title, href: "/csr" },
+    { label: "Home", href: "/" },
+    { label: csrData?.banner.title },
 ];
 
 return (

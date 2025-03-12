@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { SubHeader } from "@/services/types/settingsType";
 import React from "react";
+import Link from "next/link";
 
 interface IPropsSubCategoryDropdownProps {
     selectedMobileSubCategory: SubHeader | null;
@@ -31,30 +32,10 @@ const MobileSubCategoryDropdown = ({ selectedMobileSubCategory, mobileSubCategor
                                     <li className="flex items-center gap-[6px] mb-2" key={item.id}>
                                         <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
                                         </svg>
-                                        <a href="#" className="text-[#656565]">{item.name}</a>
+                                        <Link href="#" className="text-[#656565] !text-[15px]">{item.name}</Link>
                                     </li>
                                 )
                             })}
-                            {/* <li className="flex items-center gap-[6px] mb-2">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-2">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-2">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-2">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li> */}
                         </ul>
                     </div>
                     <div className="SubCategoryCard w-[48%]">
@@ -65,30 +46,10 @@ const MobileSubCategoryDropdown = ({ selectedMobileSubCategory, mobileSubCategor
                                     <li className="flex items-center gap-[6px] mb-2" key={item.id}>
                                         <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
                                         </svg>
-                                        <a href="#" className="text-[#656565]">{item.name}</a>
+                                        <Link href="#" className="text-[#656565] !text-[15px]">{item.name}</Link>
                                     </li>
                                 )
                             })}
-                            {/* <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li> */}
                         </ul>
                     </div>
                     <div className="SubCategoryCard w-[48%]">
@@ -99,30 +60,10 @@ const MobileSubCategoryDropdown = ({ selectedMobileSubCategory, mobileSubCategor
                                     <li className="flex items-center gap-[6px] mb-2" key={item.id}>
                                         <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
                                         </svg>
-                                        <a href="#" className="text-[#656565]">{item.name}</a>
+                                        <Link href="#" className="text-[#656565] !text-[15px]">{item.name}</Link>
                                     </li>
                                 )
                             })}
-                            {/* <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li> */}
                         </ul>
                     </div>
                     <div className="SubCategoryCard w-[48%]">
@@ -133,30 +74,10 @@ const MobileSubCategoryDropdown = ({ selectedMobileSubCategory, mobileSubCategor
                                     <li className="flex items-center gap-[6px] mb-2" key={item.id}>
                                         <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
                                         </svg>
-                                        <a href="#" className="text-[#656565]">{item.name}</a>
+                                        <Link href="#" className="text-[#656565] !text-[15px]">{item.name}</Link>
                                     </li>
                                 )
                             })}
-                            {/* <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li>
-                            <li className="flex items-center gap-[6px] mb-5">
-                                <svg className="fill-[#656565] stroke-[#656565] w-[10px] h-[10px]" xmlns="http://www.w3.org/2000/svg" width="12" height="22.703" viewBox="0 0 12 22.703"><g id="noun-arrow-3134195" transform="translate(-23.523 0.067)"><path id="Path_1" data-name="Path 1" d="M23.727,22.445a.644.644,0,0,0,.454.191.622.622,0,0,0,.454-.191l10.7-10.7a.638.638,0,0,0,0-.907L24.634.137a.642.642,0,1,0-.907.907L33.972,11.292,23.727,21.538a.64.64,0,0,0,0,.907Z" transform="translate(0 0)" fill="#fff"></path></g>
-                                </svg>
-                                <a href="#" className="text-[#656565]">Product Name</a>
-                            </li> */}
                         </ul>
                     </div>
                 </div>

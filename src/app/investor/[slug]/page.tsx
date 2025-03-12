@@ -21,7 +21,7 @@ const InvestorSubSection = () => {
     const params = useParams()
     const router = useRouter();
     const slug = params["slug"] as string;
-    console.log(params, "---------slug");
+    // console.log(params, "---------slug");
 
     const [investorSubData, setInvestorSubData] = useState<BoardMeeting | InvestorContactData | CommitteeInvestor | null>(null);
 

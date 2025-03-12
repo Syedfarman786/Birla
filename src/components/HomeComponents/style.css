@@ -368,7 +368,7 @@ background: #fff;
   display: grid;
   grid-template-columns: auto auto auto auto;
   justify-content: space-between;
-  width: 90%;
+  width: 100%;
   margin: auto;
 }
 .state-sec-inner div span{
@@ -906,9 +906,6 @@ background: #fff;
   .HomeProjectSec .slick-slider.solution-slider-mode-slider{
     width: 82%;
     margin: auto;
-  }
-  .header_nav ul li a{
-    font-size: 19px;
   }
 
   .HomeProjectSec .our-solution-cards{

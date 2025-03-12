@@ -56,8 +56,8 @@ const NewsroomPage = () => {
     };
 
     const breadcrumbData = [
-        { label: "Home", },
-        { label: newsroomCMSData?.data.title, href: "/" }
+        { label: "Home", href: "/"},
+        { label: newsroomCMSData?.data.title }
     ];
 
     return (

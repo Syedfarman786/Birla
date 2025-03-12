@@ -28,8 +28,8 @@ const AboutUsPage = () => {
   },[])
 
   const breadcrumbData = [
-    { label: "Home" },
-    { label: aboutData?.banner.title, href: "/" }
+    { label: "Home",  href: "/" },
+    { label: aboutData?.banner.title }
   ];
 
   return (

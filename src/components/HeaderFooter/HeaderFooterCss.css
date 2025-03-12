@@ -307,7 +307,7 @@ header {
   color: var(--navmenu-color);
   font-family: var(--Avenir-Regular);
   transition: all 0.5s linear;
-  font-size: var(--font-17px);
+  font-size: var(--font-21px);
 }
 .header_nav ul li svg {
   transition: all 0.5s linear;
@@ -607,7 +607,7 @@ footer h5 {
   .dropdown-main {
     position: absolute;
     top: 100%;
-    left: -43vw;
+    left: -40vw;
     /* left: -258%; */
     width: 74vw;
     height: auto;
@@ -652,7 +652,7 @@ footer h5 {
     padding: 30px 0;
   }
   .header_nav > ul > li > a {
-    padding: 30px 24px;
+    padding: 30px 30px;
   }
 }
 
@@ -754,6 +754,9 @@ footer h5 {
     position: unset;
     transform: unset;
     margin-left: 6px;
+  }
+  .header_nav ul li a {
+    font-size: 17px;
   }
   .mobile-second-ul a:nth-child(2):after {
     right: -14%;
@@ -861,6 +864,10 @@ footer h5 {
   }
   .header_nav > ul > li > a {
     padding: 5px 0;
+  }
+  .mobile-category-dropdown{
+    background: #fff;
+    height: 100vh;
   }
   .header_logo {
     /* width: 125px; */

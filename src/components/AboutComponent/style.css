@@ -69,6 +69,7 @@
 .our-journey-tab-section {
   width: 42%;
   margin: auto;
+  height: 400px;
 }
 .our-journey-tab-section img {
   width: 100%;
@@ -631,7 +632,8 @@ transform:scale(1.4);
 }
 .our-journey-tab-section {
   width: 100%;
-  margin: 0 auto 13%;;
+  margin: 0 auto 13%;
+  height: 170px;
 }
 .about-us-banner .banner-slide-content {
   padding-left: 4%;
@@ -687,10 +689,6 @@ transform:scale(1.4);
 }
 .home-banner-slide > img {
   object-position: 73% 100%;
-}
-.header_logo {
-  margin: 15px 0 15px;
-  width: 102px;
 }
 .about-page-center-mode-slider-sec .solution-slider-mode-slider {
   width: 90%;

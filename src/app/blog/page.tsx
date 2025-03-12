@@ -47,8 +47,8 @@ const BlogPage = () => {
     }
 
     const breadcrumbData = [
-        { label: "Home" },
-        { label: blogData?.cms.title, href: "/" }
+        { label: "Home", href: "/" },
+        { label: blogData?.cms.title }
     ];
 
     return (
@@ -65,9 +65,6 @@ const BlogPage = () => {
                 </section>
             )}
             {/* <BlogVideo blogVideoData={blogData?.cms.commitment} /> */}
-            <Link href="#" className="fixes-label">
-                Reach us
-            </Link>
         </>
     )
 }

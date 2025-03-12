@@ -305,7 +305,8 @@ p {
   column-gap: 3%;
 }
 .top-pagination ul li {
-  color: #9b9b9b;
+  /* color: #9b9b9b; */
+  color: var(--red-color);
   font-size: var(--font-16px);
   list-style: disc;
   font-family: var(--Avenir-Regular);
@@ -318,7 +319,8 @@ p {
   list-style: none;
 }
 .top-pagination ul li a {
-  color: var(--red-color);
+  /* color: var(--red-color); */
+  color: #9b9b9b;
   font-family: var(--Avenir-Regular);
 }
 .top-pagination {

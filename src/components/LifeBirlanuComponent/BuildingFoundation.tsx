@@ -15,7 +15,7 @@ const BuildingFoundation = ({ lifeFoundation }: IPropsLifeFoundation) => {
         <section className="lg:mt-[80px] LifeAtBirlanuBanner">
             <div className="container_">
                 <p className="text-center text-xl lg:mx-20 lg:w-[84%] mx-auto">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. In minima voluptatibus eius laudantium, itaque numquam. Pariatur a quos sed sunt. Accusantium odit aspernatur dolorum illum eum asperiores, adipisci consequatur ut? Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio explicabo delectus sequi ducimus eveniet doloribus porro veniam. Tempore, ipsa aliquid, quidem vel totam facilis ut possimus debitis enim pariatur ea.
+                    {lifeFoundation.description}
                 </p>
                 <h3 className="text-center lg:mt-14 mt-5">{lifeFoundation?.heading}</h3>
                 <div className="grid lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-3 xs:grid-cols-2 mt-10 EmployeeCardBorder">
