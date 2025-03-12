@@ -36,8 +36,25 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
     const [textSlider, setTextSlider] = useState<Slider | null>(null);
     const [activeSlide, setActiveSlide] = useState(0);
 
+    const getFirstActiveTab = () => {
+        if (aboutCompanyProfileData?.leadership.status === 1) return 0;
+        if (aboutCompanyProfileData?.journey.status === 1) return 1;
+        if (aboutCompanyProfileData?.team.status === 1) return 2;
+        if (aboutCompanyProfileData?.brandStory.status === 1) return 3;
+        return 0; // Default to 0 if none are active
+    };
+    
+    // Ensure activeTab is always set to the first available tab
+    const adjustedActiveTab = aboutCompanyProfileData && 
+        [aboutCompanyProfileData?.leadership.status, aboutCompanyProfileData?.journey.status, 
+         aboutCompanyProfileData?.team.status, aboutCompanyProfileData?.brandStory.status].every(status => status !== 1) 
+        ? 0 
+        : activeTab !== 0 || getFirstActiveTab() === 0 
+        ? activeTab 
+        : getFirstActiveTab();
+
     useEffect(() => {
-        if (activeTab) {
+        if (adjustedActiveTab) {
             setTimeout(() => {
                 if (mainSliderRef.current && thumbnailSliderRef.current && textSliderRef.current) {
                     setMainSlider(mainSliderRef.current);
@@ -46,7 +63,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                 }
             }, 100);
         }
-    }, [activeTab]);
+    }, [adjustedActiveTab]);
 
     useEffect(() => {
         if (aboutCompanyProfileData) {
@@ -296,7 +313,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         {aboutCompanyProfileData?.leadership.status === 1 && (
                             <Link
                                 href="javascript:void(0)"
-                                className={`tab-icon-for-slides ${activeTab === 0 ? 'active' : ''}`}
+                                className={`tab-icon-for-slides ${adjustedActiveTab === 0 ? 'active' : ''}`}
                                 onClick={() => setActivetab(0)}
                             >
                                 {aboutCompanyProfileData?.leadership.heading}
@@ -305,7 +322,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         {aboutCompanyProfileData?.journey.status && (
                             <Link
                                 href="javascript:void(0)"
-                                className={`tab-icon-for-slides ${activeTab === 1 ? 'active' : ''}`}
+                                className={`tab-icon-for-slides ${adjustedActiveTab === 1 ? 'active' : ''}`}
                                 onClick={() => setActivetab(1)}
                             >
                                 {aboutCompanyProfileData?.journey.heading}
@@ -314,7 +331,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         {aboutCompanyProfileData?.team.status && (
                             <Link
                                 href="javascript:void(0)"
-                                className={`tab-icon-for-slides ${activeTab === 2 ? 'active' : ''}`}
+                                className={`tab-icon-for-slides ${adjustedActiveTab === 2 ? 'active' : ''}`}
                                 onClick={() => setActivetab(2)}
                             >
                                 {aboutCompanyProfileData?.team.heading}
@@ -323,7 +340,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         {aboutCompanyProfileData?.brandStory.status && (
                             <Link
                                 href="javascript:void(0)"
-                                className={`tab-icon-for-slides ${activeTab === 3 ? 'active' : ''}`}
+                                className={`tab-icon-for-slides ${adjustedActiveTab === 3 ? 'active' : ''}`}
                                 onClick={() => setActivetab(3)}
                             >
                                 {aboutCompanyProfileData?.brandStory.heading}
@@ -416,7 +433,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                 <div className="company-tab-content-sec">
                     <div className="company-content-slides container_ !border-none" key={activeTab}>
                         {aboutCompanyProfileData?.leadership.status === 1 && (
-                            <div className={`company-content-slides-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
+                            <div className={`company-content-slides-main LeaderShip ${adjustedActiveTab == 0 ? 'active' : ''}`} id="tab1">
                                 {isMobile ? (
                                     <Slider {...settings} className="company-content-img-slides company-business-slider">
                                         {aboutCompanyProfileData?.leadership.leaders.map((item, index) => {
@@ -450,7 +467,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                         )}
                         {aboutCompanyProfileData?.journey.status === 1 && (
 
-                            <div className={`company-content-slides-main ${activeTab === 1 ? 'active' : ''}`} id="tab2">
+                            <div className={`company-content-slides-main ${adjustedActiveTab === 1 ? 'active' : ''}`} id="tab2">
                                 <div className="our-journey-tab-main-sec">
                                     <Slider ref={mainSliderRef} {...MainSlidersettings} className="our-journey-tab-section">
                                         {aboutCompanyProfileData?.journey.list.map((item, index) => {
@@ -494,15 +511,15 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                             </div>
                         )}
                         {aboutCompanyProfileData?.team.status === 1 && (
-                            <div className={`company-content-slides-main ${activeTab == 2 ? 'active' : ''}`} id="tab3">
+                            <div className={`company-content-slides-main ${adjustedActiveTab == 2 ? 'active' : ''}`} id="tab3">
                                 {aboutCompanyProfileData.team.list.length < 5 ? (
-                                    <div className="flex flex-wrap gap-4 items-center justify-center">
+                                    <div className="flex flex-wrap gap-10 items-center justify-center">
                                         {aboutCompanyProfileData?.team.list.map((item, index) => {
                                             return (
-                                                <div key={index} className="flex flex-col items-center text-center w-40">
+                                                <div key={index} className="flex flex-col items-center text-center w-64">
                                                     <img src={item.image} className="w-full h-full object-cover" alt={item.name} />
-                                                    <p className="font-[--AvenirLTStd-Heavy] mt-2">{item.name}</p>
-                                                    <span className="text-sm">{item.designation}</span>
+                                                    <p className="text-xl mt-2" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>{item.name}</p>
+                                                    <span className="text-lg">{item.designation}</span>
                                                 </div>
                                             );
                                         })}
@@ -526,7 +543,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                             </div>
                         )}
                         {aboutCompanyProfileData?.brandStory.status === 1 && (
-                            <div className={`company-content-slides-main ${activeTab == 3 ? 'active' : ''}`} id="tab4">
+                            <div className={`company-content-slides-main ${adjustedActiveTab == 3 ? 'active' : ''}`} id="tab4">
                                 <div className="quality-management-sec">
                                     <div className="quality-management-sec-inner-sec">
                                         <div className="quality-management-card-section" dangerouslySetInnerHTML={{ __html: aboutCompanyProfileData?.brandStory.description || "" }}>

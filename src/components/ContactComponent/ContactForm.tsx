@@ -195,10 +195,10 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                                         <img src='./img/enquiry.png' />
                                     </label>
                                     <select className="w-full bg-transparent" {...register("enquiryType", { required: true })}>
-                                        <option value="">Select</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
+                                        <option value="">Enquiry Type</option>
+                                        <option value="1">Purchase</option>
+                                        <option value="2">Technical Solution</option>
+                                        <option value="3">Complaint</option>
                                     </select>
                                 </div>
                                 {errors.enquiryType && <span className="text-red-500">This field is required</span>}

@@ -41,8 +41,10 @@ const DropdownMain = ({ subCategory, subCategoryToggle }: DropdownMainProps) => 
                   router.push(`${WEB_BASE_URL}/${item.link}`);
                 }
               } else {
-                e.preventDefault();  
-                subCategoryToggle(item);
+                if (item.megamenu) {
+                  e.preventDefault();
+                  subCategoryToggle(item);
+                }
               }
             }} key={index}>
             <img src={item.thumbnail} alt={item.name} width={50} height={50} />

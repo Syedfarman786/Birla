@@ -15,20 +15,20 @@ const ContactDetails = ({contactDetails} : IPropsContactDetails) => {
             <div className="container_">
                 <div className="flex justify-between ContactDetail">
                     <div>   
-                        <h6 className="text-center choco-color">Phone</h6>
-                        <p className="font-26px text-center choco-color">+91 {contactDetails?.phone}</p>
+                        <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>Phone</h5>
+                        <p className="text-[26px] text-center choco-color">+91 {contactDetails?.phone}</p>
                     </div>
                     <div>
-                        <h6 className="text-center choco-color">Toll Free No</h6>
-                        <p className="font-26px text-center choco-color">{contactDetails?.tollFreeNo}</p>
+                        <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>Toll Free No</h5>
+                        <p className="text-[26px] text-center choco-color">{contactDetails?.tollFreeNo}</p>
                     </div>
                     <div>
-                        <h6 className="text-center choco-color">Email</h6>
-                        <p className="font-26px text-center choco-color">{contactDetails?.email}</p>
+                        <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>Email</h5>
+                        <p className="text-[26px] text-center choco-color">{contactDetails?.email}</p>
                     </div>
                     <div>
-                        <h6 className="text-center choco-color">CIN No</h6>
-                        <p className="font-26px text-center choco-color">{contactDetails?.cinNo}</p>
+                        <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>CIN No</h5>
+                        <p className="text-[26px] text-center choco-color">{contactDetails?.cinNo}</p>
                     </div>
                 </div>
             </div>

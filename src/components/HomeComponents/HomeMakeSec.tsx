@@ -142,9 +142,10 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                     </div>
                 </div>
                 <div className="company-tab-heading for-desktop">
-                    {homeMakeData?.sections.map((item,index) => {
+                    {homeMakeData?.sections.map((item, index) => {
+                        const isMiddleTab = index === Math.floor(homeMakeData.sections.length / 2);
                         return (
-                            <Link key={index} href={"javascript:void(0)"} className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)}>{item.name}</Link>
+                            <Link key={index} href={"javascript:void(0)"} className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''} ${isMiddleTab ? 'border-l-2 border-r-2 border-black' : ''}`} onClick={() => setActivetab(index)}>{item.name}</Link>
                         )
                     })}
                     {/* <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>Innovation</Link>
@@ -303,20 +304,30 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="web-content-sec">
-                                        <div className="webContent">
-                                            {/* <p>{tab.description}</p> */}
+                                    // <div className="web-content-sec">
+                                    //     <div className="webContent">
+                                    //         {/* <p>{tab.description}</p> */}
+                                    //         <div className="webContentSub" dangerouslySetInnerHTML={{ __html: tab.description }} />
+                                    //         {/* <h6>Recent Developments</h6>
+                                    //         <div className="seventeen-sec">
+                                    //             <h2>17 <span>Patents Granted</span></h2>
+                                    //             <h2>8 <span>PCT Application Granted</span></h2>
+                                    //         </div> */}
+                                    //     </div>
+                                    //     <div className="webImg">
+                                    //         <img src={tab.image} alt={tab.name} className="h-full object-cover" />
+                                    //     </div>
+                                    // </div>
+                                    <div className="web-content-sec flex flex-col md:flex-row items-center gap-6">
+                                        <div className="webContent flex-1">
                                             <div className="webContentSub" dangerouslySetInnerHTML={{ __html: tab.description }} />
-                                            {/* <h6>Recent Developments</h6>
-                                            <div className="seventeen-sec">
-                                                <h2>17 <span>Patents Granted</span></h2>
-                                                <h2>8 <span>PCT Application Granted</span></h2>
-                                            </div> */}
                                         </div>
-                                        <div className="webImg">
-                                            <img src={tab.image} alt={tab.name} className="h-full object-cover" />
+
+                                        <div className="webImg w-full h-[80%] flex items-center justify-center overflow-hidden">
+                                            <img src={tab.image} alt={tab.name} className="w-full h-full object-cover" />
                                         </div>
                                     </div>
+
                                 )}
                             </div>
                         ))}

@@ -35,7 +35,7 @@
 }
 .quality-management-sec-inner-sec{
   display:grid;
-  grid-template-columns:1fr 30%;
+  grid-template-columns:1fr 40%;
   gap:5%;
   align-items: center;
 }
@@ -198,6 +198,7 @@
   border-color: #a59186;
   color: #fff;
   padding: 16px 43px;
+  font-family: var(--AvenirLTStd-Heavy);
 }
 .componay-profile-sec h3 {
   margin-bottom: 4%;
