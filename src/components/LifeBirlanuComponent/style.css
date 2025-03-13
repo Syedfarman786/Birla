@@ -161,6 +161,15 @@
   min-height: auto;
   margin-bottom: 20px;
 }
+.life-foundation-text p{
+  text-align: center;
+  font-size: var(--font-21px);
+  margin: 0 auto;
+  width: 84%;
+}
+.people-text-description p{
+  font-size: var(--font-21px);
+}
 
 @media (min-width:991px){
   .EmployeeCardBorder .border-dashed:nth-child(1){

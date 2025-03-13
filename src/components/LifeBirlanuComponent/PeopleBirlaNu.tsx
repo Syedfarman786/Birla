@@ -212,8 +212,8 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
 
     const itemsPerColumn = 3;
     const itemsMobilePerColumn = 2;
-    const totalColumns = Math.ceil((lifePeople?.culture.values.length || 0) / itemsPerColumn);
-    const totalColumnsMobile = Math.ceil((lifePeople?.culture.values.length || 0) / itemsMobilePerColumn);
+    const totalColumns = Math.ceil((lifePeople?.diversity.values.length || 0) / itemsPerColumn);
+    const totalColumnsMobile = Math.ceil((lifePeople?.diversity.values.length || 0) / itemsMobilePerColumn);
 
     const status = parseInt(lifePeople?.status || "");
     if (!status) return null;
@@ -231,7 +231,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                     <Link href="javascript:void(0)" className={`${activeTab == 3 ? 'active' : ''}`} onClick={() => setActivetab(3)} style={{ fontSize: "var(--font-16px)" }}>{lifePeople?.diversity.heading}</Link>
                 </div>
                 <div className="company-tab-heading for-mobile">
-                    
+
                     <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                         {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                     </Link>
@@ -262,11 +262,11 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                 <Slider ref={sliderRef} {...settings}>
                                     {Array.from({ length: totalColumnsMobile }).map((_, columnIndex) => (
                                         <div key={columnIndex}>
-                                            {lifePeople?.diversity.values
+                                            {lifePeople?.culture.values
                                                 .slice(columnIndex * itemsMobilePerColumn, (columnIndex + 1) * itemsMobilePerColumn)
                                                 .map((item, index) => (
                                                     <div className="flex flex-col items-center justify-center mt-5 lg:mt-0" key={index}>
-                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
+                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain" />
                                                         <p className="mt-3 text-lg text-center">{item.title}</p>
                                                         <p className="mt-2 text-md text-center">
                                                             {item.description}
@@ -278,27 +278,36 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                 </Slider>
                             </div>
                         )
-                        : (<div>
-                            <p className="text-center text-xl text-[#4B4B4B]">{lifePeople?.culture.heading}</p>
-                            <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
-                                {Array.from({ length: totalColumns }).map((_, columnIndex) => (
-                                    <div key={columnIndex}>
-                                        {lifePeople?.culture.values
-                                            .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
-                                            .map((item, index) => (
-                                                <div key={index} className="mb-16">
-                                                    <img src={item.image} className="w-[55px] h-[50px]" />
-                                                    <p className="font-bold mt-2 sm:mt-2 lg:mt-2 text-lg text-[#3A3A3A]">{item.title}</p>
-                                                    <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
-                                                </div>
-                                            ))}
+                            : (<div>
+                                <p className="text-center text-xl text-[#4B4B4B]">{lifePeople?.culture.title}</p>
+                                {lifePeople?.culture.values && lifePeople?.culture.values.length > 0 ? (
+                                    <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
+                                        {Array.from({ length: totalColumns }).map((_, columnIndex) => (
+                                            <div key={columnIndex}>
+                                                {lifePeople?.culture.values
+                                                    .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
+                                                    .map((item, index) => (
+                                                        <div key={index} className="mb-16">
+                                                            <img src={item.image} className="w-[55px] h-[50px]" />
+                                                            <p className="font-bold mt-2 sm:mt-2 lg:mt-2 text-lg text-[#3A3A3A]">{item.title}</p>
+                                                            <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
+                                                        </div>
+                                                    ))}
+                                            </div>
+                                        ))}
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.culture.image} className="h-full object-cover" />
+                                        </div>
                                     </div>
-                                ))}
-                                <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"-6px 67px 10px -66px #848484"}}>
-                                    <img src={lifePeople?.benefits.image} className="h-full object-cover" />
-                                </div>
-                            </div>
-                        </div>)}
+                                ) : (
+                                    <div className="grid grid-cols-[55%_40%] gap-[5%] mt-10">
+                                        <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.culture.description || "" }} />
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.culture.image} className="h-full w-full object-cover" />
+                                        </div>
+                                    </div>
+                                )}
+                            </div>)}
                     </div>
                     <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
                         {isMobile ? (
@@ -322,22 +331,31 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
 
                             <div>
                                 <p className="text-center text-lg">{lifePeople?.benefits.title}</p>
-                                <div className="grid lg:grid-cols-[60%_35%] lg:justify-between mt-10">
-                                    <div>
-                                        {lifePeople?.benefits.values.map((item, index) => {
-                                            return (
-                                                <div key={index} className="mb-16">
-                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
-                                                    <p className="mt-2 text-lg font-bold">{item.title}</p>
-                                                    <p className="mt-2 text-md">{item.description}</p>
-                                                </div>
-                                            )
-                                        })}
+                                {lifePeople?.benefits.values && lifePeople?.benefits.values.length > 0 ? (
+                                    <div className="grid lg:grid-cols-[60%_35%] lg:justify-between mt-10">
+                                        <div>
+                                            {lifePeople?.benefits.values.map((item, index) => {
+                                                return (
+                                                    <div key={index} className="mb-16">
+                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain" />
+                                                        <p className="mt-2 text-lg font-bold">{item.title}</p>
+                                                        <p className="mt-2 text-md">{item.description}</p>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.benefits.image} className="h-full object-cover" />
+                                        </div>
                                     </div>
-                                    <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"-6px 67px 10px -66px #848484"}}>
-                                        <img src={lifePeople?.benefits.image} className="h-full object-cover" />
+                                ) : (
+                                    <div className="grid grid-cols-2 mt-10">
+                                        <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.benefits.description || "" }} />
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.benefits.image} className="h-full w-full object-cover" />
+                                        </div>
                                     </div>
-                                </div>
+                                )}
                             </div>
                         )}
                     </div>
@@ -361,22 +379,31 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                         ) : (
                             <div>
                                 <p className="text-center text-lg">{lifePeople?.leadership.title}</p>
-                                <div className="grid lg:grid-cols-[60%_35%] lg:justify-between mt-10">
-                                    <div>
-                                        {lifePeople?.leadership.values.map((item, index) => {
-                                            return (
-                                                <div key={index} className="mb-16">
-                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
-                                                    <p className="mt-2 text-lg font-bold">{item.title}</p>
-                                                    <p className="mt-2 text-md">{item.description}</p>
-                                                </div>
-                                            )
-                                        })}
+                                {lifePeople?.leadership.values && lifePeople.leadership.values.length > 0 ? (
+                                    <div className="grid lg:grid-cols-[60%_35%] lg:justify-between mt-10">
+                                        <div>
+                                            {lifePeople?.leadership.values.map((item, index) => {
+                                                return (
+                                                    <div key={index} className="mb-16">
+                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain" />
+                                                        <p className="mt-2 text-lg font-bold">{item.title}</p>
+                                                        <p className="mt-2 text-md">{item.description}</p>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.leadership.image} className="h-full object-cover" />
+                                        </div>
                                     </div>
-                                    <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"-6px 67px 10px -66px #848484"}}>
-                                        <img src={lifePeople?.leadership.image} className="h-full object-cover" />
+                                ) : (
+                                    <div className="grid grid-cols-2 mt-10">
+                                        <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.leadership.description || "" }} />
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.leadership.image} className="h-full w-full object-cover" />
+                                        </div>
                                     </div>
-                                </div>
+                                )}
                             </div>
                         )}
                     </div>
@@ -389,7 +416,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                             .slice(columnIndex * itemsMobilePerColumn, (columnIndex + 1) * itemsMobilePerColumn)
                                             .map((item, index) => (
                                                 <div className="flex flex-col items-center justify-center" key={index}>
-                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain"  />
+                                                    <img src={item.image} className="w-[50px] h-[50px] object-contain" />
                                                     <p className="mt-3 text-lg text-center">{item.title}</p>
                                                     <p className="mt-2 text-md text-center">
                                                         {item.description}
@@ -403,24 +430,37 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
 
                             <div>
                                 <p className="text-center text-lg">{lifePeople?.diversity.title}</p>
-                                <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
-                                    {Array.from({ length: totalColumns }).map((_, columnIndex) => (
-                                        <div key={columnIndex}>
-                                            {lifePeople?.diversity.values
-                                                .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
-                                                .map((item, index) => (
-                                                    <div key={index} className="mb-16">
-                                                        <img src={item.image} className="w-[50px] h-[50px] object-contain" />
-                                                        <p className="mt-2 sm:mt-2 lg:mt-2 text-lg font-bold">{item.title}</p>
-                                                        <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
-                                                    </div>
-                                                ))}
+                                {lifePeople?.diversity.values && lifePeople.benefits.values.length > 0 ? (
+                                    <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
+                                        {Array.from({ length: totalColumns }).map((_, columnIndex) => (
+                                            <div key={columnIndex}>
+                                                {lifePeople?.diversity.values
+                                                    .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
+                                                    .map((item, index) => {
+                                                        console.log(item);
+                                                        return (
+                                                            <div key={index} className="mb-16">
+                                                                <img src={item.image} className="w-[50px] h-[50px] object-contain" />
+                                                                <p className="mt-2 sm:mt-2 lg:mt-2 text-lg font-bold">{item.title}</p>
+                                                                <p className="sm:mt-1 lg:mt-1 text-md">{item.description}</p>
+                                                            </div>
+                                                        )
+                                                    })}
+                                            </div>
+                                        ))}
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "rgb(132, 132, 132) -2px 67px 10px -62px" }}>
+                                            <img src={lifePeople?.diversity.image} className="h-full object-cover" />
                                         </div>
-                                    ))}
-                                    <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{boxShadow:"rgb(132, 132, 132) -2px 67px 10px -62px"}}>
-                                        <img src="/img/education1.png" className="h-full object-cover" />
                                     </div>
-                                </div>
+                                ) : (
+                                    <div className="grid grid-cols-2 mt-10">
+                                        <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.diversity.description || "" }} />
+                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                            <img src={lifePeople?.diversity.image} className="h-full w-full object-cover" />
+                                        </div>
+                                    </div>
+                                )}
+
                             </div>
                         )}
                     </div>

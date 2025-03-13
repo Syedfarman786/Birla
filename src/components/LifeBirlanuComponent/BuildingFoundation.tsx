@@ -14,9 +14,10 @@ const BuildingFoundation = ({ lifeFoundation }: IPropsLifeFoundation) => {
     return (
         <section className="lg:mt-[80px] LifeAtBirlanuBanner">
             <div className="container_">
-                <p className="text-center text-xl lg:mx-20 lg:w-[84%] mx-auto">
+                <div className="life-foundation-text" dangerouslySetInnerHTML={{__html : lifeFoundation.description}} />
+                {/* <p className="text-center text-xl lg:mx-20 lg:w-[84%] mx-auto">
                     {lifeFoundation.description}
-                </p>
+                </p> */}
                 <h3 className="text-center lg:mt-14 mt-5">{lifeFoundation?.heading}</h3>
                 <div className="grid lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-3 xs:grid-cols-2 mt-10 EmployeeCardBorder">
                     {lifeFoundation?.insight.map((item, index) => {

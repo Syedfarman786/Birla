@@ -43,6 +43,7 @@ export interface LifeBenefits {
     image : string,
     title : string,
     values : LifeValues[],
+    description : string | null
 }
 
 export interface LifeCulture {
@@ -50,6 +51,7 @@ export interface LifeCulture {
     image : string,
     title : string,
     values : LifeValues[],
+    description : string | null
 }
 
 export interface LifeDiversity {
@@ -57,6 +59,7 @@ export interface LifeDiversity {
     image : string,
     title : string,
     values : LifeValues[],
+    description : string | null
 }
 
 export interface LifeLeadership {
@@ -64,6 +67,7 @@ export interface LifeLeadership {
     image : string,
     title : string,
     values : LifeValues[],
+    description : string | null
 }
 
 export interface PeopleAtBirlaNu {
