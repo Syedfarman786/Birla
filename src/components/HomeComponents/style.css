@@ -663,7 +663,6 @@ background: #fff;
 }
 .about-page-center-mode-slider-sec .our-solution-cards p{
   margin-top:14px!important;
-  font-size: var(--font-18px);
 }
 .HomeProjectSec .our-solution-cards {
   margin-top: 30px;
@@ -675,7 +674,6 @@ background: #fff;
   padding-bottom: 4%;
 }
 .HomeProjectSec .our-solution-cards p {
-  margin-top: 6%;
   font-size: var(--font-24px);
 }
 .center-slideC {
@@ -804,18 +802,18 @@ background: #fff;
   border:1px solid var(--red-color);
 }
 .home-banner-slider-navs .slider-left-btn svg{
-  fill: #fff;
-  stroke: #fff;
+  fill: #fff!important;
+  stroke: #fff!important;
 }
 .home-banner-slider-navs .slider-right-btn{
-  border:1px solid #fff;
+  border:1px solid #fff!important;
 }
 .home-banner-slider-navs .slider-right-btn:hover{
-  border:1px solid var(--red-color);
+  border:1px solid var(--red-color)!important;
 }
 .home-banner-slider-navs .slider-right-btn svg{
-  fill: #fff;
-  stroke: #fff;
+  fill: #fff!important;
+  stroke: #fff!important;
 }
 .what-makes-us-description p{
   font-size:var(--font-24px);

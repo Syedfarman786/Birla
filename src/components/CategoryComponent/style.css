@@ -1,8 +1,36 @@
 /*category banner*/
-/* .roofing-solution-banner .banner-slide-content{
-    width: 80%!important;
-} */
- 
+.HomeProjectSec .our-solution-cards {
+  margin-top: 30px;
+  background: #f9f9f9;
+  box-shadow: -6px 67px 10px -66px #848484;
+  font-size: var(--font-24px);
+}
+.home-banner-slider-navs .slider-right-btn{
+  border: 1px solid #717171;
+}
+.home-banner-slider-navs .slider-right-btn svg{
+  fill: #717171;
+  stroke: #717171;
+}
+.HomeProjectSec .slick-track{
+  padding-bottom: 4%;
+}
+.HomeProjectSec .our-solution-cards p {
+  font-size: var(--font-24px);
+  color: #333333;
+  text-align: center;
+}
+.subCategoryListing .slider-left-btn{
+  left: -8%;
+}   
+.subCategoryListing .slider-right-btn{
+  right: -4%!important;
+  border: 1px solid #717171!important;
+}
+.subCategoryListing .slider-right-btn svg{
+  fill: #717171!important;
+  stroke: #717171!important;
+}
 .slick-track{
   display:flex;
 }
@@ -361,8 +389,6 @@
 .latest-project-sec .slick-track{
   display:flex;
 }
-
-
 .HomeProjectSec .slick-slide{
   transform: scale(0.6, 0.6);
 }
@@ -431,7 +457,6 @@
 
 .solution-slider-mode-slider .slick-slide {
   color: #fff;
-  transform: scale(0.8);
   transition: all 0.5s linear;
 }
 .solution-slider-mode-slider .slick-center,
