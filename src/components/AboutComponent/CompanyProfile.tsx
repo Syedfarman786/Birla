@@ -15,17 +15,17 @@ interface IpropsAboutCompanyProfileData {
 
 const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileData) => {
 
-    console.log(aboutCompanyProfileData, "------------tabsection");
+    // console.log(aboutCompanyProfileData, "------------tabsection");
 
     const tabs = [
-        { id: 'tab1', label: aboutCompanyProfileData?.leadership.heading },
-        { id: 'tab2', label: aboutCompanyProfileData?.journey.heading },
-        { id: 'tab3', label: aboutCompanyProfileData?.team.heading },
-        { id: 'tab4', label: aboutCompanyProfileData?.brandStory.heading },
+        { id: 'tab1', label: aboutCompanyProfileData?.leadership.heading, status: aboutCompanyProfileData?.leadership.status },
+        { id: 'tab2', label: aboutCompanyProfileData?.journey.heading, status: aboutCompanyProfileData?.journey.status },
+        { id: 'tab3', label: aboutCompanyProfileData?.team.heading, status: aboutCompanyProfileData?.team.status },
+        { id: 'tab4', label: aboutCompanyProfileData?.brandStory.heading, status: aboutCompanyProfileData?.brandStory.status },
     ];
 
     const [activeTab, setActivetab] = useState(0);
-    const [selectedTab, setSelectedTab] = useState(tabs[0]);
+    const [selectedTab, setSelectedTab] = useState(tabs.find(tab => tab.status === 1));
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const mainSliderRef = useRef<Slider>(null);
@@ -67,11 +67,11 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
 
     useEffect(() => {
         if (aboutCompanyProfileData) {
-            setSelectedTab(tabs[0]);
+            setSelectedTab(tabs.find(tab => tab.status === 1));
         }
     }, [aboutCompanyProfileData]);
 
-    console.log(selectedTab, "--------------selectTab")
+    // console.log(selectedTab, "--------------selectTab")
 
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);
@@ -93,7 +93,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         setSelectedTab({ ...tab }); // Ensure a new object reference to trigger re-render
         setActivetab(index);
 
-        console.log("Selected Index:", index);
+        // console.log("Selected Index:", index);
 
         // Ensure dropdown toggles correctly
         if (index === 0) {
@@ -349,14 +349,15 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                     </div>
                     <div className="company-tab-heading for-mobile">
                         <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                            {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
+                            {selectedTab?.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                         </Link>
                         {isDropdownOpen && (
                             <div className="tab-heading-slides">
                                 <div className="tab-heading-slides-inner">
                                     {tabs.map((tab, originalIndex) => {
+                                        if(!tab.status) return null;
                                         return (
-                                            tab.id !== selectedTab.id && (
+                                            tab.id !== selectedTab?.id && (
                                                 <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
                                                     {tab.label}
                                                 </Link>

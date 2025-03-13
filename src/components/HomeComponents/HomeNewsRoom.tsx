@@ -69,7 +69,7 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
     centerPadding: '0px',
     infinite: true,
     autoplaySpeed: 5000,
-    autoplay: true,
+    autoplay: false,
     prevArrow: <PrevArrow onClick={() => { }} />,
     nextArrow: <NextArrow onClick={() => { }} />
   };

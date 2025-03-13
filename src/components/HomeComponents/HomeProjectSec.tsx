@@ -81,7 +81,7 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
         speed: 300,
         infinite: true,
         autoplaySpeed: 5000,
-        autoplay: true,
+        autoplay: false,
         centerMode: true,
         centerPadding: '0px',
         prevArrow: <PrevArrow onClick={() => { }} />,

@@ -279,7 +279,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                             </div>
                         )
                         : (<div>
-                            <p className="text-center text-xl text-[#4B4B4B]">Our culture reflects our commitment to transforming lives through shared values and meaningful initiatives</p>
+                            <p className="text-center text-xl text-[#4B4B4B]">{lifePeople?.culture.heading}</p>
                             <div className="grid lg:grid-cols-[25%_25%_35%] md:grid-cols-[47%_47%] justify-between mt-10">
                                 {Array.from({ length: totalColumns }).map((_, columnIndex) => (
                                     <div key={columnIndex}>

@@ -7,7 +7,6 @@ import CharminarPromiseSec from "../../components/CategoryComponent/CharminarPro
 import CharminarAdvantageSec from "../../components/CategoryComponent/CharminarAdvatangeSec";
 import HomeCustomerSection from "../../components/HomeComponents/HomeCustomerSection";
 import KeyClientsec from "../../components/CategoryComponent/KeyClientSec";
-import CharminarLatest from "../../components/CategoryComponent/CharminarLatest";
 import SubCategoryList from "../../components/CategoryComponent/subCategoryList";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { CategoryData } from "@/services/types/categoryPageType";
@@ -16,7 +15,6 @@ import AboutBanner from "../../components/AboutComponent/AboutBanner";
 import "../../components/CategoryComponent/style.css";
 import NotFound from "../[...not-found]/page";
 import Awards from "@/components/HomeComponents/HomeProjectSec";
-// import "../../components/HomeComponents/style.css";
 
 const solutionPage = () => {
 

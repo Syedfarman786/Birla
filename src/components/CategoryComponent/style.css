@@ -1,7 +1,8 @@
 /*category banner*/
-.roofing-solution-banner .banner-slide-content{
+/* .roofing-solution-banner .banner-slide-content{
     width: 80%!important;
-}
+} */
+ 
 .slick-track{
   display:flex;
 }
@@ -23,17 +24,17 @@
   .roofing-banner-logo img {
     width: 100%;
   }
-  .home-banner-slide {
+  /* .home-banner-slide {
     position: relative;
   }
   .home-banner-slide p{
     color: #fff;
-  }
-  .banner-slide-content{
-    width: 69%;
+  } */
+  /* .banner-slide-content{
+    width: 100%;
     left: 50%;
     transform: translate(-50%, 0%);
-  }
+  } */
   .roofing-solution-banner .slider-left-btn{
     border:1px solid #fff;
   }
@@ -141,7 +142,7 @@
   /*advantage sec*/
   .advantage-sec .state-sec-inner {
     gap: 10%;
-    /* display: flex; */
+    width: auto;
   }
   .advantage-sec .state-sec-inner > div {
     column-gap: 3%;
@@ -389,13 +390,16 @@
 .HomeProjectSec .our-solution-sec {
   padding-bottom: 0 !important;
 }
+.our-solution-cards{
+  padding: 8% 8% 8%;
+}
 .HomeProjectSec .our-solution-cards img {
   width: 100% !important;
 }
-.HomeProjectSec .our-solution-cards {
+/* .HomeProjectSec .our-solution-cards {
   margin-top: 30px;
   background: #f9f9f9;
-}
+} */
 .HomeProjectSec .our-solution-cards p {
   margin-top: 6%;
   font-size: var(--font-28px);
@@ -525,8 +529,16 @@
   margin: auto;
 }
 
+.HomeProjectSec .our-solution-sec .slick-active.slick-current {
+  transform: scale(1.1) !important;
+}
+
 .HomeProjectSec .our-solution-cards{
-  padding:6% 8% 7%!important;
+  /* padding:6% 8% 7%!important; */
+  margin-top: 30px;
+  background: #f9f9f9;
+  box-shadow: -6px 67px 10px -66px #848484;
+  font-size: var(--font-24px);
 }
 .HomeProjectSec .slider-right-btn{
   right: -13%;
@@ -605,9 +617,9 @@
   .roofing-solution-banner .slider-right-btn{
     height: 28px;
   }
-  .roofing-solution-banner .home-banner-slide > img {
+  /* .roofing-solution-banner .home-banner-slide > img {
     object-position: center !important;
-  }
+  } */
   .pagination-content {
     margin: 8% 0 9%;
     width: 100%;
