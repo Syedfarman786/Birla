@@ -103,9 +103,9 @@ const BlogDetail = ({ blogDetail }: IPropsBlogDetail) => {
                             const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')
                                 }/${date.getFullYear()}`;
                             return (
-                                <div className='mt-10 relative' key={index}>
+                                <div className='mt-10 relative blogDetailDateImg' key={index}>
                                     <img src={item.thumbnail} className='w-full h-[150px]' alt="Core Image" />
-                                    <div className='absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-white p-5'>
+                                    <div className='absolute forBetween top-0 left-0 w-full h-full flex flex-col justify-center items-center text-white p-5'>
                                         <p className='text-[14px]'>{item.shortDescription}</p>
                                         <div className='flex justify-between items-center w-full mt-5'>
                                             <p className='text-[12px]'>{formattedDate}</p>

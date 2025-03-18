@@ -106,7 +106,7 @@
     color: #f06162;
   }
   .mobile-medical-sec p {
-    font-size: var(--font-22px);
+    font-size: var(--font-21px);
     color: #656565;
     font-family: var(--Avenir-Regular);
   }
@@ -139,6 +139,12 @@
   .education-sec .health-right-content-sec p{
     text-align: center;
   }
+  .education-sec .health-right-content-sec{
+    padding:14px 30px 42px;
+  }
+  .education-sec .health-right-content-sec{
+    padding:14px 30px 42px;
+  }
   .education-sec .mobile-medical-sec > div {
     padding: 0;
   }
@@ -167,6 +173,7 @@
   .education-sec .mobile-medical-sec > div h2 {
     color: #3A3A3A;
     text-align: center;
+    min-height:108px;
   }
   .education-sec .mobile-number-sec h3 {
     color:#F06162;
@@ -177,14 +184,15 @@
 
   /* start media */
   @media (max-width:991px){
-    .education-sec .mobile-left-img-sec{
-      height: 263px;
+    .education-sec .mobile-medical-sec > div h2{
+      min-height:auto;
     }
     .health-and-well-sec.education-sec{
       margin: 13% 5%;
     }
     .health-and-well-sec.education-sec .mobile-medical-sec{
       grid-template-columns: 1fr;
+      row-gap:40px;
     }
     .about-us-banner h1 {
       font-size:24px!important;

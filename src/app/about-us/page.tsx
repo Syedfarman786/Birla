@@ -7,7 +7,8 @@ import AboutWhoWeAreSec from "../../components/AboutComponent/AboutWhoWeAreSec";
 import AboutOurPurposeSec from "../../components/AboutComponent/AboutOurPurposeSec";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { AboutPageData } from "@/services/types/aboutPageTypes";
-import "../../components/AboutComponent/style.css";
+import "../../components/AboutComponent/style.css"; 
+import HomeTestimonialSec from "../../components/AboutComponent/HomeTestimonialSec";
 
 const AboutUsPage = () => {
 
@@ -39,6 +40,7 @@ const AboutUsPage = () => {
       <AboutWhoWeAreSec aboutWhoWeAreData={aboutData?.whoWeAre} />
       <CompanyProfile aboutCompanyProfileData={aboutData?.companyProfile}/>
       <AboutOurPurposeSec aboutPurposeSec={aboutData?.value}/>
+      <HomeTestimonialSec />
       {/* <Link href="#" className="fixes-label">
         Reach us
       </Link> */}

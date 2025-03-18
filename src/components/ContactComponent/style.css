@@ -64,11 +64,30 @@
   .ContactFormSec .ContactFormWidth40 img{
     height: 100%;
     object-fit: cover;
+    width:100%;
     object-position: center;
   }
 
   /* start media */
+  @media (max-width:1199px){
+    .ContactCorporateSec p{
+      height:24%;
+    }
+    .ContactFormWidth70 button{
+      padding-left: 15px;
+      padding-right: 18px;
+    }
+  }
 @media (max-width:991px){
+  .ContactCorporateSec p{
+    height:34%;
+  }
+
+  .ContactDetail{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
   .WriteUsForm h5{
     text-align: center;
   }
@@ -81,6 +100,9 @@
 }
 
   @media (max-width:767px){
+    .choco-color{
+      font-size:20px;
+    }
     .ContactDetail{
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -93,6 +115,14 @@
     }
     .CorporateCard{
       width:100%;
+      margin-top:18px;
+    }
+    .ContactCorporateSec p{
+      height: auto;
+      margin-bottom:24px;
+    }
+    .ContactDetail{
+      grid-template-columns: 1fr;
     }
     .height{
       display:none;

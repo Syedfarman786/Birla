@@ -96,6 +96,14 @@
   .company-tab-heading a {
     display: block;
     background-color: #fff;
+    padding: 16px 10px;
+  }
+  .company-tab-heading a.active{
+    padding: 16px 16px;
+  }
+  .NewsPress{
+    display: grid;
+    grid-template-columns: auto auto;
   }
   .AboutUsPageMainProfileSec {
     padding: 11% 0;
