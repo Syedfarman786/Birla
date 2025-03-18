@@ -174,7 +174,7 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                             ) : (
                                 <>
                                     {financialData.standalone.status === 1 && (
-                                        <div className="financial-card-sec" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "30px" }}>
+                                        <div className="financial-card-sec grid lg:grid-cols-4 grid-cols-2 gap-[30px]">
                                             {financialData?.standalone.data.map((item, index) => {
                                                 return (
                                                     <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}

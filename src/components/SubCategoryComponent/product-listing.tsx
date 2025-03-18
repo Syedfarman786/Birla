@@ -4,6 +4,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { SubCategoryData } from "@/services/types/subCategoryPageType";
+import Link from "next/link";
 
 interface IPropsProduct {
     productData?: SubCategoryData,
@@ -202,7 +203,7 @@ const ProductListing = ({ productData }: IPropsProduct) => {
                         )}
                     </div>
 
-                    <a href="#" className="main-btn product-detail-main-btn">Return to Pipes & Fittings</a>
+                    <Link href="#" className="main-btn product-detail-main-btn">Return to Pipes & Fittings</Link>
                 </div>
             </div>
         </section>

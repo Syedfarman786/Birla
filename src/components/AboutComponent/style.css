@@ -482,8 +482,28 @@ transform:scale(1.4);
 .managementTeam .slick-track {
   display:flex;
 }
+
+/* New home testimonial css */
+.HomeTestiMainSec .slick-slide{
+  padding:0 15px;
+}
+.TestiHomeProfile h2{
+  font-family:var(--AvenirLTStd-Medium);
+  line-height: normal;
+}
+.HomeTestiMainSec .slider-left-btn{
+  left:-4%;
+  top: 39%;
+}
+.HomeTestiMainSec .slider-right-btn{
+  right:-4%;
+  top: 39%;
+}
 /* start media */
 @media (max-width:1199px){
+  .our-journey-tab-section{
+    height:auto;
+  }
   .quality-image-main {
     width: 50%;
     height: 500px;
@@ -507,12 +527,18 @@ transform:scale(1.4);
   }
 }
 @media (max-width:991px){
+.AboutUsPageMainProfileSec #tab2 .slider-right-btn{
+  top: 15%;
+}
+.AboutUsPageMainProfileSec #tab2 .slider-left-btn{
+  top: 15%;
+}
 .OurPurposeSec .values-sec{
   padding: 10px 6% 35px;
 }
 .diamond-icon img{
-  width:50px;
-  height: 50px;
+  width:100px;
+  height:100px;
   object-fit: contain;
 }
 .quality-management-card-sec {
@@ -528,7 +554,7 @@ transform:scale(1.4);
 }
 .quality-image-main{
   height: auto;
-  width: 100%;
+  width:50%;
 }
 .quality-management-card-section p{
   margin-bottom:0;
@@ -547,15 +573,15 @@ transform:scale(1.4);
   grid-template-columns:1fr;
 }
 .OurPurposeSec .mission-sec h5 img{
-  width:50px;
-  height:50px;
+  width:100px;
+  height:100px;
 }
 /*about us */
 .company-tab-heading a {
   width: calc(100% / 3);
 }
 .values-sec-inner {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns:1fr;
   row-gap: 20px;
 }
 .tab-mission-vision-sec {
@@ -634,7 +660,6 @@ transform:scale(1.4);
 .our-journey-tab-section {
   width: 100%;
   margin: 0 auto 13%;
-  height: 170px;
 }
 .about-us-banner .banner-slide-content {
   padding-left: 4%;
@@ -809,6 +834,21 @@ transform:scale(1.4);
 }
 
 @media (max-width:600px){
+  .AboutUsPageMainProfileSec #tab2 .slider-right-btn{
+    top: 22%;
+  }
+  .AboutUsPageMainProfileSec #tab2 .slider-left-btn{
+    top: 22%;
+  }
+  .OurPurposeSec .mission-sec h5 img{
+    width: 60px;
+  }
+  .diamond-icon img{
+    width: 60px;
+  }
+  .quality-image-main{
+    width:100%!important;
+  }
   .our-solution-sec .main-heading {
     margin-bottom: 24px;
   }

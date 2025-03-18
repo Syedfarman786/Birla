@@ -72,7 +72,7 @@ const NewsroomPage = () => {
             {newsroomCMSData?.data.status === 1 && (
 
                 <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
-                    <div>
+                    <div className="lg:mb-0 mb-10">
                         <h3 className="text-center xs:text-[20px]">For media queries, please reach out to</h3>
                         <div className="flex items-center justify-center mt-10 gap-20">
                             <p className="text-lg font-[--Avenir-Regular]"><img src="img/message-image.png" alt="" />info@birlanu.in</p>

@@ -230,7 +230,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                             const time = date.toLocaleTimeString();
                                             return (
                                                 <div key={index}>
-                                                    <img src={item.thumbnail} className="w-full lg:h-[250px] h-[170px]" />
+                                                    <img src={item.thumbnail} className="w-full lg:h-[250px] md:h-[170px] h-[220px]" />
                                                     <div className="px-4 bg-[#fff]">
                                                         <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{formattedDate} {time}</p>
                                                         <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>

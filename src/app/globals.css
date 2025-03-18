@@ -292,7 +292,7 @@ p {
   right: 0;
   writing-mode: tb;
   transform: rotate(180deg);
-  z-index: 9;
+  z-index: 99;
   transition: all 0.5s linear;
 }
 .fixes-label:hover {
@@ -448,8 +448,6 @@ svg.rotate {
     --font-17px: 15px;
     --font-16px: 16px;
   }
-
- 
 }
 @media (max-width: 1399px) {
   :root {
@@ -490,7 +488,7 @@ svg.rotate {
   }
   .banner-slide-content h1{
     margin-bottom:16px!important;
-    text-align: center;
+    /* text-align: center; */
   }
   .banner-slide-content p{
     font-size:16px!important;
@@ -508,18 +506,18 @@ svg.rotate {
     margin-bottom:16px!important;
   } 
   .slider-left-btn{
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
   }
   .slider-left-btn svg{
-    width:6px;
+    width:8px;
   }
   .slider-right-btn{
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
   }
   .slider-right-btn svg{
-    width:6px;
+    width:8px;
   }
   .home-banner-inner{
     height:100%;
@@ -586,6 +584,20 @@ svg.rotate {
   :root {
     --font-24px: 15px;
     --font-21px: 14px;
+  }
+  .slider-left-btn{
+    width: 28px;
+    height: 28px;
+  }
+  .slider-left-btn svg{
+    width:6px;
+  }
+  .slider-right-btn{
+    width: 28px;
+    height: 28px;
+  }
+  .slider-right-btn svg{
+    width:6px;
   }
   .top-pagination ul {
     /* display: grid; */
