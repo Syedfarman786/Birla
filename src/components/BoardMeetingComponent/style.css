@@ -25,6 +25,21 @@
     padding: 3px 15px;
     column-gap:14px;
 }
+.QuarterGridCard .click-btn{
+    border:1px solid var(--red-color);
+    color: var(--red-color);
+    margin: auto;
+    padding: 10px 45px;
+    column-gap:14px;
+    font-size: var(--font-21px);
+    font-family: var(--Avenir-Regular);
+    width: fit-content;
+    transition: all 0.5s linear;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    position: relative;
+}
 .QuarterGridCard{
     padding:20px 3% 28px;
     box-shadow:2px 1px 13px 4px #F2F2F2;
@@ -42,6 +57,11 @@
     color:#fff;
 }
 .QuarterGridCard:hover .main-btn{
+    color:#917261;
+    background: #fff;
+    border:1px solid #fff;
+}
+.QuarterGridCard:hover .click-btn{
     color:#917261;
     background: #fff;
     border:1px solid #fff;

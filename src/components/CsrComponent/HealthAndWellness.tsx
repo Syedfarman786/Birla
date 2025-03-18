@@ -22,7 +22,7 @@ const HealthAndWellness = ({ healthData }: IPropsHealth) => {
 
                                 {index % 2 === 0 && (
                                     <div className="mobile-left-sec">
-                                        <img src="img/wellness2.png" alt="" />
+                                        <img src={item.image} alt="" />
                                     </div>
                                 )}
 

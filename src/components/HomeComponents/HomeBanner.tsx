@@ -4,6 +4,7 @@ import Slider from "react-slick"; // Import react-slick
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Banner } from "@/services/types/homePageTypes";
+import Link from "next/link";
 
 interface IPropsHomeBanner {
   homeBannerData?: Banner[]
@@ -29,11 +30,13 @@ const HomeBanner = ({ homeBannerData }: IPropsHomeBanner) => {
               <div className="banner-slide-content container_">
                 <p className="!text-3xl">{item?.title}</p>
                 <h1>{item?.description}</h1>
-                <div className="home-banner-btn-main">
-                  <a href={item.buttonUrl} className="main-btn">
-                    {item?.buttonName}
-                  </a>
-                </div>
+                {item.buttonName && (
+                  <div className="home-banner-btn-main">
+                    <Link href={item.buttonUrl} className="main-btn">
+                      {item?.buttonName}
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           )

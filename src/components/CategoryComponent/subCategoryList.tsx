@@ -84,7 +84,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
             <section className="about-page-center-mode-slider-sec subCategoryListing charminar-slider-sec">
                 <div className="charminar-slider-sec-main">
                     <div className="container_">
-                        <p className="pagination-content">{productsData?.description}</p>
+                        <p className="pagination-content" dangerouslySetInnerHTML={{__html : productsData?.description}} />
                         <h2 className="main-heading">Our offerings</h2>
                         <div id="solution-slider-mode-slider3">
 
@@ -98,7 +98,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <img src={item.thumbnail} />
                                                 <div>
                                                     <h3>{item.title}</h3>
-                                                    <p>{item.shortDescription}</p>
+                                                    <p className="line-clamp-4">{item.shortDescription}</p>
                                                     <a href="#" className="main-btn">Know more</a>
                                                 </div>
                                             </div>
@@ -113,7 +113,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <img src={item.thumbnail} />
                                                 <div>
                                                     <h3>{item.title}</h3>
-                                                    <p>{item.shortDescription}</p>
+                                                    <p className="line-clamp-4">{item.shortDescription}</p>
                                                     <a href="#" className="main-btn">Know more</a>
                                                 </div>
                                             </div>

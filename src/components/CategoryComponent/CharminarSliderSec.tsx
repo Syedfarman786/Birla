@@ -88,7 +88,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
         <section className="about-page-center-mode-slider-sec charminar-slider-sec CategoryPageCharminarSlider">
             <div className="charminar-slider-sec-main">
                 <div className="container_">
-                    <p className="pagination-content">{charminarData?.description}</p>
+                    <p className="pagination-content" dangerouslySetInnerHTML={{__html : charminarData?.description}} />
                     <h2 className="main-heading" style={{textTransform: "unset"}}>Our offerings</h2>
                 </div>
                 <div id="solution-slider-mode-slider3">
@@ -102,7 +102,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                         <img src={item.thumbnail} />
                                         <div>
                                             <h3>{item.title}</h3>
-                                            <p>{item.shortDescription}</p>
+                                            <p className="line-clamp-4">{item.shortDescription}</p>
                                             <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
                                         </div>
                                     </div>
@@ -120,7 +120,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                         <img src={item.thumbnail} />
                                         <div>
                                             <h3>{item.title}</h3>
-                                            <p>{item.shortDescription}</p>
+                                            <p className="line-clamp-4">{item.shortDescription}</p>
                                             <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
                                         </div>
                                     </div>

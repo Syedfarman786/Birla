@@ -1,7 +1,8 @@
 export interface MeetingPdf{
     id : number,
     pdf : string,
-    title : string
+    title : string,
+    externalLink : string,
 }
 
 export interface MeetingsData{

@@ -235,10 +235,10 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                     <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                         {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                     </Link>
-                    <div className="peopleSerachBar relative w-full for-mobile">
+                    {/* <div className="peopleSerachBar relative w-full for-mobile">
                         <input type="text" placeholder="Serach here" className="bg-white p-3 text-[#333] w-full" />
-                        {/* <span className="w-[40px] h-[100%] absolute bg-[#a59186] right-[0] top-[0] text-white flex justify-center items-center"><i class="fas fa-search"></i></span> */}
-                    </div>
+                        <span className="w-[40px] h-[100%] absolute bg-[#a59186] right-[0] top-[0] text-white flex justify-center items-center"><i class="fas fa-search"></i></span>
+                    </div> */}
                     {isDropdownOpen && (
                         <div className="tab-heading-slides">
                             <div className="tab-heading-slides-inner">

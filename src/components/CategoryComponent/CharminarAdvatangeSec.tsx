@@ -13,10 +13,10 @@ const CharminarAdvantageSec = ({ advantageData }: IPropsAdvantageData) => {
     if (!status) return null;
 
     return (
-        <section className="state-sec-inner advantage-sec">
+        <section className="state-sec-inner advantage-sec my-[8%]">
             <div className="container_">
                 <h2 className="main-heading mb-[4%]">{advantageData?.heading}</h2>
-                <div className="state-sec-inner lg:grid lg:!grid-cols-2 xs:grid xs:grid-cols-1 xs:items-center lg:!mx-20">
+                <div className="state-sec-inner grid lg:!grid-cols-2 xs:grid-cols-1 xs:items-center lg:!mx-20">
                     {advantageData?.advantages.map((item, index) => {
                         return (
                             <div key={index}>

@@ -1,15 +1,15 @@
 import { CSRAbout } from "@/services/types/csrPageType";
 import React from "react";
 
-interface IPropsBenefitData{
-    benefitData ?: CSRAbout
+interface IPropsBenefitData {
+    benefitData?: CSRAbout
 }
 
-const DirectBenificiarSec = ({benefitData} : IPropsBenefitData) => {
+const DirectBenificiarSec = ({ benefitData }: IPropsBenefitData) => {
 
     // console.log(benefitData, "------------benefitData");
 
-    if(!benefitData?.status) return null;
+    if (!benefitData?.status) return null;
 
     return (
         <div className="benefiar-sec">
@@ -20,7 +20,11 @@ const DirectBenificiarSec = ({benefitData} : IPropsBenefitData) => {
                         <p dangerouslySetInnerHTML={{ __html: benefitData?.description || '' }} />
                     </div>
                     <div className="mobile-left-sec">
-                        <img src={benefitData?.aboutImage} alt="" />
+                        <img
+                            src={benefitData?.aboutImage}
+                            alt=""
+                            className="h-48 md:h-64 lg:h-80 xl:h-96 object-cover"
+                        />
                     </div>
                 </div>
                 <div className="direct-sec">

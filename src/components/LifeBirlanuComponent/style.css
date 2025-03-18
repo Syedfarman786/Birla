@@ -136,7 +136,7 @@
   margin-bottom: 3%;
 }
 
-.about-page-center-mode-slider-sec .our-solution-card {
+/* .about-page-center-mode-slider-sec .our-solution-card {
   background: unset;
   box-shadow: unset;
   padding: 20px;
@@ -151,7 +151,7 @@
   margin-top: 9%;
   font-size: var(--font-18px);
   color: #6d6d6d;
-}
+} */
 .EmployeeSpeak .slick-track {
   padding:2% 0 5%;
 }

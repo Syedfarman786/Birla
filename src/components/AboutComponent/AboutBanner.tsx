@@ -30,7 +30,7 @@ const AboutBanner = ({heading,description,desktopImg,mobileImg,status} : IPropsL
           />
           <div className="banner-slide-content">
             <h1 className="w-full text-center">{heading}</h1>
-            <p className="text-white text-[24px] lg:mx-[10%] text-center">{description}</p>
+            <p className="text-white text-[24px] lg:mx-[10%] text-center" dangerouslySetInnerHTML={{__html : description || ""}} />
           </div>
         </div>
       </div>
