@@ -1,7 +1,8 @@
 export interface CSRSubSection{
     description : string,
     image : string,
-    title : string
+    title : string,
+    status : number
 }
 
 export interface CSRAboutSection{
@@ -31,7 +32,8 @@ export interface CSRCommunitySections{
     heading : string,
     image : string,
     number :string,
-    subtitle : string
+    subtitle : string,
+    status : number
 }
 
 export interface CSRCommunity{
@@ -47,7 +49,8 @@ export interface CSRHealthSection{
     number1 : string,
     number2 : string,
     subtitle1 : string,
-    subtitle2 : string
+    subtitle2 : string,
+    status : number
 }
 
 export interface CSRHealth{

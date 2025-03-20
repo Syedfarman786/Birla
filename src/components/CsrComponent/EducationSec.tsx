@@ -17,6 +17,7 @@ const EducationSec = ({ educationData }: IPropsEducation) => {
             <div className="mobile-medical-main-sec">
                 <div className="mobile-medical-sec">
                     {educationData?.sections.map((item, index) => {
+                        if(item.status === 0) return null;
                         return (
                             <div className="mobile-left-sec" key={index}>
                                 <div className="mobile-left-img-sec">

@@ -487,9 +487,10 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                                     {aboutCompanyProfileData?.journey?.list?.map((item, index) => (
                                                         <div
                                                             key={index}
-                                                            className={`year-card ${index === activeSlide
+                                                            className={`year-card h-[90px] ${index === activeSlide
                                                                 ? "center-slideC"
-                                                                : index === activeSlide - 1 || index === activeSlide + 1
+                                                                : (index === (activeSlide - 1 + aboutCompanyProfileData.journey.list.length) % aboutCompanyProfileData.journey.list.length) ||
+                                                                (index === (activeSlide + 1) % aboutCompanyProfileData.journey.list.length)
                                                                     ? "adjacent-slide"
                                                                     : "slide"
                                                                 }`}

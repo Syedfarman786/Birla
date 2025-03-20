@@ -27,25 +27,34 @@ const DirectBenificiarSec = ({ benefitData }: IPropsBenefitData) => {
                         />
                     </div>
                 </div>
+
+
                 <div className="direct-sec">
-                    <div className="direct-sec-left">
-                        <img src={benefitData?.section.left.image} alt="" />
-                        <div className="direct-left-content">
-                            <h3>{benefitData?.section.left.title}</h3>
-                            <p>{benefitData?.section.left.description}</p>
+                    {benefitData.section.left.status === 1 && (
+
+                        <div className="direct-sec-left">
+                            <img src={benefitData?.section.left.image} alt="" />
+                            <div className="direct-left-content">
+                                <h3>{benefitData?.section.left.title}</h3>
+                                <p>{benefitData?.section.left.description}</p>
+                            </div>
                         </div>
-                    </div>
-                    <div className="direct-sec-right">
-                        <img src={benefitData?.section.right.image} alt="" />
-                        <div className="direct-left-content">
-                            <h3>{benefitData?.section.right.title}</h3>
-                            <p>{benefitData?.section.right.description}</p>
+                    )}
+                    {benefitData.section.right.status === 1 && (
+
+                        <div className="direct-sec-right">
+                            <img src={benefitData?.section.right.image} alt="" />
+                            <div className="direct-left-content">
+                                <h3>{benefitData?.section.right.title}</h3>
+                                <p>{benefitData?.section.right.description}</p>
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
                 <div className="beneficiar-content">
                     <p dangerouslySetInnerHTML={{ __html: benefitData?.lastDescription || '' }} />
                 </div>
+
             </div>
         </div>
     )

@@ -52,7 +52,8 @@ export interface Testimonials{
     name : string,
     video : string,
     image : string,
-    designation : string
+    designation : string,
+    type : string
 }
 
 export interface CategoryTestimonials {

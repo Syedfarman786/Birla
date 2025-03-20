@@ -17,6 +17,7 @@ const HealthAndWellness = ({ healthData }: IPropsHealth) => {
                 <h2 className="main-heading">{healthData?.heading}</h2>
                 <div className="mobile-medical-main-sec">
                     {healthData?.sections.map((item, index) => {
+                        if(item.status === 0) return null;
                         return (
                             <div className="mobile-medical-sec" key={index}>
 
