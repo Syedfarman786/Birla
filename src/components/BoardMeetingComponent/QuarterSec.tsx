@@ -31,7 +31,7 @@ const QuarterSec = ({ quarterData }: IPropsQuarter) => {
                                                 <div className="QuarterGridCard lg:w-[50%] lg:mx-auto" key={index}>
                                                     <h6 className="text-[25px] min-h-[50px] text-center mb-3">{item.title}</h6>
                                                     {item.externalLink ? (
-                                                        <Link href={item.externalLink} className="click-btn">
+                                                        <Link href={item.externalLink} target="_blank" className="click-btn">
                                                             <FontAwesomeIcon icon={faExternalLinkAlt} className="text-[--red-color] text-xl" />
                                                             Click Here
                                                         </Link>
@@ -66,7 +66,7 @@ const QuarterSec = ({ quarterData }: IPropsQuarter) => {
                                                 <div className="QuarterGridCard" key={index}>
                                                     <h6 className="text-[25px] min-h-[50px] text-center mb-3">{item.title}</h6>
                                                     {item.externalLink ? (
-                                                        <Link href={item.externalLink} className="click-btn">
+                                                        <Link href={item.externalLink} target="_blank" className="click-btn">
                                                             <FontAwesomeIcon icon={faExternalLinkAlt} className="text-[--red-color] text-xl" />
                                                             Click Here
                                                         </Link>

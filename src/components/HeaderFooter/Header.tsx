@@ -298,7 +298,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
             </div>
           </div>
 
-          <Link href="https://www.ckbirlagroup.com/" className="header-right-logo header-logo-for-desktop">
+          <Link href="https://www.ckbirlagroup.com/" target="_blank" className="header-right-logo header-logo-for-desktop">
             <img
               src={websiteLogo2 ? websiteLogo2 : "/img/home-logo-left-2.png"}
               alt="Home Logo Right"
