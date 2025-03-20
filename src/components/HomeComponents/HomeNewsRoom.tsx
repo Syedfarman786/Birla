@@ -103,7 +103,9 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
         </div>
         <div className="newsroom-sec-inner">
           <div className="newsroom-left newsletter-left-for-desktop">
-            <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom left" />
+            {homeNewsroomData?.pin.thumbnail && (
+              <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom left" />
+            )}
             <span>{homeNewsroomData?.pin.date}</span>
             <h6>{homeNewsroomData?.pin.title}</h6>
             <p>
@@ -116,10 +118,14 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
           <div className="newsroom-left newsletter-left-for-mobile">
             <Slider ref={sliderRef} {...settings} className="news-left-slider-for-mobile-devices news-letter-mobile-slider">
               <div>
-                <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                {homeNewsroomData?.pin.thumbnail && (
+                  <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                )}
               </div>
               <div>
-                <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                {homeNewsroomData?.pin.thumbnail && (
+                  <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                )}
               </div>
             </Slider>
             <span>{homeNewsroomData?.pin.date}</span>
@@ -136,13 +142,15 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
                   {group.map((item, index) => (
                     <div key={item.id || `news-${groupIndex}-${index}`} className="newsroom-slides">
                       <div className="newsroom-slide-img">
-                        <img src={item.thumbnail} alt={`news-img-${groupIndex}-${index}`} />
+                        {item.thumbnail && (
+                          <img src={item.thumbnail} alt={`news-img-${groupIndex}-${index}`} />
+                        )}
                       </div>
                       <div className="newsroom-right-content">
                         <div className="newsroom-right-content-inner">
                           <span>{item.date}</span>
                           <h6>{item.title}</h6>
-                          <Link href={item.link} target="_blank" rel="noopener noreferrer">
+                          <Link href={item.link !== null ? item.link : "#"} target="_blank" rel="noopener noreferrer">
                             Read more
                           </Link>
                         </div>

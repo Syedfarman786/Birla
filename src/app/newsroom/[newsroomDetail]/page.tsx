@@ -3,10 +3,10 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
 import AboutBanner from "@/components/AboutComponent/AboutBanner";
 import AboutPagePagination from "@/components/AboutComponent/AboutPagePagination";
 import NewsroomDetail from "@/components/NewsroomDetailComponent/NewsroomDetail";
+import { NewsroomDetailNews } from "@/services/types/newsroomDetailData";
 
 const NewsroomDetailPage = () => {
     const params = useParams();
@@ -14,12 +14,12 @@ const NewsroomDetailPage = () => {
     const newsroomDetail = params?.newsroomDetail as string;
     console.log(newsroomDetail, "--------params")
 
-    const [newsroomDetailData, setNewsroomDetailData] = useState<CommitteeDetail | null>(null)
+    const [newsroomDetailData, setNewsroomDetailData] = useState<NewsroomDetailNews | null>(null)
 
     const getNewsroomDetailData = async () => {
         try {
 
-            const response = await PageService.getPageContent<CommitteeDetail>(`/newsroom/${newsroomDetail}`)
+            const response = await PageService.getPageContent<NewsroomDetailNews>(`/newsroom/news/${newsroomDetail}`)
             console.log(response, "-------response");
             setNewsroomDetailData(response)
 
@@ -46,9 +46,9 @@ const NewsroomDetailPage = () => {
 
     return (
         <>
-            <AboutBanner />
+            <AboutBanner heading={newsroomDetailData?.data.title} description={newsroomDetailData?.data.shortDescription} status={newsroomDetailData?.status} mobileImg={newsroomDetailData?.data.thumbnail} desktopImg={newsroomDetailData?.data.bannerImage} />
             {/* <AboutPagePagination items={breadcrumbData} /> */}
-            <NewsroomDetail />
+            <NewsroomDetail newsroomDescription={newsroomDetailData?.data} />
             {/* <Link href="#" className="fixes-label">
                 Reach us
             </Link> */}

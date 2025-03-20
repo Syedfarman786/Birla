@@ -235,7 +235,13 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                         <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{formattedDate} {time}</p>
                                                         <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>
                                                         <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-16 line-clamp-2">{item.shortDescription}</p>
-                                                        <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><Link href={`newsroom/${item.slug}`}>Read more</Link></button>
+                                                        <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white">
+                                                            <Link href={item.link !== null ? item.link : `/newsroom/${item.slug}`}
+                                                                target={item.link !== null ? "_blank" : "_self"}
+                                                                rel={item.link !== null ? "noopener noreferrer" : undefined}>
+                                                                    Read more
+                                                            </Link>
+                                                        </button>
                                                     </div>
                                                 </div>
                                             )

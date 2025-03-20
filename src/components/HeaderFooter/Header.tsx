@@ -284,7 +284,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                         {/* Dropdown Section */}
                         {menu.children && (
                           <div
-                            className={`dropdown-main ${showSubCategory ? "sub-dropdown" : "dropdown-for-desktop"}`}
+                            className={`dropdown-main ${showSubCategory ? "sub-dropdown" : "dropdown-for-desktop"} shadow-[rgba(0,0,0,0.24)_0px_3px_8px]`}
                           >
                             {showSubCategory && selectedSubCategory ? <SubCategoryDropdown categoryData={selectedSubCategory} subCategoryToggle={subCategoryToggle} /> : <DropdownMain subCategory={menu.children} subCategoryToggle={subCategoryToggle} />}
                           </div>

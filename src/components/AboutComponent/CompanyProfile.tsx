@@ -225,7 +225,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         speed: 300,
         infinite: true,
         autoplaySpeed: 5000,
-        // autoplay: true,
+        autoplay: false,
         centerMode: true,
         centerPadding: '0px',
         prevArrow: <PrevArrow onClick={() => { }} />,
@@ -504,7 +504,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                         <Slider ref={textSliderRef} {...textSlidersettings}>
                                             {aboutCompanyProfileData?.journey.list.map((item, index) => {
                                                 return (
-                                                    <p key={index}>{item.description}</p>
+                                                    <p key={index} dangerouslySetInnerHTML={{__html : item.description || ""}} />
                                                 )
                                             })}
                                         </Slider>

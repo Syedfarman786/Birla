@@ -80,7 +80,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
         ]
     }
 
-    if(!charminarData?.subcategories.length){
+    if (!charminarData?.subcategories.length) {
         return;
     }
 
@@ -88,8 +88,8 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
         <section className="about-page-center-mode-slider-sec charminar-slider-sec CategoryPageCharminarSlider">
             <div className="charminar-slider-sec-main">
                 <div className="container_">
-                    <p className="pagination-content" dangerouslySetInnerHTML={{__html : charminarData?.description}} />
-                    <h2 className="main-heading" style={{textTransform: "unset"}}>Our offerings</h2>
+                    <p className="pagination-content" dangerouslySetInnerHTML={{ __html: charminarData?.description }} />
+                    <h2 className="main-heading" style={{ textTransform: "unset" }}>Our offerings</h2>
                 </div>
                 <div id="solution-slider-mode-slider3">
                     {charminarData?.subcategories && charminarData?.subcategories.length > 3 ? (
@@ -145,7 +145,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                 // </Link>
                             )
                         })} */}
-                        {/* <div className="our-solution-card">
+                    {/* <div className="our-solution-card">
                             <img src="img/offering1.png" />
                             <div>
                                 <h3>CPVC Pipes and Fittings</h3>
@@ -178,6 +178,9 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                             </div>
                         </div> */}
                     {/* </Slider> */}
+                    <div className="border border-[--red-color] mx-auto justify-center text-[--red-color] flex py-4 px-20 w-[20%] hover:bg-[--red-color] hover:text-white transition-all duration-300">
+                        <Link href="#" className="text-inherit">Know More</Link>
+                    </div>
                 </div>
             </div>
         </section>
