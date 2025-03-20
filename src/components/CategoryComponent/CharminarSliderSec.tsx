@@ -103,7 +103,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                         <div>
                                             <h3>{item.title}</h3>
                                             <p className="line-clamp-4">{item.shortDescription}</p>
-                                            <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
+                                            {/* <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link> */}
                                         </div>
                                     </div>
                                     // </Link>
@@ -121,7 +121,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                         <div>
                                             <h3>{item.title}</h3>
                                             <p className="line-clamp-4">{item.shortDescription}</p>
-                                            <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link>
+                                            {/* <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link> */}
                                         </div>
                                     </div>
                                     // </Link>
