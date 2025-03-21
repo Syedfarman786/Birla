@@ -7,7 +7,7 @@ import { CategoryTestimonials } from '@/services/types/categoryPageType';
 
 interface IPropsTestimonial {
   testimonialData?: CategoryTestimonials,
-  testimonialDataStatus ?: string
+  testimonialDataStatus?: string
 }
 
 const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsTestimonial) => {
@@ -99,14 +99,24 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
             {testimonialData?.testimonials.map((item, index) => {
               return (
                 <div className="customer-left-sec" key={index}>
-                  <iframe
-                    width="100%"
-                    height="315"
-                    src={item.video}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+                  {item.type === "video" ? (
+                    <iframe
+                      width="100%"
+                      height="315"
+                      src={item.video}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <div className="TestiCards bg-[#ece9e4] py-4 px-6">
+                      <img src="img/left-quote.png" className='w-[38px] mb-4' alt="" />
+                      <p className="text-[#343434]">
+                        {item.video}
+                      </p>
+                      <img src="img/right-quote.png" className='w-[47px] mt-8 ml-auto' alt="" />
+                    </div>
+                  )}
                   <div className="customer-profile-sec">
                     <span><img src={item.image} alt="Profile 1" /></span>
                     <div>
@@ -123,14 +133,24 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
             {testimonialData?.testimonials.map((item, index) => {
               return (
                 <div className="customer-left-sec" key={index}>
-                  <iframe
-                    width="100%"
-                    height="315"
-                    src={item.video}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+                  {item.type === "video" ? (
+                    <iframe
+                      width="100%"
+                      height="315"
+                      src={item.video}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <div className="TestiCards bg-[#ece9e4] py-4 px-6">
+                      <img src="img/left-quote.png" className='w-[38px] mb-4' alt="" />
+                      <p className="text-[#343434]">
+                        {item.video}
+                      </p>
+                      <img src="img/right-quote.png" className='w-[47px] mt-8 ml-auto' alt="" />
+                    </div>
+                  )}
                   <div className="customer-profile-sec">
                     <span><img src={item.image} alt="Profile 1" /></span>
                     <div>

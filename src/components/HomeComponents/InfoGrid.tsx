@@ -77,7 +77,7 @@ const InfoGrid = ({homeInfoGrid} : IPropsHomeInfo) => {
     if (!homeInfoGrid?.status) return null; 
 
     return (
-        <section className="state-sec-main">
+        <section className="state-sec-main InfoGridSec">
             <div className="container_">
                 <div className="state-sec-inner">
                     {homeInfoGrid?.features?.map((item, index) => (

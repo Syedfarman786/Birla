@@ -3,6 +3,7 @@ export interface MeetingPdf{
     pdf : string,
     title : string,
     externalLink : string,
+    ext : string,
 }
 
 export interface MeetingsData{

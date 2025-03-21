@@ -5,6 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { useInView } from 'react-intersection-observer';
 import { Newsroom } from '@/services/types/homePageTypes';
+import Link from 'next/link';
 
 interface IPropsNewsroom {
   homeNewsroomData?: Newsroom
@@ -102,31 +103,37 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
         </div>
         <div className="newsroom-sec-inner">
           <div className="newsroom-left newsletter-left-for-desktop">
-            <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom left" />
-            <span>2020-11-19 11:09:38</span>
+            {homeNewsroomData?.pin.thumbnail && (
+              <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom left" />
+            )}
+            <span>{homeNewsroomData?.pin.date}</span>
             <h6>{homeNewsroomData?.pin.title}</h6>
             <p>
               {homeNewsroomData?.pin.shortDescription}
             </p>
-            <a href={homeNewsroomData?.pin.link} className="main-btn">
+            <Link href={homeNewsroomData?.pin.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">
               Read more
-            </a>
+            </Link>
           </div>
           <div className="newsroom-left newsletter-left-for-mobile">
             <Slider ref={sliderRef} {...settings} className="news-left-slider-for-mobile-devices news-letter-mobile-slider">
               <div>
-                <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                {homeNewsroomData?.pin.thumbnail && (
+                  <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                )}
               </div>
               <div>
-                <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                {homeNewsroomData?.pin.thumbnail && (
+                  <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
+                )}
               </div>
             </Slider>
-            <span>2020-11-19 11:09:38</span>
+            <span>{homeNewsroomData?.pin.date}</span>
             <h6>{homeNewsroomData?.pin.title}</h6>
             <p>{homeNewsroomData?.pin.shortDescription}</p>
-            <a href="#" className="main-btn">
+            <Link href={homeNewsroomData?.pin.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">
               Read more
-            </a>
+            </Link>
           </div>
           <div className="newsroom-right">
             <Slider ref={sliderRef} {...settings} className="newsroom-right-slide-slider">
@@ -135,15 +142,17 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
                   {group.map((item, index) => (
                     <div key={item.id || `news-${groupIndex}-${index}`} className="newsroom-slides">
                       <div className="newsroom-slide-img">
-                        <img src={item.thumbnail} alt={`news-img-${groupIndex}-${index}`} />
+                        {item.thumbnail && (
+                          <img src={item.thumbnail} alt={`news-img-${groupIndex}-${index}`} />
+                        )}
                       </div>
                       <div className="newsroom-right-content">
                         <div className="newsroom-right-content-inner">
-                          <span>2020-11-19 11:09:38</span>
+                          <span>{item.date}</span>
                           <h6>{item.title}</h6>
-                          <a href={item.link} target="_blank" rel="noopener noreferrer">
+                          <Link href={item.link !== null ? item.link : "#"} target="_blank" rel="noopener noreferrer">
                             Read more
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     </div>

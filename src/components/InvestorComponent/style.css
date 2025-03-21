@@ -262,9 +262,9 @@
   h4{
     margin-top:20px;
   }
-  #tab2 .financial-card-sec {
+  /* #tab2 .financial-card-sec {
     grid-template-columns:1fr 1fr;
-  }
+  } */
   .financial-card-sec {
     grid-template-columns:1fr;
     display: grid;

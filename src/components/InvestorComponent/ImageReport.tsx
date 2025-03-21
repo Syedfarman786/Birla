@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { InvestorInsights } from "@/services/types/investorPageType";
+import Link from "next/link";
 
 interface IPropsReport {
     reportData?: InvestorInsights
@@ -14,7 +15,7 @@ const ImageReport = ({ reportData }: IPropsReport) => {
     const sliderRef = useRef<Slider>(null);
 
     // console.log(reportData, "-----------reportData");
-    
+
     function PrevArrow({ onClick }: { onClick: () => void }) {
         return (
             <div className="slider-left-btn" onClick={onClick}>
@@ -81,7 +82,7 @@ const ImageReport = ({ reportData }: IPropsReport) => {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
-    if(!reportData?.status) return null;
+    if (!reportData?.status) return null;
 
     return (
         <div>
@@ -90,8 +91,10 @@ const ImageReport = ({ reportData }: IPropsReport) => {
                     {
                         reportData?.insight.map((item, index) => (
                             <div key={index}>
-                                <img src={item.image} />
-                                <h4>{item.title}</h4>
+                                <Link href={item.link}>
+                                    <img src={item.image} />
+                                    <h4>{item.title}</h4>
+                                </Link>
                             </div>
                         ))
                     }
@@ -101,8 +104,10 @@ const ImageReport = ({ reportData }: IPropsReport) => {
                     {
                         reportData?.insight.map((item, index) => (
                             <div key={index}>
-                                <img src={item.image} />
-                                <h4>{item.title}</h4>
+                                <Link href={item.link}>
+                                    <img src={item.image} />
+                                    <h4>{item.title}</h4>
+                                </Link>
                             </div>
                         ))
                     }

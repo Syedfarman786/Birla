@@ -284,7 +284,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                         {/* Dropdown Section */}
                         {menu.children && (
                           <div
-                            className={`dropdown-main ${showSubCategory ? "sub-dropdown" : "dropdown-for-desktop"}`}
+                            className={`dropdown-main ${showSubCategory ? "sub-dropdown" : "dropdown-for-desktop"} shadow-[rgba(0,0,0,0.24)_0px_3px_8px]`}
                           >
                             {showSubCategory && selectedSubCategory ? <SubCategoryDropdown categoryData={selectedSubCategory} subCategoryToggle={subCategoryToggle} /> : <DropdownMain subCategory={menu.children} subCategoryToggle={subCategoryToggle} />}
                           </div>
@@ -298,7 +298,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
             </div>
           </div>
 
-          <Link href="/" className="header-right-logo header-logo-for-desktop">
+          <Link href="https://www.ckbirlagroup.com/" target="_blank" className="header-right-logo header-logo-for-desktop">
             <img
               src={websiteLogo2 ? websiteLogo2 : "/img/home-logo-left-2.png"}
               alt="Home Logo Right"

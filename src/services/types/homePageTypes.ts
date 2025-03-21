@@ -55,7 +55,8 @@ export interface News {
     slug : string,
     shortDescription : string,
     thumbnail : string,
-    link : string
+    link : string,
+    date : string,
 }
 
 export interface Newsroom {

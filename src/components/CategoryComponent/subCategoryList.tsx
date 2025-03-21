@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css"
 import { CategoryProducs, CategorySubCategories, Data } from "@/services/types/categoryPageType";
+import Link from "next/link";
 
 function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
@@ -75,7 +76,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
         ]
     }
 
-    if(!productsData?.products.length){
+    if (!productsData?.products.length) {
         return null;
     }
 
@@ -84,7 +85,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
             <section className="about-page-center-mode-slider-sec subCategoryListing charminar-slider-sec">
                 <div className="charminar-slider-sec-main">
                     <div className="container_">
-                        <p className="pagination-content" dangerouslySetInnerHTML={{__html : productsData?.description}} />
+                        <p className="pagination-content" dangerouslySetInnerHTML={{ __html: productsData?.description }} />
                         <h2 className="main-heading">Our offerings</h2>
                         <div id="solution-slider-mode-slider3">
 
@@ -99,7 +100,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <div>
                                                     <h3>{item.title}</h3>
                                                     <p className="line-clamp-4">{item.shortDescription}</p>
-                                                    <a href="#" className="main-btn">Know more</a>
+                                                    {/* <Link href="#" className="main-btn">Know more</Link> */}
                                                 </div>
                                             </div>
                                         )
@@ -114,7 +115,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <div>
                                                     <h3>{item.title}</h3>
                                                     <p className="line-clamp-4">{item.shortDescription}</p>
-                                                    <a href="#" className="main-btn">Know more</a>
+                                                    {/* <Link href="#" className="main-btn">Know more</Link> */}
                                                 </div>
                                             </div>
                                         )
@@ -181,6 +182,9 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                     </div>
                                 </div> */}
                             {/* </Slider> */}
+                        </div>
+                        <div className="border border-[--red-color] mx-auto justify-center text-[--red-color] flex py-4 px-20 w-[20%] hover:bg-[--red-color] hover:text-white transition-all duration-300">
+                            <Link href="#" className="text-inherit">Know More</Link>
                         </div>
                     </div>
                 </div>

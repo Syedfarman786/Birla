@@ -225,7 +225,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         speed: 300,
         infinite: true,
         autoplaySpeed: 5000,
-        // autoplay: true,
+        autoplay: false,
         centerMode: true,
         centerPadding: '0px',
         prevArrow: <PrevArrow onClick={() => { }} />,
@@ -487,9 +487,10 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                                     {aboutCompanyProfileData?.journey?.list?.map((item, index) => (
                                                         <div
                                                             key={index}
-                                                            className={`year-card ${index === activeSlide
+                                                            className={`year-card h-[90px] ${index === activeSlide
                                                                 ? "center-slideC"
-                                                                : index === activeSlide - 1 || index === activeSlide + 1
+                                                                : (index === (activeSlide - 1 + aboutCompanyProfileData.journey.list.length) % aboutCompanyProfileData.journey.list.length) ||
+                                                                (index === (activeSlide + 1) % aboutCompanyProfileData.journey.list.length)
                                                                     ? "adjacent-slide"
                                                                     : "slide"
                                                                 }`}
@@ -503,7 +504,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                         <Slider ref={textSliderRef} {...textSlidersettings}>
                                             {aboutCompanyProfileData?.journey.list.map((item, index) => {
                                                 return (
-                                                    <p key={index}>{item.description}</p>
+                                                    <p key={index} dangerouslySetInnerHTML={{__html : item.description || ""}} />
                                                 )
                                             })}
                                         </Slider>

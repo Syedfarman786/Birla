@@ -235,7 +235,13 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                         <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{formattedDate} {time}</p>
                                                         <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>
                                                         <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-16 line-clamp-2">{item.shortDescription}</p>
-                                                        <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white"><a href={item.link}>Read more</a></button>
+                                                        <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white">
+                                                            <Link href={item.link !== null ? item.link : `/newsroom/${item.slug}`}
+                                                                target={item.link !== null ? "_blank" : "_self"}
+                                                                rel={item.link !== null ? "noopener noreferrer" : undefined}>
+                                                                    Read more
+                                                            </Link>
+                                                        </button>
                                                     </div>
                                                 </div>
                                             )
@@ -381,9 +387,11 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                         exit={{ height: 0, opacity: 0 }}
                                                         transition={{ duration: 0.3, ease: "easeInOut" }}
                                                     >
-                                                        {articles.map((article: { title: string; shortDescription: string; date: string }, i: number) => (
+                                                        {articles.map((article: { title: string; shortDescription: string; date: string, pdf: string }, i: number) => (
                                                             <div key={i} className="border-b-[1px] border-gray-400 border-dashed mb-5">
-                                                                <h4 className="text-lg font-bold mb-2 text-[#3A3A3A]">{article.title}</h4>
+                                                                <Link href={article.pdf} download target="_blank" rel="noopener noreferrer">
+                                                                    <h4 className="text-lg font-bold mb-2 text-[#3A3A3A]">{article.title}</h4>
+                                                                </Link>
                                                                 <p className="text-sm text-gray-400">{article.shortDescription}</p>
                                                                 <p className="text-sm text-gray-400">{article.date}</p>
                                                             </div>
@@ -431,9 +439,9 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                         <p className="text-lg pr-5">{item.title}</p>
                                                         <button className="px-4 py-1 border-[1px] flex items-center mt-2 border-gray-400 text-gray-500 font-bold">
                                                             <img src="img/newsroom-download-icon.png" alt="" style={{ width: "17px", marginRight: "8px" }} />
-                                                            <a href={item.pdf} download target="_blank" rel="noopener noreferrer">
+                                                            <Link href={item.pdf} download target="_blank" rel="noopener noreferrer">
                                                                 Download
-                                                            </a>
+                                                            </Link>
                                                         </button>
                                                     </div>
                                                 </div>

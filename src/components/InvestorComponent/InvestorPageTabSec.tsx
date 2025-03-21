@@ -196,7 +196,50 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                         </div>
                     </div>
                     <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
-                        {financialData.consolidated.status === 1 && (
+                    {isMobile && financialData.consolidated.status === 1 ? (
+                                <div className="financial-card-sec mt-5">
+                                    <div className="grid grid-cols-2 gap-8">
+                                        {/* <Slider ref={sliderRef} {...settings}> */}
+                                        {financialData?.consolidated.data.map((item, index) => {
+                                            return (
+                                                <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
+                                                    onMouseLeave={() => setHoveredIndex(null)}>
+                                                    <img className="w-[50%] h-[50%] object-contain" src={hoveredIndex === index ? item.hoverImage : item.image} />
+                                                    <h2 className="text-xl mt-4">
+                                                        {item.title}
+                                                    </h2>
+                                                    <p>
+                                                        {item.description}
+                                                    </p>
+                                                </div>
+                                            )
+                                        })}
+                                        {/* </Slider> */}
+                                    </div>
+                                </div>
+                            ) : (
+                                <>
+                                    {financialData.consolidated.status === 1 && (
+                                        <div className="financial-card-sec grid lg:grid-cols-4 grid-cols-2 gap-[30px]">
+                                            {financialData?.consolidated.data.map((item, index) => {
+                                                return (
+                                                    <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
+                                                        onMouseLeave={() => setHoveredIndex(null)}>
+                                                        <img src={hoveredIndex === index ? item.hoverImage : item.image} className="mx-auto" alt={item.title} />
+                                                        <h2 className="text-center">
+                                                            {item.title}
+                                                        </h2>
+                                                        <p className="text-center">
+                                                            {item.description}
+                                                        </p>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                    )}
+                                </>
+                            )}
+                        {/* {financialData.consolidated.status === 1 && (
                             <div className="financial-card-sec">
                                 {financialData?.consolidated.data.map((item, index) => {
                                     return (
@@ -212,7 +255,7 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                                     )
                                 })}
                             </div>
-                        )}
+                        )} */}
                     </div>
                 </div>
             </section >
