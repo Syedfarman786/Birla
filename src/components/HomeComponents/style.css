@@ -823,6 +823,10 @@ background: #fff;
 .what-makes-us-description p br{
   display:none;
 }
+
+
+
+
 /* start media  */
 @media (max-width: 991px) {
   .state-sec-inner{
