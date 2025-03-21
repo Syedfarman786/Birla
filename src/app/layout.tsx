@@ -88,6 +88,7 @@ import "./globals.css";
 import "../components/HeaderFooter/HeaderFooterCss.css";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { Settings } from "@/services/types/settingsType";
+import PopUp from "@/components/HomeComponents/PopUp";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
@@ -130,13 +131,15 @@ export default async function RootLayout({
           websiteLogo2={settingsData?.data?.websiteLogo2}
           header={settingsData?.data?.header}
         />
-        
-        <Link 
+
+        {/* <Link 
           href={settingsData?.data?.reachUsButtonLink || "#"} 
           className="fixes-label"
         >
           {settingsData?.data?.reachUsButtonName}
-        </Link>
+        </Link> */}
+
+        <PopUp settingsData={settingsData} />
 
         {children}
 

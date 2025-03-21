@@ -100,6 +100,29 @@ textarea:focus {
   src: url("/fonts/AvenirLTStd-Roman.otf") format("opentype");
 }
 
+/* popup css  */
+.PopupSec p{
+  font-family: var(--AvenirLTStd-Book);
+}
+.PopupSec input{
+  font-family: var(--AvenirLTStd-Book);
+  font-style: oblique;
+}
+.PopupSec textarea{
+  font-family: var(--AvenirLTStd-Book);
+  font-style: oblique;
+}
+.PopupSec select{
+  font-family: var(--AvenirLTStd-Book);
+  font-style: oblique;
+}
+.PopupBtns button:nth-child(2){
+  font-family: var(--AvenirLTStd-Light);
+}
+.closeIcon svg{
+  width: 18px;
+}
+
 :root {
   /*avenir font*/
   --Avenir-Regular: "Avenir-Regular";
@@ -109,6 +132,8 @@ textarea:focus {
   --AvenirLTStd-Heavy: "AvenirLTStd-Heavy";
   --AvenirLTStd-Light: "AvenirLTStd-Light";
   --AvenirLTStd-Medium: "AvenirLTStd-Medium";
+  --AvenirLTStd-BookOblique: "AvenirLTStd-BookOblique";
+
 
   /* fonts size*/
   --font-98px: 98px;

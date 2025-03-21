@@ -22,6 +22,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   const [showSubCategory, setShowSubCategory] = useState<boolean>(false);
   const [showMobielSubCategory, setShowMobileSubCategory] = useState<boolean>(false);
   const [showMobileCategory, setShowMobileCategory] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("");
 
   const pathname = usePathname()
 
@@ -71,6 +72,17 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
     } else {
       setShowMobileSubCategory(false);
       setSelectedMobileSubCategory(null);
+    }
+  };
+
+  const handleCategoryClick = (menuName: any) => {
+    if (menuName === "Products" || menuName === "Resources") {
+      setShowMobileCategory(true);
+      setActiveCategory(menuName); // Track which category is selected
+    } else {
+      setShowMobileCategory(false);
+      setActiveCategory("");
+      toggleHeader();
     }
   };
 
@@ -354,7 +366,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
               </ul>
             } */}
 
-            {showMobielSubCategory ? (
+            {/* {showMobielSubCategory ? (
               <MobileSubCategoryDropdown
                 selectedMobileSubCategory={selectedMobileSubCategory}
                 mobileSubCategoryToggle={mobileSubCategoryToggle}
@@ -377,13 +389,42 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                       <li key={menu.id}>
                         <Link
                           href={menu.clickable ? `/${menu.link}` : ""}
-                          onClick={() => {
-                            if (menu.name === "Products") {
-                              setShowMobileCategory(!showMobileCategory);
-                            } else {
-                              toggleHeader();
-                            }
-                          }}
+                          onClick={() => handleCategoryClick(menu.name)}
+                        >
+                          {menu.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )} */}
+
+            {showMobielSubCategory ? (
+              <MobileSubCategoryDropdown
+                selectedMobileSubCategory={selectedMobileSubCategory}
+                mobileSubCategoryToggle={mobileSubCategoryToggle}
+              />
+            ) : (
+              <>
+                {showMobileCategory && header?.some((menu) => menu.children?.length > 0) ? (
+                  <div className="mobile-category-dropdown">
+                    <MobileCategoryDropdown
+                      subCategory={header.find((menu) => menu.name === activeCategory)?.children}
+                      mobileSubCategoryToggle={mobileSubCategoryToggle}
+                      toggleHeader={toggleHeader}
+                      setShowMobileCategory={setShowMobileCategory}
+                      showMobileCategory={showMobileCategory}
+                      title={header.find((menu) => menu.name === activeCategory)?.name}
+                    />
+                  </div>
+                ) : (
+                  <ul>
+                    {header?.map((menu) => (
+                      <li key={menu.id}>
+                        <Link
+                          href={menu.clickable ? `/${menu.link}` : ""}
+                          onClick={() => handleCategoryClick(menu.name)}
                         >
                           {menu.name}
                         </Link>
@@ -393,6 +434,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                 )}
               </>
             )}
+
           </nav>
           <div
             className={`ham ${showHeader ? "open" : ""}`}
