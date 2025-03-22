@@ -367,7 +367,9 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
                                             placeholder="Your query"
                                             className="bg-[#f9f9f9] text-[#999999] resize-none w-full h-[100px] text-[17px] lg:mt-9 mt-[13px] py-[7px] px-[18px] rounded-[8px]"
                                             {...register("message", { required: "Query is required" })}
-                                        ></textarea>
+                                        >
+                                            
+                                        </textarea>
                                     </div>
                                     {errors.message && <span className="text-red-500 text-sm">{errors.message.message}</span>}
                                 </div>
