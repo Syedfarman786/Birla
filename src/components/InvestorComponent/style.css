@@ -196,11 +196,11 @@
 /* end investor page css */
 
 @media (min-width:991px){
-  .banner-slide-content p{
-    font-size: var(--font-30px);
+  /* .banner-slide-content p{
+    font-size: var(--font-30px); */
     /* width: 70%;
     margin: 0 auto; */
-  }
+  /* } */
   /* .AboutUsPageMainProfileSec .company-content-slides .flex a{
     min-height: 45px;
   }

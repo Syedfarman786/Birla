@@ -57,7 +57,7 @@ const BlogDetail = ({ blogDetail }: IPropsBlogDetail) => {
                         <div className='blog-detail-content' dangerouslySetInnerHTML={{ __html: blogDetail?.blog.description || '' }} />
                     </div>
                     <div>
-                        <p className='font-extrabold text-[20px]'>Follow Us</p>
+                        {/* <p className='font-extrabold text-[20px]'>Follow Us</p>
                         <div className='flex justify-between items-center gap-5 mt-10'>
                             {socialMedia.map((item, index) => (
                                 <div key={index} className='flex flex-col items-center text-center'>
@@ -93,9 +93,9 @@ const BlogDetail = ({ blogDetail }: IPropsBlogDetail) => {
                                 className='h-6 w-6'
                             />
                             <p className='text-gray-500 text-[14px]'>By checking the above you confirm that you have read all our terms and condition...</p>
-                        </div>
+                        </div> */}
 
-                        <p className='font-extrabold text-[20px] mt-10'>The Latest</p>
+                        <p className='font-extrabold text-[20px]'>The Latest</p>
                         {blogDetail?.latestBlogs.map((item, index) => {
                             const dateString = item.created_at;
                             const date = new Date(dateString);

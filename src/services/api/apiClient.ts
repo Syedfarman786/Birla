@@ -1,8 +1,13 @@
 import axios from "axios";
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+const API_SECRET_KEY = process.env.NEXT_PUBLIC_API_SECRET_KEY;
 
 if(!BASE_URL){
     throw new Error ("API_BASE_URL is not defined in the .env file");
+}
+
+if (!API_SECRET_KEY) {
+  throw new Error("API_SECRET_KEY is not defined in the .env file");
 }
 
 const apiClient = axios.create({
@@ -14,6 +19,7 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
     (config) => {
+        config.headers['X-API-KEY'] = API_SECRET_KEY;
         return config;
     },
     (error) => {

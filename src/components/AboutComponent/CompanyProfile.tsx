@@ -319,7 +319,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                 {aboutCompanyProfileData?.leadership.heading}
                             </Link>
                         )}
-                        {aboutCompanyProfileData?.journey.status && (
+                        {aboutCompanyProfileData?.journey.status === 1 && (
                             <Link
                                 href="javascript:void(0)"
                                 className={`tab-icon-for-slides ${adjustedActiveTab === 1 ? 'active' : ''}`}
@@ -328,7 +328,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                 {aboutCompanyProfileData?.journey.heading}
                             </Link>
                         )}
-                        {aboutCompanyProfileData?.team.status && (
+                        {aboutCompanyProfileData?.team.status === 1 && (
                             <Link
                                 href="javascript:void(0)"
                                 className={`tab-icon-for-slides ${adjustedActiveTab === 2 ? 'active' : ''}`}
@@ -337,7 +337,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                 {aboutCompanyProfileData?.team.heading}
                             </Link>
                         )}
-                        {aboutCompanyProfileData?.brandStory.status && (
+                        {aboutCompanyProfileData?.brandStory.status === 1 && (
                             <Link
                                 href="javascript:void(0)"
                                 className={`tab-icon-for-slides ${adjustedActiveTab === 3 ? 'active' : ''}`}

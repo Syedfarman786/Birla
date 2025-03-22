@@ -792,9 +792,9 @@ transform:scale(1.4);
   object-fit: cover;
   object-position: center;
 }
-.our-journey-tab-main-sec p br {
+/* .our-journey-tab-main-sec p br {
   display: none;
-}
+} */
 .componay-profile-sec {
   margin: 2% 0;
   background: #ece9e4;
