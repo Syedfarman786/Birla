@@ -15,7 +15,7 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
   // Create a ref for the slider
   const sliderRef = useRef<Slider>(null);
 
-  console.log(homeNewsroomData, "---------HomeNewsroomData");
+  // console.log(homeNewsroomData, "---------HomeNewsroomData");
   // Slider settings
   function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
@@ -108,7 +108,7 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
             )}
             <span>{homeNewsroomData?.pin.date}</span>
             <h6>{homeNewsroomData?.pin.title}</h6>
-            <p>
+            <p className='lg:min-h-[60px]'>
               {homeNewsroomData?.pin.shortDescription}
             </p>
             <Link href={homeNewsroomData?.pin.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">

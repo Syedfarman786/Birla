@@ -168,25 +168,41 @@ const PopupForm = ({ options }: any) => {
                             <p className="lg:text-[21px] text-[17px] text-[#000] text-center mb-8">Please fill out the form and our representative will contact you within 24hrs</p>
                             <form onSubmit={handleSubmit(onSubmit)}>
                                 <div className="PopupInnerField grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-5 gap-x-10">
-                                    <div className='grid grid-cols-1'>
-                                        <input type="text" placeholder="Name" {...register('name')} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                    <div>
+                                        <div className='grid grid-cols-1'>
+                                            <input type="text" placeholder="Name" required {...register('name', { required: "Name is required" })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                        </div>
                                         {errors.name && <span className="text-red-500">{errors.name.message as string}</span>}
                                     </div>
-                                    <div className='grid grid-cols-1'>
-                                        <input type="text" placeholder="Phone" {...register('phone', { required: 'Phone number is required', pattern: { value: /^[0-9]{10}$/, message: 'Invalid phone number' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+
+                                    <div>
+                                        <div className='grid grid-cols-1'>
+                                            <input type="text" placeholder="Phone" required {...register('phone', { required: 'Phone number is required', pattern: { value: /^[0-9]{10}$/, message: 'Invalid phone number' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                        </div>
                                         {errors.phone && <span className="text-red-500">{errors.phone.message as string}</span>}
                                     </div>
-                                    <div className='grid grid-cols-1'>
-                                        <input type="text" placeholder="Email" {...register('email', { pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+
+                                    <div>
+                                        <div className='grid grid-cols-1'>
+                                            <input type="text" placeholder="Email" {...register('email', { pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                        </div>
                                         {errors.email && <span className="text-red-500">{errors.email.message as string}</span>}
                                     </div>
-                                    <div className='grid grid-cols-1'>
-                                        <select {...register('enquiryType', { required: 'Enquiry type is required' })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" defaultValue={""}>
-                                            <option value="" disabled>Choose your query type</option>
-                                            {options.map((option: any, index: number) => (
-                                                <option key={index} value={option}>{option}</option>
-                                            ))}
-                                        </select>
+
+                                    <div className='w-full'>
+                                        <div className='relative'>
+                                            <select {...register('enquiryType', { required: 'Enquiry type is required' })} required className="w-full bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" defaultValue={""}>
+                                                <option value="" disabled>Choose your query type</option>
+                                                {options.map((option: any, index: number) => (
+                                                    <option key={index} value={option}>{option}</option>
+                                                ))}
+                                            </select>
+                                            <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none bg-[#a59186] rounded-r-md">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <polygon points="12,16 6,10 18,10" fill="#f9f9f9" />
+                                                </svg>
+                                            </div>
+                                        </div>
                                         {errors.enquiryType && <span className="text-red-500">{errors.enquiryType.message as string}</span>}
                                     </div>
                                 </div>

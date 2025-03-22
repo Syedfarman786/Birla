@@ -44,6 +44,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
 
   const toggleHeader = () => {
     setShowHeader(!showHeader);
+    setShowMobileCategory(false);
   };
 
   // const subCategoryToggle = () => {
