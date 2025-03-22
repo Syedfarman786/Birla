@@ -293,76 +293,87 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
 
                         {/* Popup Content */}
                         <div className="container_">
-                            <h2 className="text-[36px] text-[#a59186] mb-2 text-center">Write to us</h2>
+                            <h2 className="lg:text-[36px] text-[33px] text-[#a59186] mb-2 text-center">Write to us</h2>
                             <p className="lg:text-[21px] text-[17px] text-[#000] text-center mb-8">
                                 Please fill out the form and our representative will contact you within 24hrs
                             </p>
                             <form onSubmit={handleSubmit(onSubmit)}>
                                 {/* Form Fields */}
-                                <div className="PopupInnerField grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-5 gap-x-10">
-                                    <div className="grid grid-cols-1">
-                                        <input
-                                            type="text"
-                                            placeholder="Name"
-                                            className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
-                                            {...register("name", { required: "Name is required" })}
-                                        />
+                                <div className="PopupInnerField grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-[10px] gap-x-10">
+                                    <div>
+                                        <div className="grid grid-cols-1">
+                                            <input
+                                                type="text"
+                                                placeholder="Name"
+                                                className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
+                                                {...register("name", { required: "Name is required" })}
+                                            />
+                                        </div>
                                         {errors.name && <span className="text-red-500 text-sm">{errors.name.message}</span>}
                                     </div>
-                                    <div className="grid grid-cols-1">
-                                        <input
-                                            type="text"
-                                            placeholder="Phone"
-                                            className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
-                                            {...register("phone", { required: "Phone is required", pattern: { value: /^\d{10}$/, message: "Invalid phone number" } })}
-                                        />
+                                    <div>
+                                        <div className="grid grid-cols-1">
+                                            <input
+                                                type="text"
+                                                placeholder="Phone"
+                                                className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
+                                                {...register("phone", { required: "Phone is required", pattern: { value: /^\d{10}$/, message: "Invalid phone number" } })}
+                                            />
+                                        </div>
                                         {errors.phone && <span className="text-red-500 text-sm">{errors.phone.message}</span>}
                                     </div>
-                                    <div className="grid grid-cols-1">
-                                        <input
-                                            type="text"
-                                            placeholder="Email"
-                                            className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
-                                            {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+$/i, message: "Invalid email address" } })}
-                                        />
+                                    <div>
+                                        <div className="grid grid-cols-1">
+                                            <input
+                                                type="text"
+                                                placeholder="Email"
+                                                className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
+                                                {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+$/i, message: "Invalid email address" } })}
+                                            />
+                                        </div>
                                         {errors.email && <span className="text-red-500 text-sm">{errors.email.message}</span>}
                                     </div>
+
                                     {/* Select Dropdown */}
-                                    <div className="relative w-full">
-                                        <select
-                                            className="w-full bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] focus:outline-none rounded-[4px] appearance-none"
-                                            {...register("enquiryType", { required: "Enquiry type is required" })}
-                                        >
-                                            <option value="" disabled>
-                                                Enquiry type
-                                            </option>
-                                            {options.map((option) => (
-                                                <option key={option} value={option}>
-                                                    {option}
+                                    <div className="w-full">
+                                        <div className="relative">
+                                            <select
+                                                className="w-full bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] focus:outline-none rounded-[4px] appearance-none"
+                                                {...register("enquiryType", { required: "Enquiry type is required" })}
+                                            >
+                                                <option value="" disabled>
+                                                    Enquiry type
                                                 </option>
-                                            ))}
-                                        </select>
-                                        <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none bg-[#a59186] rounded-r-md">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                                <polygon points="12,16 6,10 18,10" fill="#f9f9f9" />
-                                            </svg>
+                                                {options.map((option) => (
+                                                    <option key={option} value={option}>
+                                                        {option}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none bg-[#a59186] rounded-r-md">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <polygon points="12,16 6,10 18,10" fill="#f9f9f9" />
+                                                </svg>
+                                            </div>
                                         </div>
                                         {errors.enquiryType && <span className="text-red-500 text-sm">{errors.enquiryType.message}</span>}
                                     </div>
                                 </div>
 
                                 {/* Textarea */}
-                                <div className="grid grid-cols-1">
-                                    <textarea
-                                        placeholder="Your query"
-                                        className="bg-[#f9f9f9] text-[#999999] resize-none w-full h-[100px] text-[17px] lg:mt-9 mt-6 py-[7px] px-[18px] rounded-[8px]"
-                                        {...register("message", { required: "Query is required" })}
-                                    ></textarea>
+                                <div>
+                                    <div className="grid grid-cols-1">
+                                        <textarea
+                                            placeholder="Your query"
+                                            className="bg-[#f9f9f9] text-[#999999] resize-none w-full h-[100px] text-[17px] lg:mt-9 mt-[13px] py-[7px] px-[18px] rounded-[8px]"
+                                            {...register("message", { required: "Query is required" })}
+                                        ></textarea>
+                                    </div>
                                     {errors.message && <span className="text-red-500 text-sm">{errors.message.message}</span>}
                                 </div>
 
                                 {/* Buttons */}
-                                <div className="PopupBtns mt-5 flex items-center gap-10">
+                                <div className="PopupBtns lg:mt-5 mt-3 flex items-center gap-10">
                                     <button
                                         type="submit"
                                         className="bg-[#f3888c] text-[16px] px-5 py-1 text-white font-bold mt-4 border border-[#f3888c] transition-all duration-500 ease-linear hover:bg-white hover:border-[#f3888c] hover:text-red-500"

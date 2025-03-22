@@ -482,23 +482,6 @@ transform:scale(1.4);
 .managementTeam .slick-track {
   display:flex;
 }
-
-/* New home testimonial css */
-.HomeTestiMainSec .slick-slide{
-  padding:0 15px;
-}
-.TestiHomeProfile h2{
-  font-family:var(--AvenirLTStd-Medium);
-  line-height: normal;
-}
-.HomeTestiMainSec .slider-left-btn{
-  left:-4%;
-  top: 39%;
-}
-.HomeTestiMainSec .slider-right-btn{
-  right:-4%;
-  top: 39%;
-}
 /* start media */
 @media (max-width:1199px){
   .our-journey-tab-section{

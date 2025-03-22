@@ -94,7 +94,7 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
       <div className="container_">
         <h2 className="main-heading">{testimonialData?.heading}</h2>
         {testimonialData?.testimonials && testimonialData.testimonials.length > 1 ? (
-          <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
+          <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider HomeTestiMainSec">
 
             {testimonialData?.testimonials.map((item, index) => {
               return (
@@ -118,7 +118,7 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
                     </div>
                   )}
                   <div className="customer-profile-sec">
-                    <span><img src={item.image} alt="Profile 1" /></span>
+                    <span className='w-[50px] h-[50px] d-block rounded-[100%]'><img src={item.image} alt="Profile 1" className='rounded-[100%]' /></span>
                     <div>
                       <h6>{item.name}</h6>
                       <p>{item.designation}</p>
