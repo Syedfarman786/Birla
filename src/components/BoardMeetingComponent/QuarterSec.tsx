@@ -83,7 +83,7 @@ const QuarterSec = ({ quarterData }: IPropsQuarter) => {
                                                                 </>
                                                             ) : (
                                                                 <>
-                                                                    <FontAwesomeIcon icon={faFileAudio} className="text-[--red-color] text-3xl" />
+                                                                    <FontAwesomeIcon icon={faFileAudio} className="text-[--red-color] text-3xl py-1" />
                                                                     Download Audio
                                                                 </>
                                                             )}

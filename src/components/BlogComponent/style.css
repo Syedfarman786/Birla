@@ -10,9 +10,9 @@
     font-family: var(--AvenirLTStd-Light)
 }
 .home-building-sec .banner-slide-content {
-    width: 49% !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    /* width: 49% !important; */
+    flex-direction: column;
+    align-items: flex-start;
 }
 .home-building-sec .main-heading {
     margin-bottom: 4%;

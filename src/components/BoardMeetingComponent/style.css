@@ -29,7 +29,7 @@
     border:1px solid var(--red-color);
     color: var(--red-color);
     margin: auto;
-    padding: 10px 45px;
+    padding: 10px 22px;
     column-gap:14px;
     font-size: var(--font-21px);
     font-family: var(--Avenir-Regular);
@@ -91,5 +91,8 @@
     }
     .QuarterGridCard .main-btn{
         padding: 0px 15px;
+    }
+    .QuarterGridCard .click-btn{
+        padding: 7px 22px;
     }
 }

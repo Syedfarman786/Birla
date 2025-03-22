@@ -333,7 +333,7 @@ header {
   overflow-x: hidden;
 }
 .ham1 {
-  width: 26px;
+  width: 25px;
   height: 3px;
   background: var(--red-color);
   transition: all 0.5s ease-in-out;
@@ -354,7 +354,7 @@ header {
 }
 .ham3 {
   width: 26px;
-  margin-left: auto;
+  /* margin-left: auto; */
   height: 3px;
   background: var(--red-color);
   margin-top: 5px;
@@ -371,7 +371,7 @@ header {
   transform: rotate(45deg);
   top: 0;
   left: 6px;
-  margin-top: 9px;
+  margin-top: 1px;
 }
 .ham.open .ham2 {
   width: 0%;
@@ -382,7 +382,7 @@ header {
   transform: rotate(-45deg);
   top: 25px;
   left: 6px;
-  margin-top: -10px;
+  margin-top: -11px;
   width: 25px;
 }
 
@@ -955,7 +955,7 @@ footer h5 {
     width: 100%;
   }
   .for-mobile-footer ul a {
-    font-size: 11px;
+    font-size: 15px;
   }
   .fixes-label {
     padding: 18px 6px;
