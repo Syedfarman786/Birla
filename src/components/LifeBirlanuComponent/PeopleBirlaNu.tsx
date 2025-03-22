@@ -213,7 +213,13 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
     const itemsPerColumn = 3;
     const itemsMobilePerColumn = 2;
     const totalColumns = Math.ceil((lifePeople?.diversity.values.length || 0) / itemsPerColumn);
-    const totalColumnsMobile = Math.ceil((lifePeople?.diversity.values.length || 0) / itemsMobilePerColumn);
+    const totalItemsCulture = lifePeople?.culture?.values?.length || 0;
+    const totalItemsDiversity = lifePeople?.diversity?.values?.length || 0;
+
+    const totalColumnsMobileCulture = Math.ceil(totalItemsCulture / itemsMobilePerColumn);
+    const totalColumnsMobileDiversity = Math.ceil(totalItemsDiversity / itemsMobilePerColumn);
+
+    console.log(totalColumnsMobileDiversity, "totalColumnsMobileCulture");
 
     const status = parseInt(lifePeople?.status || "");
     if (!status) return null;
@@ -260,17 +266,15 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                         {isMobile ? (
                             <div className="container_">
                                 <Slider ref={sliderRef} {...settings}>
-                                    {Array.from({ length: totalColumnsMobile }).map((_, columnIndex) => (
+                                    {Array.from({ length: totalColumnsMobileCulture }).map((_, columnIndex) => (
                                         <div key={columnIndex}>
-                                            {lifePeople?.culture.values
+                                            {lifePeople?.culture?.values
                                                 .slice(columnIndex * itemsMobilePerColumn, (columnIndex + 1) * itemsMobilePerColumn)
                                                 .map((item, index) => (
-                                                    <div className="flex flex-col items-center justify-center mt-5 lg:mt-0" key={index}>
+                                                    <div className="flex flex-col items-center justify-center mt-5 lg:mt-0" key={`${columnIndex}-${index}`}>
                                                         <img src={item.image} className="w-[50px] h-[50px] object-contain" />
                                                         <p className="mt-3 text-lg text-center">{item.title}</p>
-                                                        <p className="mt-2 text-md text-center">
-                                                            {item.description}
-                                                        </p>
+                                                        <p className="mt-2 text-md text-center">{item.description}</p>
                                                     </div>
                                                 ))}
                                         </div>
@@ -410,17 +414,15 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                     <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 3 ? 'active' : ''}`} id="tab4">
                         {isMobile ? (
                             <Slider ref={sliderRef} {...settings}>
-                                {Array.from({ length: totalColumnsMobile }).map((_, columnIndex) => (
+                                {Array.from({ length: totalColumnsMobileDiversity }).map((_, columnIndex) => (
                                     <div key={columnIndex}>
-                                        {lifePeople?.diversity.values
+                                        {lifePeople?.diversity?.values
                                             .slice(columnIndex * itemsMobilePerColumn, (columnIndex + 1) * itemsMobilePerColumn)
                                             .map((item, index) => (
-                                                <div className="flex flex-col items-center justify-center" key={index}>
+                                                <div className="flex flex-col items-center justify-center" key={`${columnIndex}-${index}`}>
                                                     <img src={item.image} className="w-[50px] h-[50px] object-contain" />
                                                     <p className="mt-3 text-lg text-center">{item.title}</p>
-                                                    <p className="mt-2 text-md text-center">
-                                                        {item.description}
-                                                    </p>
+                                                    <p className="mt-2 text-md text-center">{item.description}</p>
                                                 </div>
                                             ))}
                                     </div>

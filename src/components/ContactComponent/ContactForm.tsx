@@ -90,17 +90,17 @@ import { ContactFormInfo } from '@/services/types/contactPageType';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-interface ContactUsResponse{
-    msg : string,
-    error : boolean,
-    status : number
+interface ContactUsResponse {
+    msg: string,
+    error: boolean,
+    status: number
 }
 
 interface IPropsContactForm {
-    contactForm ?: ContactFormInfo
+    contactForm?: ContactFormInfo
 }
 
-const ContactForm = ({contactForm} : IPropsContactForm) => {
+const ContactForm = ({ contactForm }: IPropsContactForm) => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
@@ -108,19 +108,19 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
     // console.log(contactForm, "---------contactForm");
 
     if (!contactForm?.status) return null;
-    
+
     const onSubmit = async (data: object) => {
         setLoading(true);
         setMessage(null);
 
         try {
             const response = await PageService.postPageContent<ContactUsResponse>(
-                "https://stg.codzio.com/hil/api/v1/page/contact/enquiry",
+                "contact/enquiry",
                 data
             );
             // console.log(response, "-----------response");
 
-            if(response.msg){
+            if (response.msg) {
                 setMessage(response.msg);
                 reset();
             }
@@ -154,7 +154,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                                         </svg> */}
                                         <img src='./img/name.png' />
                                     </label>
-                                    <input type="text" placeholder="Name" className="bg-transparent w-full" {...register("name", { required: true })} />
+                                    <input type="text" placeholder="Name" required className="bg-transparent w-full" {...register("name", { required: true })} />
                                 </div>
                                 {errors.name && <span className="text-red-500">This field is required</span>}
                                 <div className="flex items-center justify-center gap-4 border-[#717171] py-1 w-full ContactInput">
@@ -165,7 +165,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                                             </g>
                                         </svg>
                                     </label>
-                                    <input type="tel" placeholder="Phone" className="bg-transparent w-full" {...register("phone", { required: true })} />
+                                    <input type="tel" placeholder="Phone" required className="bg-transparent w-full" {...register("phone", { required: true })} />
                                 </div>
                                 {errors.phone && <span className="text-red-500">This field is required</span>}
                             </div>
@@ -178,7 +178,7 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                                             </g>
                                         </svg>
                                     </label>
-                                    <input type="email" placeholder="Email" className="bg-transparent w-full" {...register("email", { required: true })} />
+                                    <input type="email" placeholder="Email" required className="bg-transparent w-full" {...register("email", { required: true })} />
                                 </div>
                                 {errors.email && <span className="text-red-500">This field is required</span>}
 
@@ -194,11 +194,11 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                                         </svg> */}
                                         <img src='./img/enquiry.png' />
                                     </label>
-                                    <select className="w-full bg-transparent" {...register("enquiryType", { required: true })}>
-                                        <option value="">Enquiry Type</option>
-                                        <option value="1">Purchase</option>
-                                        <option value="2">Technical Solution</option>
-                                        <option value="3">Complaint</option>
+                                    <select className="w-full bg-transparent" required {...register("enquiryType", { required: true })}>
+                                        <option value="">Chose your query type</option>
+                                        <option>Purchase</option>
+                                        <option>Technical Solution</option>
+                                        <option>Complaint</option>
                                     </select>
                                 </div>
                                 {errors.enquiryType && <span className="text-red-500">This field is required</span>}
@@ -214,25 +214,31 @@ const ContactForm = ({contactForm} : IPropsContactForm) => {
                                     </svg> */}
                                     <img src='./img/query.png' />
                                 </label>
-                                <input type="text" placeholder="Your Query" className="bg-transparent w-full" {...register("message", { required: true })} />
+                                <input type="text" placeholder="Your Query" required className="bg-transparent w-full" {...register("message", { required: true })} />
                             </div>
                             {errors.message && <span className="text-red-500">This field is required</span>}
 
-
-                            <button type="submit" className="bg-[var(--red-color)] flex justify-center items-center lg:px-14 xs:w-full mt-10 py-2 font-extrabold font-20px text-white" disabled={loading}>
-                                {loading ? (
-                                    <span className="loader"></span>
-                                ) : (
-                                    "SUBMIT"
-                                )}
-                            </button>
+                            <div>
+                                <input
+                                    type="hidden"
+                                    value={"Contact"}
+                                    {...register("enquiry")}
+                                />
+                                <button type="submit" className="bg-[var(--red-color)] flex justify-center items-center lg:px-14 xs:w-full mt-10 py-2 font-extrabold font-20px text-white" disabled={loading}>
+                                    {loading ? (
+                                        <span className="loader"></span>
+                                    ) : (
+                                        "SUBMIT"
+                                    )}
+                                </button>
+                            </div>
                             {message && (
-                                <div className="flex items-center justify-center px-4 py-2 mt-4 text-sm bg-green-400  text-white" role="alert">
-                                <span className="sr-only">Info</span>
-                                <div>
-                                  <span className="font-medium">{message}</span>
+                                <div className="flex py-2 mt-4 text-sm text-white" role="alert">
+                                    <span className="sr-only">Info</span>
+                                    <div>
+                                        <span className="font-medium text-green-400 text-lg">{message}</span>
+                                    </div>
                                 </div>
-                              </div>
                             )}
                         </div>
                     </form>

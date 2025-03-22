@@ -1,5 +1,5 @@
 "use-client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -55,6 +55,20 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
     // console.log(category, "---------slug");
 
     // console.log(charminarData, "--------subCategoryData")
+
+    const [isMobile, setIsMobile] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const handleResize = () => setIsMobile(window.innerWidth <= 768);
+
+            setIsMobile(window.innerWidth <= 768);
+
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
+        }
+    }, []);
+
     const settings = {
         slidesToShow: 4,
         slidestoScroll: 1,
@@ -81,7 +95,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
             }
         ]
     }
-    
+
     if (!charminarData?.subcategories.length) {
         return;
     }
@@ -94,7 +108,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                     <h2 className="main-heading" style={{ textTransform: "unset" }}>Our offerings</h2>
                 </div>
                 <div id="solution-slider-mode-slider3">
-                    {charminarData?.subcategories && charminarData?.subcategories.length > 3 ? (
+                    {isMobile ? (
                         <Slider {...settings}>
                             {charminarData?.subcategories.map((item, index) => {
                                 // console.log(item, "-----------item")
@@ -113,23 +127,46 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                             })}
                         </Slider>
                     ) : (
-                        <div className="grid lg:grid-cols-4 xs:grid-cols-1 gap-5">
-                            {charminarData?.subcategories.map((item, index) => {
-                                // console.log(item, "-----------item")
-                                return (
-                                    // <Link href={`/${category}/${item.slug}`} passHref key={index}>
-                                    <div className="our-solution-card" key={index}>
-                                        <img src={item.thumbnail} />
-                                        <div>
-                                            <h3>{item.title}</h3>
-                                            <p className="line-clamp-4">{item.shortDescription}</p>
-                                            {/* <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link> */}
-                                        </div>
-                                    </div>
-                                    // </Link>
-                                )
-                            })}
-                        </div>
+                        <>
+
+                            {charminarData?.subcategories && charminarData?.subcategories.length > 3 ? (
+                                <Slider {...settings}>
+                                    {charminarData?.subcategories.map((item, index) => {
+                                        // console.log(item, "-----------item")
+                                        return (
+                                            // <Link href={`/${category}/${item.slug}`} passHref key={index}>
+                                            <div className="our-solution-card" key={index}>
+                                                <img src={item.thumbnail} />
+                                                <div>
+                                                    <h3>{item.title}</h3>
+                                                    <p className="line-clamp-4">{item.shortDescription}</p>
+                                                    {/* <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link> */}
+                                                </div>
+                                            </div>
+                                            // </Link>
+                                        )
+                                    })}
+                                </Slider>
+                            ) : (
+                                <div className="grid lg:grid-cols-4 xs:grid-cols-1 gap-5">
+                                    {charminarData?.subcategories.map((item, index) => {
+                                        // console.log(item, "-----------item")
+                                        return (
+                                            // <Link href={`/${category}/${item.slug}`} passHref key={index}>
+                                            <div className="our-solution-card" key={index}>
+                                                <img src={item.thumbnail} />
+                                                <div>
+                                                    <h3>{item.title}</h3>
+                                                    <p className="line-clamp-4">{item.shortDescription}</p>
+                                                    {/* <Link href={`/${category}/${item.slug}`} passHref className="main-btn">Enquire now</Link> */}
+                                                </div>
+                                            </div>
+                                            // </Link>
+                                        )
+                                    })}
+                                </div>
+                            )}
+                        </>
                     )}
                     {/* <Slider {...settings}>
                         {charminarData?.subcategories.map((item, index) => {

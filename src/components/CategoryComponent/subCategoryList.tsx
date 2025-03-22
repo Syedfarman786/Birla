@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css"
@@ -48,8 +48,21 @@ interface IPropsSubCategory {
 }
 
 const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
-    
-    console.log(productsData, "----------subcategory");
+
+    // console.log(productsData, "----------subcategory");
+
+    const [isMobile, setIsMobile] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const handleResize = () => setIsMobile(window.innerWidth <= 768);
+
+            setIsMobile(window.innerWidth <= 768);
+
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
+        }
+    }, []);
 
     const settings = {
         slidesToShow: 3,
@@ -91,9 +104,8 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                         <h2 className="main-heading">Our offerings</h2>
                         <div id="solution-slider-mode-slider3">
 
-                            {productsData?.products && productsData?.products.length > 3 ? (
+                            {isMobile ? (
                                 <Slider {...settings}>
-
                                     {productsData?.products.map((item, index) => {
                                         return (
 
@@ -109,20 +121,42 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                     })}
                                 </Slider>
                             ) : (
-                                <div className="grid grid-cols-3 xs:grid xs:grid-cols-1 gap-5">
-                                    {productsData?.products.map((item, index) => {
-                                        return (
-                                            <div className="our-solution-card" key={index}>
-                                                <img src={item.thumbnail} />
-                                                <div>
-                                                    <h3>{item.title}</h3>
-                                                    <p className="line-clamp-4">{item.shortDescription}</p>
-                                                    {/* <Link href="#" className="main-btn">Know more</Link> */}
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
+                                <>
+
+
+                                    {productsData?.products && productsData?.products.length > 3 ? (
+                                        <Slider {...settings}>
+                                            {productsData?.products.map((item, index) => {
+                                                return (
+
+                                                    <div className="our-solution-card" key={index}>
+                                                        <img src={item.thumbnail} />
+                                                        <div>
+                                                            <h3>{item.title}</h3>
+                                                            <p className="line-clamp-4">{item.shortDescription}</p>
+                                                            {/* <Link href="#" className="main-btn">Know more</Link> */}
+                                                        </div>
+                                                    </div>
+                                                )
+                                            })}
+                                        </Slider>
+                                    ) : (
+                                        <div className="grid grid-cols-3 xs:grid xs:grid-cols-1 gap-5">
+                                            {productsData?.products.map((item, index) => {
+                                                return (
+                                                    <div className="our-solution-card" key={index}>
+                                                        <img src={item.thumbnail} />
+                                                        <div>
+                                                            <h3>{item.title}</h3>
+                                                            <p className="line-clamp-4">{item.shortDescription}</p>
+                                                            {/* <Link href="#" className="main-btn">Know more</Link> */}
+                                                        </div>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                    )}
+                                </>
                             )}
 
                             {/* <Slider {...settings}>
@@ -188,7 +222,7 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                     </div>
                 </div>
             </section>
-           <PopupForm options={["General", "Support", "Sales", "Feedback"]} />
+            <PopupForm options={["General", "Support", "Sales", "Feedback"]} />
         </>
     );
 }

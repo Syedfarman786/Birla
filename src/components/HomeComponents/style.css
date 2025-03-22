@@ -237,7 +237,7 @@ background: #fff;
   border-right: 0;
 }
 .company-tab-heading a:first-child {
-  border-left: 0;
+  border-right: 1px solid black;
 }
 .company-tab-heading a.active {
   background: #a59186;
@@ -1078,7 +1078,13 @@ background: #fff;
     padding: 10% 0 !important;
   }
   .HomeMakeSec .company-tab-heading.for-mobile {
-    display: none!important;
+    /* display: none!important; */
+    width : 78%;
+    margin: 0 auto;
+  }
+  .HomeMakeSec .company-tab-heading a:first-child {
+    border-right: none;
+    border-bottom: 1px solid #a59186;
   }
   .HomeMakeSec .company-content-slides {
     border: none;

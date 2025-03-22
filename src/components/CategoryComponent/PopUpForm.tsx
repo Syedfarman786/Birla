@@ -169,7 +169,7 @@ const PopupForm = ({ options }: any) => {
                             <form onSubmit={handleSubmit(onSubmit)}>
                                 <div className="PopupInnerField grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-5 gap-x-10">
                                     <div className='grid grid-cols-1'>
-                                        <input type="text" placeholder="Name" {...register('name', { required: 'Name is required' })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                        <input type="text" placeholder="Name" {...register('name')} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
                                         {errors.name && <span className="text-red-500">{errors.name.message as string}</span>}
                                     </div>
                                     <div className='grid grid-cols-1'>
@@ -177,12 +177,12 @@ const PopupForm = ({ options }: any) => {
                                         {errors.phone && <span className="text-red-500">{errors.phone.message as string}</span>}
                                     </div>
                                     <div className='grid grid-cols-1'>
-                                        <input type="text" placeholder="Email" {...register('email', { required: 'Email is required', pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                        <input type="text" placeholder="Email" {...register('email', { pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
                                         {errors.email && <span className="text-red-500">{errors.email.message as string}</span>}
                                     </div>
                                     <div className='grid grid-cols-1'>
-                                        <select {...register('enquiryType', { required: 'Enquiry type is required' })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]">
-                                            <option value="" disabled>Enquiry type</option>
+                                        <select {...register('enquiryType', { required: 'Enquiry type is required' })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" defaultValue={""}>
+                                            <option value="" disabled>Choose your query type</option>
                                             {options.map((option: any, index: number) => (
                                                 <option key={index} value={option}>{option}</option>
                                             ))}
@@ -191,11 +191,16 @@ const PopupForm = ({ options }: any) => {
                                     </div>
                                 </div>
 
-                                <textarea placeholder="Your query" {...register('message', { required: 'Message is required' })} className="bg-[#f9f9f9] text-[#999999] resize-none w-full h-[100px] text-[17px] lg:mt-9 mt-6 py-[7px] px-[18px] rounded-[8px]" />
-                                {errors.message && <span className="text-red-500">{errors.message.message as string}</span>}
+                                {/* <textarea placeholder="Your query" {...register('message', { required: 'Message is required' })} className="bg-[#f9f9f9] text-[#999999] resize-none w-full h-[100px] text-[17px] lg:mt-9 mt-6 py-[7px] px-[18px] rounded-[8px]" />
+                                {errors.message && <span className="text-red-500">{errors.message.message as string}</span>} */}
 
                                 {/* Buttons */}
                                 <div className="PopupBtns mt-5 flex items-center gap-10">
+                                    <input
+                                        type="hidden"
+                                        value={"Popup"}
+                                        {...register("enquiry")}
+                                    />
                                     <button type="submit" className="bg-[#f3888c] text-[16px] px-5 py-1 text-white font-bold border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" disabled={loading}>{loading ? 'Submitting...' : 'Submit'}</button>
                                     <button type="button" className="px-5 py-1 text-[#000] border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" onClick={closePopup}>Cancel</button>
                                 </div>

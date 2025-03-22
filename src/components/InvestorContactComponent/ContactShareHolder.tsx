@@ -14,7 +14,7 @@ const ContactShareHolder = ({ shareHolderData }: IPropsShareHolder) => {
         <section>
             <div className="container_">
                 <div className="lg:my-[4%] flex mx-auto justify-center">
-                    <h2 className="text-center text-[28px] w-[50%]">
+                    <h2 className="text-center text-[28px] w-[50%] xs:w-[100%]">
                         {shareHolderData?.heading}
                     </h2>
                 </div>

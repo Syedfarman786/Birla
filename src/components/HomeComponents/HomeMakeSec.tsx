@@ -6,6 +6,9 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { useInView } from "react-intersection-observer";
 import { About } from "@/services/types/homePageTypes";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
 
 interface IPropsHomeMake {
     homeMakeData?: About
@@ -147,24 +150,22 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                             <Link key={index} href={"javascript:void(0)"} className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)}>{item.name}</Link>
                         )
                     })}
-                    {/* <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>Innovation</Link>
-                    <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)}>Sustainability</Link>
-                    <Link href="javascript:void(0)" className={`${activeTab == 2 ? 'active' : ''}`} onClick={() => setActivetab(2)}>People@BirlaNu</Link> */}
                 </div>
                 <div className="company-tab-heading for-mobile">
                     <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                        {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
+                        {homeMakeData?.sections[activeTab]?.name}
+                        <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                     </Link>
                     {isDropdownOpen && (
-                        <div className="tab-heading-slides">
+                        <div className="tab-heading-slides bg-white">
                             <div className="tab-heading-slides-inner">
-                                {tabs.map((tab, originalIndex) =>
-                                    tab.id !== selectedTab.id && (
-                                        <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
-                                            {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
+                                {homeMakeData?.sections.map((item, index) => (
+                                    index !== activeTab && (
+                                        <Link key={index} href="javascript:void(0)" className="grid" onClick={() => handleTabSelect(tabs, index)}>
+                                            {item.name}
                                         </Link>
                                     )
-                                )}
+                                ))}
                             </div>
                         </div>
                     )}
@@ -286,14 +287,9 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                                     <div className="web-content-sec">
                                         <h3 className="for-mobile">{tab.name}</h3>
                                         <div className="webImg">
-                                            <Slider {...settings}>
-                                                <img src={tab.image} alt={tab.name} />
-                                                <img src={tab.image} alt={tab.name} />
-                                                <img src={tab.image} alt={tab.name} />
-                                            </Slider>
+                                            <img src={tab.image} alt={tab.name} />
                                         </div>
                                         <div className="webContent">
-                                            {/* <p>{tab.description}</p> */}
                                             <p dangerouslySetInnerHTML={{ __html: tab.description }} />
                                             {/* <h6>Recent Developments</h6>
                                             <div className="seventeen-sec">
@@ -303,20 +299,6 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                                         </div>
                                     </div>
                                 ) : (
-                                    // <div className="web-content-sec">
-                                    //     <div className="webContent">
-                                    //         {/* <p>{tab.description}</p> */}
-                                    //         <div className="webContentSub" dangerouslySetInnerHTML={{ __html: tab.description }} />
-                                    //         {/* <h6>Recent Developments</h6>
-                                    //         <div className="seventeen-sec">
-                                    //             <h2>17 <span>Patents Granted</span></h2>
-                                    //             <h2>8 <span>PCT Application Granted</span></h2>
-                                    //         </div> */}
-                                    //     </div>
-                                    //     <div className="webImg">
-                                    //         <img src={tab.image} alt={tab.name} className="h-full object-cover" />
-                                    //     </div>
-                                    // </div>
                                     <div className="web-content-sec items-center gap-6">
                                         <div className="webContent flex-1">
                                             <div className="webContentSub" dangerouslySetInnerHTML={{ __html: tab.description }} />

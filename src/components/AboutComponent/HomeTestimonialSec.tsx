@@ -84,7 +84,7 @@ const HomeCustomerSection = () => {
     <section className="HomeTestiMainSec container_">
         <h3 className="main-heading mb-8" style={{textTransform:'uppercase'}}>TestimonialS</h3>
         <div className="HomeTestiMainSecInner mb-12">
-          <Slider {...settings}>
+          <Slider {...settings} className="HomeTestiMainSec">
             <div className='TestiCardsMain'>
               <div className="TestiCards bg-[#ece9e4] py-4 px-6">
                 <img src="img/left-quote.png" className='w-[38px] mb-4' alt="" />

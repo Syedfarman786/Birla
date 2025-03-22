@@ -24,7 +24,7 @@ interface IPropsGovernance {
 
 const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
     const [activeTab, setActivetab] = useState(0);
-    const [selectedTab, setSelectedTab] = useState(tabs[0]);
+    // const [selectedTab, setSelectedTab] = useState(tabs[0]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const mainSliderRef = useRef<Slider>(null);
@@ -47,7 +47,7 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
     };
 
     const handleTabSelect = (tab: any, index: any) => {
-        setSelectedTab(tab);
+        // setSelectedTab(tab);
         setIsDropdownOpen(false);
         setActivetab(index);
         console.log(index);
@@ -124,10 +124,14 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                         })}
                     </div>
                     <div className="company-tab-heading for-mobile">
-                        <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
+                        {/* <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                             {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
+                        </Link> */}
+                        <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
+                            {governanceData?.category[activeTab]?.title}
+                            <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                         </Link>
-                        {isDropdownOpen && (
+                        {/* {isDropdownOpen && (
                             <div className="tab-heading-slides">
                                 <div className="tab-heading-slides-inner">
                                     {tabs.map((tab, originalIndex) =>
@@ -137,6 +141,20 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
                                             </Link>
                                         )
                                     )}
+                                </div>
+                            </div>
+                        )} */}
+
+                        {isDropdownOpen && (
+                            <div className="tab-heading-slides">
+                                <div className="tab-heading-slides-inner">
+                                    {governanceData?.category.map((item, index) => (
+                                        index !== activeTab && (
+                                            <Link key={index} href="javascript:void(0)" onClick={() => handleTabSelect(tabs,index)}>
+                                                {item.title}
+                                            </Link>
+                                        )
+                                    ))}
                                 </div>
                             </div>
                         )}

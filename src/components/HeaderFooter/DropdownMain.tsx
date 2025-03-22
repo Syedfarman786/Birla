@@ -16,11 +16,11 @@ interface DropdownMainProps {
 const DropdownMain = ({ subCategory, subCategoryToggle }: DropdownMainProps) => {
   const router = useRouter();
   const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
-  console.log(subCategory, "-----------------subCategory")
+  // console.log(subCategory, "-----------------subCategory")
   return (
     <div className="dropdown-main-inner dekstop-dropdown-icon">
       {subCategory.map((item: SubHeader, index: number) => {
-        console.log(item.link, "---------------item links");
+        // console.log(item.link, "---------------item links");
         return (
           <Link
             href={

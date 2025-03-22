@@ -170,7 +170,7 @@
   
   /*advantage sec*/
   .advantage-sec .state-sec-inner {
-    gap: 10%;
+    gap: 30% 10%;
     width: auto;
   }
   .advantage-sec .state-sec-inner > div {
@@ -340,7 +340,7 @@
   
   /* key section of the category page*/
   .mobile-key-slides {
-    display: grid !important;
+    /* display: grid !important; */
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
@@ -675,8 +675,8 @@
     display:block;
   }
   .mobile-key-slides {
-    display: grid!important;
-    grid-template-columns: 1fr 1fr;
+    /* display: grid!important; */
+    /* grid-template-columns: 1fr 1fr; */
     gap: 20px
   }
   .charminar-content-sec p {

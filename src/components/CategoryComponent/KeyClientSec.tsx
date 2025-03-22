@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -45,6 +45,19 @@ interface IPropsClient {
 const KeyClientsec = ({ clientData }: IPropsClient) => {
 
     // console.log(clientData, "-----clientData");
+
+    const [isMobile, setIsMobile] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const handleResize = () => setIsMobile(window.innerWidth <= 768);
+
+            setIsMobile(window.innerWidth <= 768);
+
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
+        }
+    }, []);
 
     const settings = {
         slidesToShow: 5,
@@ -106,7 +119,7 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
                     </div>
                     <div id="solution-slider-mode-slider6">
                         <div className="mobile-key-slider">
-                            {clientData?.clients && clientData.clients.length > 5 ? (
+                            {/* {clientData?.clients && clientData.clients.length > 5 ? ( */}
                                 <Slider {...settings}>
                                     {clientData?.clients.map((item, index) => {
                                         return (
@@ -116,8 +129,8 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
                                         )
                                     })}
                                 </Slider>
-                            ) : (
-                                <div className="grid grid-cols-4">
+                            {/* ) : ( */}
+                                {/* <div className="grid grid-cols-4">
                                     {clientData?.clients.map((item, index) => {
                                         return (
                                             <div className="mobile-key-slides" key={index}>
@@ -125,8 +138,8 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
                                             </div>
                                         )
                                     })}
-                                </div>
-                            )}
+                                </div> */}
+                            {/* )} */}
                             {/* <Slider {...settings}>
                                 {clientData?.clients.map((item, index) => {
                                     return (
@@ -135,7 +148,7 @@ const KeyClientsec = ({ clientData }: IPropsClient) => {
                                         </div>
                                     )
                                 })} */}
-                                {/* <div className="mobile-key-slides">
+                            {/* <div className="mobile-key-slides">
                                     <img src="img/key-client-img.png" />
                                     <img src="img/key-client-img.png" />
                                     <img src="img/key-client-img.png" />
