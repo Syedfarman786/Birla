@@ -235,6 +235,14 @@
       .AboutUsPageMainProfileSec .newsroom-right-mobile-prev-icon {
         right: -42px !important;
       }
+      .BoardOfDirectorSec-inner{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap : 20px;
+      }
+      .committeProfile {
+        width: 100%;
+      }
   }
   @media (max-width: 600px) {
     .company-sec-for-mobile .company-content-slides {
@@ -253,5 +261,14 @@
       }
       .componay-profile-sec .red-profile-sec {
         left: 28%;
+      }
+      .BoardOfDirectorSec-inner{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap : 20px;
+      }
+      .committeProfile {
+        width: 70%;
+        margin : 0 auto
       }
   }

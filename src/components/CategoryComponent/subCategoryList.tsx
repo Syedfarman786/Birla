@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css"
 import { CategoryProducs, CategorySubCategories, Data } from "@/services/types/categoryPageType";
 import Link from "next/link";
+import PopUp from "../HomeComponents/PopUp";
+import PopupForm from "./PopUpForm";
 
 function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
@@ -46,7 +48,7 @@ interface IPropsSubCategory {
 }
 
 const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
-
+    
     console.log(productsData, "----------subcategory");
 
     const settings = {
@@ -183,12 +185,10 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                 </div> */}
                             {/* </Slider> */}
                         </div>
-                        <div className="border border-[--red-color] mx-auto justify-center text-[--red-color] flex py-4 px-20 w-[20%] hover:bg-[--red-color] hover:text-white transition-all duration-300">
-                            <Link href="#" className="text-inherit">Know More</Link>
-                        </div>
                     </div>
                 </div>
             </section>
+           <PopupForm options={["General", "Support", "Sales", "Feedback"]} />
         </>
     );
 }

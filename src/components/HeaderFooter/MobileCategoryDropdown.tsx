@@ -10,10 +10,13 @@ interface IPropsSubCategory {
     mobileSubCategoryToggle: (category: SubHeader) => void;
     toggleHeader: () => void;
     setShowMobileCategory: (item: boolean) => void;
-    showMobileCategory: boolean
+    showMobileCategory: boolean;
+    title ?: string
 }
 
-const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHeader, setShowMobileCategory, showMobileCategory }: IPropsSubCategory) => {
+const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHeader, setShowMobileCategory, showMobileCategory, title }: IPropsSubCategory) => {
+
+    // console.log(subCategory, showMobileCategory, "---------subCategory");
 
     const router = useRouter();
     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
@@ -24,7 +27,7 @@ const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHe
             <div className="container_">
                 <div className="flex gap-4 items-center pt-4" onClick={() => setShowMobileCategory(!showMobileCategory)}>
                     <FontAwesomeIcon icon={faArrowLeft} color="var(--red-color)" />
-                    <h6 className="text-[--red-color]">Products</h6>
+                    <h6 className="text-[--red-color]">{title}</h6>
                 </div>
                 <div className="grid grid-cols-2 gap-x-8 gap-y-5 mt-8">
                     {subCategory?.map((item) => {

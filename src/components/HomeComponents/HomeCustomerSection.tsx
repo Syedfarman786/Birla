@@ -111,7 +111,7 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
                   ) : (
                     <div className="TestiCards bg-[#ece9e4] py-4 px-6">
                       <img src="img/left-quote.png" className='w-[38px] mb-4' alt="" />
-                      <p className="text-[#343434]">
+                      <p className="text-[#343434] min-h-[200px]">
                         {item.video}
                       </p>
                       <img src="img/right-quote.png" className='w-[47px] mt-8 ml-auto' alt="" />
