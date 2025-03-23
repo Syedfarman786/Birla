@@ -693,9 +693,6 @@ transform:scale(1.4);
 .state-sec-inner {
   column-gap: 6%;
 }
-.home-banner-main {
-  height: 425px;
-}
 .home-banner-slide > img {
   object-position: 73% 100%;
 }

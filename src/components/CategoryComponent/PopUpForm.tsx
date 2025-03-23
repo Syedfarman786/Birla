@@ -222,7 +222,7 @@ const PopupForm = ({ options }: any) => {
                 </div>
             )}
 
-            <div className="border border-[--red-color] mx-auto justify-center text-[--red-color] flex py-4 px-20 w-[20%] xs:w-[60%] hover:bg-[--red-color] hover:text-white transition-all duration-300">
+            <div className="border border-[--red-color] mx-auto justify-center text-[--red-color] flex py-4 lg:px-20 px-5 w-[20%] xs:w-[60%] hover:bg-[--red-color] hover:text-white transition-all duration-300">
                 <Link href="#" className="text-inherit" onClick={openPopup}>Know More</Link>
             </div>
         </div>

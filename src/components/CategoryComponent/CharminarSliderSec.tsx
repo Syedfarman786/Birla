@@ -101,7 +101,7 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                                 return (
                                     // <Link href={`/${category}/${item.slug}`} passHref key={index}>
                                     <div className="our-solution-card" key={index}>
-                                        <img src={item.thumbnail} />
+                                        <img src={item.thumbnail} className="w-full" />
                                         <div>
                                             <h3>{item.title}</h3>
                                             <p className="line-clamp-4">{item.shortDescription}</p>
@@ -113,13 +113,13 @@ const CharminarSliderSec = ({ charminarData }: IPropsCharminarData) => {
                             })}
                         </Slider>
                     ) : (
-                        <div className="grid lg:grid-cols-4 xs:grid-cols-1 gap-5">
+                        <div className="grid lg:grid-cols-3 xs:grid-cols-1 gap-5">
                             {charminarData?.subcategories.map((item, index) => {
                                 // console.log(item, "-----------item")
                                 return (
                                     // <Link href={`/${category}/${item.slug}`} passHref key={index}>
                                     <div className="our-solution-card" key={index}>
-                                        <img src={item.thumbnail} />
+                                        <img src={item.thumbnail} className="w-full" />
                                         <div>
                                             <h3>{item.title}</h3>
                                             <p className="line-clamp-4">{item.shortDescription}</p>

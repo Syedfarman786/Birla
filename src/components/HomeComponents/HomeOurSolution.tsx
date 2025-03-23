@@ -109,7 +109,7 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
                         ? 'adjacent-slide move-left'
                         : index === (activeSlide - 1 + homeProductsData.length) % homeProductsData.length
                           ? 'adjacent-slide move-right'
-                          : 'slide'
+                          : 'slides'
                     }`}
                 >
                   <img src={product.thumbnail} alt={product.title} />

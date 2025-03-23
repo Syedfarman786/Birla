@@ -64,7 +64,7 @@ const QuarterSec = ({ quarterData }: IPropsQuarter) => {
                                         {item.pdfs.map((item, index) => {
                                             return (
                                                 <div className="QuarterGridCard" key={index}>
-                                                    <h6 className="text-[25px] min-h-[50px] text-center mb-3">{item.title}</h6>
+                                                    <h6 className="text-[25px] sm:min-h-[auto] min-h-[70px] text-center mb-3">{item.title}</h6>
                                                     {item.externalLink ? (
                                                         <Link href={item.externalLink} target="_blank" className="click-btn">
                                                             <FontAwesomeIcon icon={faExternalLinkAlt} className="text-[--red-color] text-xl" />

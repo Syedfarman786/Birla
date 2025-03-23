@@ -593,7 +593,7 @@ svg.rotate {
       height: 275px!important;
   }
   .home-banner-main {
-    height: 275px!important;
+    /* height: 275px!important; */
   }
   .home-banner-main p br{
     display:none;

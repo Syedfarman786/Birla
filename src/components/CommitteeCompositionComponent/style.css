@@ -134,6 +134,15 @@
   .company-content-slides-main.active {
     display: block;
   }
+
+/* start media */
+
+@media (max-width:1199px){
+  .CommitteProfileContent{
+    min-height:142px;
+  }
+}
+
   @media (max-width: 991px){
     .company-tab-heading {
         row-gap: 12px;
@@ -147,6 +156,9 @@
   }
 
   @media (max-width: 767.99px) {
+    .CommitteProfileContent{
+      min-height:auto;
+    }
     .company-content-slides-main.LeaderShip .newsroom-left-mobile-prev-icon {
       left: -42px;
     }
