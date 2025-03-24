@@ -221,7 +221,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                         <div className="company-content-slides" key={activeTab}>
                             <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                                 {newsroomNewsData && newsroomNewsData.data.length > 0 ? (
-                                    <div className="grid !gap-10 md:grid-cols-2 lg:grid-cols-3">
+                                    <div className="grid !gap-10 md:grid-cols-2 xs:grid-cols-1 lg:grid-cols-3">
                                         {newsroomNewsData?.data.map((item, index) => {
                                             const dateString = item.created_at;
                                             const date = new Date(dateString);
