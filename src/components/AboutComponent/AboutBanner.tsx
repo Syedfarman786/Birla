@@ -21,12 +21,12 @@ const AboutBanner = ({heading,description,desktopImg,mobileImg,status} : IPropsL
           <img
             src={desktopImg}
             alt="Banner"
-            className="about-us-desktop-banner"
+            className="about-us-desktop-banner xs:hidden"
           />
           <img
             src={mobileImg}
             alt="Banner"
-            className="about-us-mobile-banner"
+            className="about-us-mobile-banner xs:block xs:h-full xs:w-full md:hidden lg:hidden"
           />
           <div className="banner-slide-content">
             <h1 className="w-full text-center">{heading}</h1>

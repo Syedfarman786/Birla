@@ -28,9 +28,9 @@ header.sticky {
   background: #fff;
   box-shadow: 0 2px 5px 1px rgba(64, 60, 67, 0.16);
 }
-.about-us-mobile-banner {
+/* .about-us-mobile-banner {
   display: none;
-}
+} */
 .show-dekstop-dropdown-main .dropdown-main {
   display: none;
 }
