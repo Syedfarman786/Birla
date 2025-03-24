@@ -81,13 +81,10 @@
 
 
 import type { Metadata } from "next";
-import Header from "@/components/HeaderFooter/Header";
-import Footer from "@/components/HeaderFooter/Footer";
 import "./globals.css";
 import "../components/HeaderFooter/HeaderFooterCss.css";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { Settings } from "@/services/types/settingsType";
-import PopUp from "@/components/HomeComponents/PopUp";
 import Script from "next/script";
 import ClientLayout from "./ClientLayout";
 
