@@ -24,7 +24,7 @@ const BlogPage = () => {
 
     const getBlogPageData = async (page: number) => {
         const data = await PageService.getPageContent<BlogPageData>(`/blog?page=${page}`);
-        console.log(data, "-------------data");
+        // console.log(data, "-------------data");
         if (data?.data?.length) {
             console.log("good");
             setBlogData((prevData) => ({

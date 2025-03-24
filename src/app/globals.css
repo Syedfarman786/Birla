@@ -568,10 +568,10 @@ svg.rotate {
   .home-banner-slide{
     height: 100%;
   }
-  .home-banner-slide img{
+  /* .home-banner-slide img{
     height: 100%;
     width: 100%;
-  }
+  } */
 
 }
 @media (max-width: 767.99px) {

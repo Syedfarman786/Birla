@@ -25,7 +25,7 @@ const BlogDetailsPage = () => {
 
     const getBlogDetailData = async () => {
         const response = await PageService.getPageContent<BlogDetailResponse>(`/blog/${blogDetailSlug}`);
-        console.log(response, "----------response   ")
+        // console.log(response, "----------response")
         setBlogDetailData(response);
     }
 

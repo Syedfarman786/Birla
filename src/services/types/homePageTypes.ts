@@ -4,6 +4,7 @@ export interface Banner {
     buttonName : string,
     buttonUrl : string,
     bannerImage : string
+    mobileBannerImage : string
 }
 
 export interface Features {

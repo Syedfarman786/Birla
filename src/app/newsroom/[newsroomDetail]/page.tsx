@@ -12,7 +12,7 @@ const NewsroomDetailPage = () => {
     const params = useParams();
     const router = useRouter();
     const newsroomDetail = params?.newsroomDetail as string;
-    console.log(newsroomDetail, "--------params")
+    // console.log(newsroomDetail, "--------params")
 
     const [newsroomDetailData, setNewsroomDetailData] = useState<NewsroomDetailNews | null>(null)
 
@@ -20,7 +20,7 @@ const NewsroomDetailPage = () => {
         try {
 
             const response = await PageService.getPageContent<NewsroomDetailNews>(`/newsroom/news/${newsroomDetail}`)
-            console.log(response, "-------response");
+            // console.log(response, "-------response");
             setNewsroomDetailData(response)
 
             if (response.status == 400) {

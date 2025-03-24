@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Slider from "react-slick"; // Import react-slick
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -12,6 +12,19 @@ interface IPropsHomeBanner {
 
 const HomeBanner = ({ homeBannerData }: IPropsHomeBanner) => {
   const sliderRef = useRef<Slider>(null);
+
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const handleResize = () => setIsMobile(window.innerWidth <= 768);
+
+      setIsMobile(window.innerWidth <= 768);
+
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }
+  }, [])
 
   const settings = {
     // autoplay: true,
@@ -26,7 +39,11 @@ const HomeBanner = ({ homeBannerData }: IPropsHomeBanner) => {
         {homeBannerData?.map((item, index) => {
           return (
             <div className="home-banner-slide" key={index}>
-              <img src={item.bannerImage} alt="" />
+              {isMobile ? (
+                <img src={item.mobileBannerImage} alt="" />
+              ) : (
+                <img src={item.bannerImage} alt="" />
+              )}
               <div className="banner-slide-content container_">
                 <p className="!text-3xl">{item?.title}</p>
                 <h1 className="text-left">{item?.description}</h1>

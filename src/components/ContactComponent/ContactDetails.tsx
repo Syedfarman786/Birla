@@ -13,7 +13,7 @@ const ContactDetails = ({contactDetails} : IPropsContactDetails) => {
     return (
         <section className="ContactSocialSec">
             <div className="container_">
-                <div className="flex justify-between ContactDetail">
+                <div className="grid grid-cols-3 justify-between ContactDetail">
                     <div>   
                         <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>Phone</h5>
                         <p className="text-[24px] text-center choco-color">+91 {contactDetails?.phone}</p>
@@ -26,10 +26,10 @@ const ContactDetails = ({contactDetails} : IPropsContactDetails) => {
                         <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>Email</h5>
                         <p className="text-[24px] text-center choco-color">{contactDetails?.email}</p>
                     </div>
-                    <div>
+                    {/* <div>
                         <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>CIN No</h5>
                         <p className="text-[24px] text-center choco-color">{contactDetails?.cinNo}</p>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </section>

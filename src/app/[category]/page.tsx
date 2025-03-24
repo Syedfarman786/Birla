@@ -37,7 +37,7 @@ const solutionPage = () => {
       if (!response) {
         router.push("/not-found"); // Use Next.js's notFound instead of router.push
       }
-      console.log(response, "--------response");
+      // console.log(response, "--------response");
       setCategoryData(response)
     }catch (error){
       console.log("Error : ", error);

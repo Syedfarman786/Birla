@@ -16,7 +16,7 @@ const LifeAtBirlaNu = () => {
 
     const getLifeAtBirlaNuData = async() => {
         const response = await PageService.getPageContent<LifeBirlaNu>("/life");
-        console.log(response, "-----------response");
+        // console.log(response, "-----------response");
         setLifeBirlNuData(response);
     }
 

@@ -1045,6 +1045,9 @@ background: #fff;
   .home-banner-main p br {
     display: none;
   }
+  .home-banner-main {
+    height: 60vh;
+  }
   #csr-sec .banner-slide-content p{
     width: 100%;
   }

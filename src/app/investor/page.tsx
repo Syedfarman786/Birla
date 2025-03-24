@@ -18,7 +18,7 @@ const InvestorPage = () => {
     
     const getInvestorData = async() => {
         const response = await PageService.getPageContent<InvestorPageData>("/investor")
-        console.log(response, "------response");
+        // console.log(response, "------response");
         setInvestorData(response)
     }
 

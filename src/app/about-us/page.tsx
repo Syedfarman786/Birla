@@ -17,7 +17,7 @@ const AboutUsPage = () => {
   const getAboutData = async() =>{
     try{
       const data = await PageService.getPageContent<AboutPageData>("about-us");
-      console.log(data ,"-----------data");
+      // console.log(data ,"-----------data");
       setAboutData(data);
     } catch(error){
       console.log("Error :", error);

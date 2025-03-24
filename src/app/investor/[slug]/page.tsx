@@ -28,7 +28,7 @@ const InvestorSubSection = () => {
     const getBoardMeetingData = async () => {
         try {
             const response = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor>(`/investor/${slug}`);
-            console.log(response, "------------response");
+            // console.log(response, "------------response");
             setInvestorSubData(response);
 
             if (response.status === 400) {

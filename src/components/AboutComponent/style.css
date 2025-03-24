@@ -625,6 +625,8 @@ transform:scale(1.4);
 }
 .about-us-mobile-banner{
   display:block;
+  height: 100%;
+  width: 100%;
 }
 .AboutUsPageMainProfileSec .slider-right-btn {
   right:-17%!important;

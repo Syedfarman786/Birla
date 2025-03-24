@@ -32,7 +32,7 @@ const NewsroomPage = () => {
     const getNewsroomNews = async (page: number) => {
         // console.log(page, "------------page")
         const response = await PageService.getPageContent<NewsroomNews>(`newsroom/news?page=${page}`);
-        console.log(response, "--------getNewsroomNews");
+        // console.log(response, "--------getNewsroomNews");
         setNewsroomNewsData(response)
     }
 

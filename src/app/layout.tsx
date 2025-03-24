@@ -81,7 +81,6 @@
 
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import Header from "@/components/HeaderFooter/Header";
 import Footer from "@/components/HeaderFooter/Footer";
 import "./globals.css";
@@ -90,6 +89,7 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import { Settings } from "@/services/types/settingsType";
 import PopUp from "@/components/HomeComponents/PopUp";
 import Script from "next/script";
+import ClientLayout from "./ClientLayout";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
@@ -115,14 +115,14 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  let settingsData: Settings | null = null;
+  // let settingsData: Settings | null = null;
 
-  try {
-    const response = await PageService.getPageContent<Settings>("/setting");
-    settingsData = response;
-  } catch (error) {
-    console.error("Error fetching settings:", error);
-  }
+  // try {
+  //   const response = await PageService.getPageContent<Settings>("/setting");
+  //   settingsData = response;
+  // } catch (error) {
+  //   console.error("Error fetching settings:", error);
+  // }
 
   return (
     <html lang="en">
@@ -151,11 +151,11 @@ export default async function RootLayout({
           </iframe>
         </noscript>
 
-        <Header
+        {/* <Header
           websiteLogo={settingsData?.data?.websiteLogo}
           websiteLogo2={settingsData?.data?.websiteLogo2}
           header={settingsData?.data?.header}
-        />
+        /> */}
 
         {/* <Link 
           href={settingsData?.data?.reachUsButtonLink || "#"} 
@@ -164,11 +164,12 @@ export default async function RootLayout({
           {settingsData?.data?.reachUsButtonName}
         </Link> */}
 
-        <PopUp settingsData={settingsData} />
+        {/* <PopUp settingsData={settingsData} /> */}
+        <ClientLayout>
+          {children}
+        </ClientLayout>
 
-        {children}
-
-        <Footer
+        {/* <Footer
           footer1={settingsData?.data?.footer1}
           footer3={settingsData?.data?.footer3}
           footerLogo={settingsData?.data?.footerLogo}
@@ -179,7 +180,7 @@ export default async function RootLayout({
           mailAddress={settingsData?.data?.mailAddress}
           mobileNumber={settingsData?.data?.mobileNumber}
           tollFreeNumber={settingsData?.data?.tollFreeNumber}
-        />
+        /> */}
       </body>
     </html>
   );

@@ -15,7 +15,7 @@ const SubCategory = () => {
   const params = useParams()
   const router = useRouter()
   const subCategory = params["sub-category"] as string;
-  console.log(subCategory, "---------slug");
+  // console.log(subCategory, "---------slug");
   const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
   if (subCategory === "not-found") {
@@ -32,7 +32,7 @@ const SubCategory = () => {
     try{
 
       const response = await PageService.getPageContent<SubCategoryResponse>(`/subcategory/${subCategory}`)
-      console.log(response, "------------response");
+      // console.log(response, "------------response");
       if(!response){
         router.push("/not-found")
       }

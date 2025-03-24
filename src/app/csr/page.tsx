@@ -17,7 +17,7 @@ const CsrPage = () => {
 
     const getCSRData = async() => {
         const response = await PageService.getPageContent<CSRPageData>("/csr");
-        console.log(response, "----------response");
+        // console.log(response, "----------response");
         setCSRData(response);
     }
 

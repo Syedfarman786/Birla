@@ -17,7 +17,7 @@ const ContactUsPage = () => {
 
     const getContactData = async() => {
         const response = await PageService.getPageContent<ContactUsPageData>("/contact-us");
-        console.log(response, "----------contact")
+        // console.log(response, "----------contact")
         setContactPageData(response);
     }
 

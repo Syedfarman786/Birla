@@ -21,7 +21,7 @@ const CommitteInvestorDetailPage = () => {
 
     const getInvestorDetailData = async() => {
         const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${committee}/${subCommittee}`)
-        console.log(response, "-------response");
+        // console.log(response, "-------response");
         setSubCommitteeData(response)
 
         if (response.status == 400) {

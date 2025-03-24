@@ -24,7 +24,7 @@ const HomePage = () => {
   const homeData = async() => {
     try {
       const responseData = await PageService.getPageContent<HomePageData>("/home");
-      console.log(responseData, "---------responseData");
+      // console.log(responseData, "---------responseData");
       setHomePageData(responseData); 
     }catch (error){
       console.log("Error fetching page data:", error);
