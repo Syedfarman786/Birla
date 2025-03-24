@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Slider from "react-slick"; // Import react-slick
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -14,6 +14,19 @@ interface IPropsNewsroom {
 const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
   // Create a ref for the slider
   const sliderRef = useRef<Slider>(null);
+
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const handleResize = () => setIsMobile(window.innerWidth <= 768);
+
+      setIsMobile(window.innerWidth <= 768);
+
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }
+  }, []);
 
   // console.log(homeNewsroomData, "---------HomeNewsroomData");
   // Slider settings
@@ -116,24 +129,39 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
             </Link>
           </div>
           <div className="newsroom-left newsletter-left-for-mobile">
-            <Slider ref={sliderRef} {...settings} className="news-left-slider-for-mobile-devices news-letter-mobile-slider">
-              <div>
-                {homeNewsroomData?.pin.thumbnail && (
-                  <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
-                )}
-              </div>
-              <div>
-                {homeNewsroomData?.pin.thumbnail && (
-                  <img src={homeNewsroomData?.pin.thumbnail} alt="newsroom mobile left" />
-                )}
-              </div>
-            </Slider>
-            <span>{homeNewsroomData?.pin.date}</span>
-            <h6>{homeNewsroomData?.pin.title}</h6>
-            <p>{homeNewsroomData?.pin.shortDescription}</p>
-            <Link href={homeNewsroomData?.pin.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">
-              Read more
-            </Link>
+            {isMobile ? (
+              <Slider ref={sliderRef} {...settings} className="news-left-slider-for-mobile-devices news-letter-mobile-slider">
+                {homeNewsroomData?.news.map((item, index) => {
+                  return (
+                    <div key={index}>
+                      {homeNewsroomData?.pin.thumbnail && (
+                        <img src={item.thumbnail} alt="newsroom mobile left" />
+                      )}
+                      <span>{item.date}</span>
+                      <h6>{item.title}</h6>
+                      <p>{item.shortDescription}</p>
+                      <Link href={item.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">
+                        Read more
+                      </Link>
+                    </div>
+                  )
+                })}
+              </Slider>
+            ) : (
+              <>
+                <div>
+                      {homeNewsroomData?.pin.thumbnail && (
+                        <img src={homeNewsroomData.pin.thumbnail} alt="newsroom mobile left" />
+                      )}
+                </div>
+                <span>{homeNewsroomData?.pin.date}</span>
+                <h6>{homeNewsroomData?.pin.title}</h6>
+                <p>{homeNewsroomData?.pin.shortDescription}</p>
+                <Link href={homeNewsroomData?.pin.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">
+                  Read more
+                </Link>
+              </>
+            )}
           </div>
           <div className="newsroom-right">
             <Slider ref={sliderRef} {...settings} className="newsroom-right-slide-slider">
