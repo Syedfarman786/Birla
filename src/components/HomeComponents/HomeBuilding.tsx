@@ -22,7 +22,7 @@ const HomeBuilding = ({ homeBuildingData }: IPropsHomeBuilding) => {
           <div className="home-banner-slide">
             <Link href={`${WEB_BASE_URL}/csr`}>
               <img src={homeBuildingData?.image} alt="" />
-              <div className="banner-slide-content">
+              <div className="banner-slide-content forHomePageAlignment">
                 <p>
                   {homeBuildingData?.description}
                 </p>

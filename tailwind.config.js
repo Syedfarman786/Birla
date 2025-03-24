@@ -8,6 +8,7 @@ module.exports = {
     extend: {
       screens: {
         xs: {max: "639px"},
+        md : {max: "1050px"}
       },
     },
   },
