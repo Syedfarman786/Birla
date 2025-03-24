@@ -8,11 +8,11 @@ interface IPropsFooter {
   footerLogo?: string,
   copyright?: string,
   social?: Social,
-  footerDescription ?: string,
-  footerAddress ?: string,
-  mailAddress ?: string,
-  mobileNumber ?: string,
-  tollFreeNumber ?: string,
+  footerDescription?: string,
+  footerAddress?: string,
+  mailAddress?: string,
+  mobileNumber?: string,
+  tollFreeNumber?: string,
 }
 
 const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescription, footerAddress, mailAddress, mobileNumber, tollFreeNumber }: IPropsFooter) => {
@@ -36,8 +36,8 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
               {footer1?.map((item, index) => {
                 return (
                   <Link key={index} href={item.link.startsWith("https") ? item.link : `${WEB_BASE_URL}${item.link}`}
-                  target={item.link.startsWith("https") ? "_blank" : "_self"}
-                  rel={item.link.startsWith("https") ? "noopener noreferrer" : undefined}>{item.name}</Link>
+                    target={item.link.startsWith("https") ? "_blank" : "_self"}
+                    rel={item.link.startsWith("https") ? "noopener noreferrer" : undefined}>{item.name}</Link>
                 )
               })}
               {/* <a href="#">Walling Solutions</a>
@@ -63,7 +63,7 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
             <div className="social-icons-main">
               <div className="social-icons">
                 {social?.facebook &&
-                  <Link href={social?.facebook}>
+                  <Link href={social?.facebook} target="_blank">
                     <svg
                       id="noun-facebook-6719933"
                       xmlns="http://www.w3.org/2000/svg"
@@ -81,7 +81,7 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
                   </Link>
                 }
                 {social?.twitter &&
-                  <Link href={social.twitter}>
+                  <Link href={social.twitter} target="_blank">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="17.173"
@@ -96,7 +96,7 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
                   </Link>
                 }
                 {social?.instagram &&
-                  <Link href={social.instagram}>
+                  <Link href={social.instagram} target="_blank">
                     <svg
                       id="noun-camera-4834186"
                       xmlns="http://www.w3.org/2000/svg"
@@ -114,7 +114,7 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
                   </Link>
                 }
                 {social?.linkedin &&
-                  <Link href={social.linkedin}>
+                  <Link href={social.linkedin} target="_blank">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       xmlnsXlink="http://www.w3.org/1999/xlink"
@@ -148,7 +148,7 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
                   </Link>
                 }
                 {social?.youtube &&
-                  <Link href={social.youtube}>
+                  <Link href={social.youtube} target="_blank">
                     <svg
                       id="noun-youtube-5176591"
                       xmlns="http://www.w3.org/2000/svg"
@@ -200,7 +200,8 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
           <ul className="mobile-second-ul">
             {footer1?.map((item, index) => {
               return (
-                <Link key={index} href={item.link}>{item.name}</Link>
+                <Link key={index} href={item.link} target={item.clickable && item.link.startsWith("https") ? "_blank" : "_self"}
+                rel={item.clickable && item.link.startsWith("https") ? "noopener noreferrer" : undefined}>{item.name}</Link>
               )
             })}
           </ul>
@@ -208,78 +209,89 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
             <h5>Follow us on</h5>
             <div className="social-icons-main">
               <div className="social-icons">
-                <Link href="#">
-                  <svg
-                    id="noun-facebook-6719933"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="13.962"
-                    height="22.551"
-                    viewBox="0 0 13.962 22.551"
-                  >
-                    <path
-                      id="Path_19"
-                      data-name="Path 19"
-                      d="M35.275,13.369h2.148a.538.538,0,0,0,.537-.537v-4.3A.538.538,0,0,0,37.423,8H34.2A5.913,5.913,0,0,0,28.3,13.906v2.728H24.537a.538.538,0,0,0-.537.537v4.252a.538.538,0,0,0,.537.537h3.385v8.054a.538.538,0,0,0,.537.537h4.483a.538.538,0,0,0,.537-.537V21.96H36.3a.537.537,0,0,0,.521-.4l1.12-4.3a.532.532,0,0,0-.094-.465.538.538,0,0,0-.424-.21H33.668V14.977a1.613,1.613,0,0,1,1.611-1.611Zm-2.148,4.3h3.6l-.84,3.222H32.94a.538.538,0,0,0-.537.537v8.054H28.994V21.423a.538.538,0,0,0-.537-.537H25.072V17.708H28.83a.538.538,0,0,0,.537-.537V13.906A4.838,4.838,0,0,1,34.2,9.074h2.685V12.3H35.274a2.688,2.688,0,0,0-2.685,2.685v2.148a.538.538,0,0,0,.537.537Z"
-                      transform="translate(-24 -8)"
-                    />
-                  </svg>
-                </Link>
-                <Link href="#">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="17.173"
-                    height="17.188"
-                    viewBox="0 0 17.173 17.188"
-                  >
-                    <path
-                      id="X_logo_2023_original"
-                      d="M10.222,7.279,16.616,0H15.1L9.547,6.319,5.114,0H0L6.7,9.556,0,17.187H1.515l5.862-6.674,4.683,6.674h5.114M2.061,1.119H4.388L15.1,16.124H12.773"
-                    />
-                  </svg>
-                </Link>
-                <Link href="#">
-                  <svg
-                    id="noun-camera-4834186"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18.598"
-                    height="20"
-                    viewBox="0 0 18.598 18.598"
-                  >
-                    <path
-                      id="Path_20"
-                      data-name="Path 20"
-                      d="M17.153,1.263H3.971A2.712,2.712,0,0,0,1.263,3.971V17.153a2.712,2.712,0,0,0,2.708,2.708H17.153a2.712,2.712,0,0,0,2.708-2.708V3.971a2.712,2.712,0,0,0-2.708-2.708Zm1.836,15.89a1.839,1.839,0,0,1-1.836,1.836H3.971a1.839,1.839,0,0,1-1.836-1.836V3.971A1.839,1.839,0,0,1,3.971,2.135H17.153a1.839,1.839,0,0,1,1.836,1.836ZM10.562,4.445a6.118,6.118,0,1,0,6.118,6.118A6.118,6.118,0,0,0,10.562,4.445Zm0,11.363a5.246,5.246,0,1,1,5.246-5.246A5.246,5.246,0,0,1,10.562,15.808Z"
-                      transform="translate(-1.263 -1.263)"
-                    />
-                  </svg>
-                </Link>
-                <Link href="#">
-                  <img src="/img/linkedin-icon.png" alt="" />
-                </Link>
-                <Link href="#">
-                  <svg
-                    id="noun-youtube-5176591"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="22.421"
-                    height="16.722"
-                    viewBox="0 0 22.421 16.722"
-                  >
-                    <path
-                      id="Path_11"
-                      data-name="Path 11"
-                      d="M36.542,25.02H18.879A2.382,2.382,0,0,0,16.5,27.4V39.363a2.382,2.382,0,0,0,2.379,2.379H36.542a2.382,2.382,0,0,0,2.379-2.379V27.4A2.382,2.382,0,0,0,36.542,25.02Zm1.375,14.34a1.375,1.375,0,0,1-1.375,1.375H18.879A1.375,1.375,0,0,1,17.5,39.36V27.4a1.375,1.375,0,0,1,1.375-1.375H36.542A1.375,1.375,0,0,1,37.917,27.4Z"
-                      transform="translate(-16.5 -25.02)"
-                      fill="#363636"
-                    />
-                    <path
-                      id="Path_12"
-                      data-name="Path 12"
-                      d="M46.576,40.215,40.1,37.256a1.316,1.316,0,0,0-1.079,0,.838.838,0,0,0-.54.742v5.921a.838.838,0,0,0,.54.742,1.316,1.316,0,0,0,1.079,0L46.576,41.7a.782.782,0,0,0,0-1.487ZM39.6,43.857v-5.8l6.346,2.9Z"
-                      transform="translate(-31.587 -32.597)"
-                      fill="#363636"
-                    />
-                  </svg>
-                </Link>
+                {social?.facebook && (
+                  <Link href={social?.facebook} target="_blank">
+                    <svg
+                      id="noun-facebook-6719933"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="13.962"
+                      height="22.551"
+                      viewBox="0 0 13.962 22.551"
+                    >
+                      <path
+                        id="Path_19"
+                        data-name="Path 19"
+                        d="M35.275,13.369h2.148a.538.538,0,0,0,.537-.537v-4.3A.538.538,0,0,0,37.423,8H34.2A5.913,5.913,0,0,0,28.3,13.906v2.728H24.537a.538.538,0,0,0-.537.537v4.252a.538.538,0,0,0,.537.537h3.385v8.054a.538.538,0,0,0,.537.537h4.483a.538.538,0,0,0,.537-.537V21.96H36.3a.537.537,0,0,0,.521-.4l1.12-4.3a.532.532,0,0,0-.094-.465.538.538,0,0,0-.424-.21H33.668V14.977a1.613,1.613,0,0,1,1.611-1.611Zm-2.148,4.3h3.6l-.84,3.222H32.94a.538.538,0,0,0-.537.537v8.054H28.994V21.423a.538.538,0,0,0-.537-.537H25.072V17.708H28.83a.538.538,0,0,0,.537-.537V13.906A4.838,4.838,0,0,1,34.2,9.074h2.685V12.3H35.274a2.688,2.688,0,0,0-2.685,2.685v2.148a.538.538,0,0,0,.537.537Z"
+                        transform="translate(-24 -8)"
+                      />
+                    </svg>
+                  </Link>
+                )}
+                {social?.twitter && (
+                  <Link href={social?.twitter} target="_blank">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="17.173"
+                      height="17.188"
+                      viewBox="0 0 17.173 17.188"
+                    >
+                      <path
+                        id="X_logo_2023_original"
+                        d="M10.222,7.279,16.616,0H15.1L9.547,6.319,5.114,0H0L6.7,9.556,0,17.187H1.515l5.862-6.674,4.683,6.674h5.114M2.061,1.119H4.388L15.1,16.124H12.773"
+                      />
+                    </svg>
+                  </Link>
+                )}
+                {social?.instagram && (
+                  <Link href={social?.instagram} target="_blank">
+                    <svg
+                      id="noun-camera-4834186"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18.598"
+                      height="20"
+                      viewBox="0 0 18.598 18.598"
+                    >
+                      <path
+                        id="Path_20"
+                        data-name="Path 20"
+                        d="M17.153,1.263H3.971A2.712,2.712,0,0,0,1.263,3.971V17.153a2.712,2.712,0,0,0,2.708,2.708H17.153a2.712,2.712,0,0,0,2.708-2.708V3.971a2.712,2.712,0,0,0-2.708-2.708Zm1.836,15.89a1.839,1.839,0,0,1-1.836,1.836H3.971a1.839,1.839,0,0,1-1.836-1.836V3.971A1.839,1.839,0,0,1,3.971,2.135H17.153a1.839,1.839,0,0,1,1.836,1.836ZM10.562,4.445a6.118,6.118,0,1,0,6.118,6.118A6.118,6.118,0,0,0,10.562,4.445Zm0,11.363a5.246,5.246,0,1,1,5.246-5.246A5.246,5.246,0,0,1,10.562,15.808Z"
+                        transform="translate(-1.263 -1.263)"
+                      />
+                    </svg>
+                  </Link>
+                )}
+                {social?.linkedin && (
+                  <Link href={social?.linkedin} target="_blank">
+                    <img src="/img/linkedin-icon.png" alt="" />
+                  </Link>
+                )}
+                {social?.youtube && (
+
+                  <Link href={social?.youtube} target="_blank">
+                    <svg
+                      id="noun-youtube-5176591"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22.421"
+                      height="16.722"
+                      viewBox="0 0 22.421 16.722"
+                    >
+                      <path
+                        id="Path_11"
+                        data-name="Path 11"
+                        d="M36.542,25.02H18.879A2.382,2.382,0,0,0,16.5,27.4V39.363a2.382,2.382,0,0,0,2.379,2.379H36.542a2.382,2.382,0,0,0,2.379-2.379V27.4A2.382,2.382,0,0,0,36.542,25.02Zm1.375,14.34a1.375,1.375,0,0,1-1.375,1.375H18.879A1.375,1.375,0,0,1,17.5,39.36V27.4a1.375,1.375,0,0,1,1.375-1.375H36.542A1.375,1.375,0,0,1,37.917,27.4Z"
+                        transform="translate(-16.5 -25.02)"
+                        fill="#363636"
+                      />
+                      <path
+                        id="Path_12"
+                        data-name="Path 12"
+                        d="M46.576,40.215,40.1,37.256a1.316,1.316,0,0,0-1.079,0,.838.838,0,0,0-.54.742v5.921a.838.838,0,0,0,.54.742,1.316,1.316,0,0,0,1.079,0L46.576,41.7a.782.782,0,0,0,0-1.487ZM39.6,43.857v-5.8l6.346,2.9Z"
+                        transform="translate(-31.587 -32.597)"
+                        fill="#363636"
+                      />
+                    </svg>
+                  </Link>
+                )}
               </div>
             </div>
             <p>{copyright}</p>

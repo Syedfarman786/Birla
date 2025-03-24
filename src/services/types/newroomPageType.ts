@@ -22,7 +22,8 @@ export interface NewsroomNewsData{
     pinImage : string,
     link : string,
     created_at : string,
-    updated_at : string
+    updated_at : string,
+    date : string
 }
 
 export interface NewsroomResourceLibraryData{

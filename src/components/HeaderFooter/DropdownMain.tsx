@@ -30,12 +30,13 @@ const DropdownMain = ({ subCategory, subCategoryToggle }: DropdownMainProps) => 
                   : `${WEB_BASE_URL}/${item.link}`
                 : "#"
             }
-            // target={item.clickable && item.link.startsWith("https") ? "_blank" : "_self"}
-            // rel={item.clickable && item.link.startsWith("https") ? "noopener noreferrer" : undefined}
+            target={item.clickable && item.link.startsWith("https") ? "_blank" : "_self"}
+            rel={item.clickable && item.link.startsWith("https") ? "noopener noreferrer" : undefined}
             onClick={(e) => {
               if (item.clickable) {
                 if (item.link.startsWith("https")) {
-                  router.push(item.link)
+                  // router.push(item.link)
+                  return;
                 } else {
                   e.preventDefault();
                   router.push(`${WEB_BASE_URL}/${item.link}`);

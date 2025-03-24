@@ -6,12 +6,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 interface IPropsSubCategory {
-    subCategory ?: SubHeader[];
+    subCategory?: SubHeader[];
     mobileSubCategoryToggle: (category: SubHeader) => void;
     toggleHeader: () => void;
     setShowMobileCategory: (item: boolean) => void;
     showMobileCategory: boolean;
-    title ?: string
+    title?: string
 }
 
 const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHeader, setShowMobileCategory, showMobileCategory, title }: IPropsSubCategory) => {
@@ -36,7 +36,8 @@ const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHe
                                 onClick={(e) => {
                                     if (item.clickable) {
                                         if (item.link.startsWith("https")) {
-                                            router.push(item.link)
+                                            // router.push(item.link)
+                                            return;
                                         } else {
                                             e.preventDefault();
                                             router.push(`${WEB_BASE_URL}/${item.link}`);
@@ -47,7 +48,9 @@ const MobileCategoryDropdown = ({ subCategory, mobileSubCategoryToggle, toggleHe
                                         mobileSubCategoryToggle(item);
                                     }
                                 }}>
-                                <Link href={item.clickable ? `/${item.link}` : "#"}>
+                                <Link href={item.clickable ? `/${item.link}` : "#"
+                                } target={item.clickable && item.link.startsWith("https") ? "_blank" : "_self"}
+                                    rel={item.clickable && item.link.startsWith("https") ? "noopener noreferrer" : undefined}>
                                     <img src={item.thumbnail} className="w-full shadow-[-2px_6px_7px_1px_#b8b8b8]" />
                                     <p className="mt-3 text-[14px]">{item.name}</p>
                                 </Link>
