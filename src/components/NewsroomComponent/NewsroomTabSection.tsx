@@ -44,7 +44,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
         setActiveIndex(prevIndex => (prevIndex === index ? null : index));
     };
 
-    console.log(newsroomNewsData, "---------newsroomData")
+    // console.log(newsroomNewsData, "---------newsroomData")
 
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);

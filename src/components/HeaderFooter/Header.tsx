@@ -55,7 +55,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   const [selectedMobileSubCategory, setSelectedMobileSubCategory] = useState<SubHeader | null>(null);
 
   const subCategoryToggle = (category?: SubHeader) => {
-    console.log(category, "---------category")
+    // console.log(category, "---------category")
     if (category) {
       setSelectedSubCategory(category); // Set selected category data
       setShowSubCategory(true);
@@ -66,7 +66,7 @@ const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   };
 
   const mobileSubCategoryToggle = (category?: SubHeader) => {
-    console.log(category, "---------category")
+    // console.log(category, "---------category")
     if (category) {
       setSelectedMobileSubCategory(category); // Set selected category data
       setShowMobileSubCategory(true);

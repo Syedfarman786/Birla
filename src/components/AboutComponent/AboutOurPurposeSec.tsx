@@ -8,7 +8,7 @@ interface IpropsAboutPurposeSec{
 
 const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
 
-    console.log(aboutPurposeSec,"-------------about")
+    // console.log(aboutPurposeSec,"-------------about")
 
     const [isVisible, setIsVisible] = useState(false);
     const ref = useRef(null);
@@ -58,14 +58,14 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                                     className={`mission-sec ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
                                 `}>
                                     <h5>
-                                        <img src={aboutPurposeSec?.vision.image} alt="" />
+                                        <img src={aboutPurposeSec?.vision.image} className="invisible" alt="" />
                                         {aboutPurposeSec?.vision.heading}
                                     </h5>
                                     <div dangerouslySetInnerHTML={{__html : aboutPurposeSec?.vision.description || ""}}></div>
                                 </div>
                                 <div className="values-sec for-mobile">
                                 <span className="diamond-icon">
-                                    <img src={aboutPurposeSec?.mission.image} alt="" />
+                                    <img src={aboutPurposeSec?.mission.image} className="invisible" alt="" />
                                     {aboutPurposeSec?.mission.heading}
                                 </span>
                                 <div className="values-sec-inner value-sec-mobile-slider">
@@ -78,7 +78,7 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                                     className={`mission-sec mission-left ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
                                 `}>
                                     <h5>
-                                        <img src={aboutPurposeSec?.value.image} alt="" />
+                                        <img src={aboutPurposeSec?.value.image} className="invisible" alt="" />
                                         {aboutPurposeSec?.value.heading}
                                     </h5>
                                     <div dangerouslySetInnerHTML={{__html : aboutPurposeSec?.value.description || ""}}>
@@ -90,7 +90,7 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                             className={`values-sec for-desktop ${isVisible ? "animate__animated animate__fadeInRightBig animate__delay-0.5s" : ""}
                         `}>
                             <span className="diamond-icon">
-                                <img src={aboutPurposeSec?.mission.image} alt="" />
+                                <img src={aboutPurposeSec?.mission.image} className="invisible" alt="" />
                                 {aboutPurposeSec?.mission.heading}
                             </span>
                             <div className="values-sec-inner">
