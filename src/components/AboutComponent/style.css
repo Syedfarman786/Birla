@@ -307,7 +307,7 @@
   object-fit: cover;
   object-position: center;
 }
-.our-solution-sec .slick-slide{
+.AboutWhoWeAreSec .our-solution-sec .slick-slide{
   transform: scale(0.6, 0.6);
   transition: all .5s linear;
 }
