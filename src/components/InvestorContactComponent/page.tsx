@@ -47,9 +47,9 @@ const InvestorContact = ({investorData} : IPropsInvestor) => {
             <ContactShareHolder shareHolderData={investorData?.data.section1} />
             <ContactShareSubSection shareSubData={investorData?.data.section2} />
             <ContactInstitutionInvestor shareInvestorData={investorData?.data.section3} />
-            <Link href="#" className="fixes-label">
+            {/* <Link href="#" className="fixes-label">
                 Reach us
-            </Link>
+            </Link> */}
         </>
     )
 }
