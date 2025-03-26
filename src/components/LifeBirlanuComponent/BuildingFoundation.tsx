@@ -19,7 +19,7 @@ const BuildingFoundation = ({ lifeFoundation }: IPropsLifeFoundation) => {
                     {lifeFoundation.description}
                 </p> */}
                 <h3 className="text-center lg:mt-14 mt-5">{lifeFoundation?.heading}</h3>
-                <div className="grid lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-3 xs:grid-cols-2 mt-10 EmployeeCardBorder">
+                <div className="lg:w-[80%] lg:mx-auto w-[100%] grid lg:grid-cols-2 md:grid-cols-3 sm:grid-cols-3 xs:grid-cols-2 mt-10 EmployeeCardBorder">
                     {lifeFoundation?.insight.map((item, index) => {
                         const isLastRow = index >= lifeFoundation?.insight.length - (lifeFoundation?.insight.length % 3 || 3);
                         const isMiddleItem = (index % 3) === 1;

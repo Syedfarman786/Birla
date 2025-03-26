@@ -32,8 +32,8 @@
   .company-tab-heading a svg {
       margin-left: 20px
   }
-  .InvestorPageTabSec .company-tab-heading a {
-    border: 1px solid var(--choco-color);
+   .company-tab-heading a {
+    border-left: 1px solid #A59186;
     padding: 12px 32px
   }
   .InvestorPageTabSec .company-tab-heading a.active {
@@ -101,7 +101,9 @@
 .financial-card {
   background-color: #fff;
   padding: 20px;
-  box-shadow: 0 3px 8px rgba(0,0,0,.24);
+  /* box-shadow: 0 3px 8px rgba(0,0,0,.24); */
+  box-shadow: unset;
+  border:1px solid var(--choco-color);
   display: flex!important;
   flex-direction: column;
   align-items: center;
@@ -121,8 +123,8 @@
   background: #a59186;
   border-color: #a59186;
   color: #fff;
-  padding: 16px 43px;
-  font-family: var(--AvenirLTStd-Heavy);
+  /* padding: 16px 43px; */
+  /* font-family: var(--AvenirLTStd-Heavy); */
 }
 
 .componay-profile-sec h3 {
@@ -279,7 +281,7 @@
     right: -14%;
   }
   .InvestorPageTabSec .financial-card{
-    box-shadow: 5px 3px 8px rgba(0,0,0,.24);
+    /* box-shadow: 5px 3px 8px rgba(0,0,0,.24); */
   }
   .AboutUsPageMainProfileSec .slider-right-btn{
     top: 50%;

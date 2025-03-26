@@ -106,7 +106,7 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
                                         <div className="grid grid-cols-1">
                                             <input
                                                 type="text"
-                                                placeholder="Name"
+                                                placeholder="Name*"
                                                 className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
                                                 {...register("name", { required: "Name is required" })}
                                             />
@@ -117,7 +117,7 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
                                         <div className="grid grid-cols-1">
                                             <input
                                                 type="text"
-                                                placeholder="Phone"
+                                                placeholder="Phone*"
                                                 className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]"
                                                 {...register("phone", { required: "Phone is required", pattern: { value: /^\d{10}$/, message: "Invalid phone number" } })}
                                             />
@@ -145,7 +145,7 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
                                                 defaultValue={""}
                                             >
                                                 <option value="" disabled>
-                                                    Choose your query type
+                                                    Choose your query type*
                                                 </option>
                                                 {options.map((option) => (
                                                     <option key={option} value={option}>
@@ -177,7 +177,8 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
                                 </div> */}
 
                                 {/* Buttons */}
-                                <div className="PopupBtns lg:mt-5 mt-3 flex items-center gap-10">
+                                <p className="text-[#999999] text-[13px] mt-3" style={{fontFamily: "var(--AvenirLTStd-Medium)", letterSpacing: "0.5px"}}>*Mandatory fields</p>
+                                <div className="PopupBtns flex items-center gap-10">
                                     <input
                                         type="hidden"
                                         value={"Popup"}

@@ -116,7 +116,7 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
             <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec" style={{ padding: "7% 0 6% 0", margin: 0 }}>
                 <div className="container_">
                     <h3>{governanceData?.heading}</h3>
-                    <div className={`company-tab-heading ${governanceData?.category.length < 3 ? "!justify-start" : "!justify-between"} for-desktop`}>
+                    <div className={`company-tab-heading ${governanceData?.category.length < 3 ? "!justify-start" : "!justify-center"} for-desktop`}>
                         {governanceData?.category.map((item, index) => {
                             return (
                                 <Link key={index} href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)} style={{ fontSize: "var(--font-16px)" }} >{item.title}</Link>

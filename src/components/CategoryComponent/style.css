@@ -2,7 +2,7 @@
 .HomeProjectSec .our-solution-cards {
   margin-top: 30px;
   background: #f9f9f9;
-  box-shadow: -6px 67px 10px -66px #848484;
+  /* box-shadow: -6px 67px 10px -66px #848484; */
   font-size: var(--font-24px);
 }
 .home-banner-slider-navs .slider-right-btn{
@@ -265,7 +265,8 @@
 }
 
 .customer-sec-main {
-    margin: 8% 0
+    /* margin: 8% 0 */
+    margin: 0;
 }
 
 .customer-profile-sec span {
@@ -398,7 +399,7 @@
 }
 .HomeProjectSec {
   padding-top: 0;
-  margin: 8% 0 5%;
+  margin: 8% 0 0;
 }
 .HomeProjectSec .main-heading{
   margin-bottom:1%;
@@ -453,7 +454,7 @@
   padding: 8% 8% 8%;
   background: #fff;
   margin-top: 20px;
-  box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+  /* box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28); */
 }
 
 .solution-slider-mode-slider .slick-slide {
@@ -563,7 +564,7 @@
   /* padding:6% 8% 7%!important; */
   margin-top: 30px;
   background: #f9f9f9;
-  box-shadow: -6px 67px 10px -66px #848484;
+  /* box-shadow: -6px 67px 10px -66px #848484; */
   font-size: var(--font-24px);
 }
 .HomeProjectSec .slider-right-btn{

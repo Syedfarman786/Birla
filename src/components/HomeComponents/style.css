@@ -1,6 +1,6 @@
 /* home banner */
 .HomeProductSec .slick-track{
-  padding:5% 0 6%;
+  padding:5% 0 0;
 }
 .HomePageBanner .main-btn{
   font-size:var(--font-24px);
@@ -136,10 +136,6 @@
   grid-template-columns: 62% 34%;
   gap: 4%;
 }
-.webImg{
-padding: 22px;
-background: #fff;
-}
 .webImg img{
   width: 100%;
 }
@@ -228,23 +224,20 @@ background: #fff;
   font-family: var(--Avenir-Regular);
   padding: 16px 33px;
   background: transparent;
-  border-left: 0;
-  border-right: 1px solid #6d6d6d;
+  border-left: 1px solid #A59186; 
+  /* border-right: 1px solid #A59186; */
   width: auto;
   text-align: center;
 }
 .company-tab-heading a:last-child {
   border-right: 0;
 }
-.company-tab-heading a:first-child {
-  border-right: 1px solid black;
-}
 .company-tab-heading a.active {
   background: #a59186;
   border-color: #a59186;
   color: #fff;
-  padding: 16px 43px;
-  font-family: var(--AvenirLTStd-Heavy);
+  /* padding: 16px 43px; */
+  /* font-family: var(--AvenirLTStd-Heavy); */
 }
 .componay-profile-sec h3 {
   /* margin-bottom: 4%; */
@@ -432,7 +425,7 @@ background: #fff;
   padding: 8% 8% 8%;
   background: #fff;
   margin-top: 20px;
-  box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+  /* box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28); */
 }
 /*newsroom sec*/
 .HomeNewsroomSec .slider-left-btn {
@@ -625,7 +618,7 @@ background: #fff;
 .HomeProjectSec .our-solution-cards {
   margin-top: 30px;
   background: #f9f9f9;
-  box-shadow: -6px 67px 10px -66px #848484;
+  /* box-shadow: -6px 67px 10px -66px #848484; */
   font-size: var(--font-24px);
 }
 .HomeProjectSec .slick-track{
@@ -1000,7 +993,7 @@ background: #fff;
     left: -13%;
   }
   .HomeProjectSec {
-    margin: 8% 0 10%;
+    margin: 8% 0 0;
   }
   .our-solution-sec .main-heading{
     margin-bottom:0;
@@ -1128,7 +1121,7 @@ background: #fff;
   }
   .HomeMakeSec .company-tab-heading a:first-child {
     border-right: none;
-    border-bottom: 1px solid #a59186;
+    /* border-bottom: 1px solid #a59186; */
   }
   .HomeMakeSec .company-content-slides {
     border: none;

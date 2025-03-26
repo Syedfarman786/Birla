@@ -12,6 +12,7 @@ import "../components/HomeComponents/style.css";
 import { HomePageData } from "@/services/types/homePageTypes";
 import { PageService } from "@/services/api/endpoints/pageService";
 import PopUp from "@/components/HomeComponents/PopUp";
+// import AlertPopUp from "@/components/HomeComponents/AlertPopUp";
 
 const HomePage = () => {
 
@@ -40,6 +41,7 @@ const HomePage = () => {
       <HomeProjectSec homeProjectData={homePageData?.projects} />
       <HomeBuilding homeBuildingData={homePageData?.csr} />
       <HomeNewsRoom homeNewsroomData={homePageData?.newsroom} />
+      {/* <AlertPopUp /> */}
       {/* <PopUp /> */}
       {/* <Link href="/contact-us" className="fixes-label">
         Reach us

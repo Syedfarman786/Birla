@@ -176,11 +176,11 @@
     border-bottom: 1px dashed #e5e7eb;
   }
   .EmployeeCardBorder .border-dashed:nth-child(2){
-    border-right: 1px dashed #e5e7eb;
+    /* border-right: 1px dashed #e5e7eb; */
     border-bottom: 1px dashed #e5e7eb;
   }
   .EmployeeCardBorder .border-dashed:nth-child(4){
-    border-right: 1px dashed #e5e7eb;
+    border-left: 1px dashed #e5e7eb;
   }
   .EmployeeCardBorder .border-dashed:nth-child(3){
     border-right:0;
