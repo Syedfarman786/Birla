@@ -87,6 +87,9 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import { Settings } from "@/services/types/settingsType";
 import Script from "next/script";
 import ClientLayout from "./ClientLayout";
+import { headers } from "next/headers";
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   try {

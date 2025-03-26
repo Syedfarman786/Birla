@@ -589,7 +589,7 @@ background: #fff;
 }
 /* home project sec */
 .HomeProjectSec .slick-slide{
-  transform: scale(0.6, 0.6);
+  transform: scale(0.6, 0.6) !important;
 }
 .HomeProjectSec .slick-center{
   transform: scale(1);
