@@ -4,18 +4,19 @@ import Slider from "react-slick"; // Import react-slick
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { CategoryTestimonials } from '@/services/types/categoryPageType';
+import { Testimonials } from '@/services/types/lifeBirlaNuPageType';
 
 interface IPropsTestimonial {
-  testimonialData?: CategoryTestimonials,
+  testimonialData?: Testimonials[],
   testimonialDataStatus?: string
+  categoryData?: CategoryTestimonials;
+  type?: boolean
 }
 
-const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsTestimonial) => {
-
-  // console.log(testimonialDataStatus, "------------testimonialData")
-
+const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryData, type = false }: IPropsTestimonial) => {
   const sliderRef = useRef<Slider>(null);
 
+  console.log(testimonialData, type, "---------testimonialData");
   // Slider settings    
   function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
@@ -85,18 +86,20 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
       },
     ],
   };
-
+  const showData = type ? testimonialData && testimonialData?.length > 1 : categoryData?.testimonials && categoryData?.testimonials?.length > 1;
   const status = parseInt(testimonialDataStatus || "");
   if (!status) return null;
 
   return (
-    <section className="customer-sec-main">
+    <section className="customer-sec-main my-[5%]">
       <div className="container_">
-        <h2 className="main-heading">{testimonialData?.heading}</h2>
-        {testimonialData?.testimonials && testimonialData.testimonials.length > 1 ? (
+        <h2 className="main-heading mb-10">{type ? "Testimonials" : categoryData?.heading}</h2>
+        {showData ? (
           <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider HomeTestiMainSec">
 
-            {testimonialData?.testimonials.map((item, index) => {
+            {/* {categoryData?.testimonials.map((item, index) => { */}
+            {(type ? testimonialData : categoryData?.testimonials)?.map((item, index) => {
+              // console.log(item, "-------------item")
               return (
                 <div className="customer-left-sec" key={index}>
                   {item.type === "video" ? (
@@ -130,7 +133,7 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus }: IPropsT
           </Slider>
         ) : (
           <div className='flex items-center justify-center'>
-            {testimonialData?.testimonials.map((item, index) => {
+            {(type ? testimonialData : categoryData?.testimonials)?.map((item, index) => {
               return (
                 <div className="customer-left-sec" key={index}>
                   {item.type === "video" ? (

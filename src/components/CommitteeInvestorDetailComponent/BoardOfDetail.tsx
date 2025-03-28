@@ -7,7 +7,7 @@ interface IPropsInformationDetail{
 
 const BoardOfDetail = ({informationDetail} : IPropsInformationDetail) =>{
 
-    console.log(informationDetail, "-----------detail")
+    // console.log(informationDetail, "-----------detail")
     return (
           <>
         <div className="BoardOfDetailSec mb-20 mt-8">

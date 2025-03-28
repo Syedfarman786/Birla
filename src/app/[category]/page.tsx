@@ -84,7 +84,7 @@ const solutionPage = () => {
       <CharminarPromiseSec promiseData={categoryData?.data.promise} />
       <CharminarAdvantageSec advantageData={categoryData?.data.advantage} />
       <Awards homeProjectData={categoryData?.data.projects.projects} homeProjectDataStatus={categoryData?.data.projects.status} />
-      <HomeCustomerSection testimonialData={categoryData?.data.testimonials} testimonialDataStatus={categoryData?.data.testimonials.status.toString()} />
+      <HomeCustomerSection categoryData={categoryData?.data.testimonials} testimonialDataStatus={categoryData?.data.testimonials.status.toString()} />
       <KeyClientsec clientData={categoryData?.data.clients} />
       {/* <Link href="/contact-us" className="fixes-label">
         Reach us

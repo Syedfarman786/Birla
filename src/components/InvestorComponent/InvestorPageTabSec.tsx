@@ -121,7 +121,7 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
 
     return (
         <>
-            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec InvestorPageTabSec" style={{ margin: "5% 0 0" }}>
+            <section className="componay-profile-sec company-sec-for-desktop InvestorPageTabSec" style={{ margin: "5% 0 0" }}>
                 <div className="container_">
                     <h3>{financialData?.heading}</h3>
                     <div className="company-tab-heading">

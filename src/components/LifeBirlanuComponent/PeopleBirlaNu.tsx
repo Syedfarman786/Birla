@@ -219,7 +219,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
     const totalColumnsMobileCulture = Math.ceil(totalItemsCulture / itemsMobilePerColumn);
     const totalColumnsMobileDiversity = Math.ceil(totalItemsDiversity / itemsMobilePerColumn);
 
-    console.log(totalColumnsMobileDiversity, "totalColumnsMobileCulture");
+    // console.log(totalColumnsMobileDiversity, "totalColumnsMobileCulture");
 
     const status = parseInt(lifePeople?.status || "");
     if (!status) return null;
@@ -299,14 +299,14 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                     ))}
                                             </div>
                                         ))}
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.culture.image} className="h-full object-cover" />
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-[55%_40%] gap-[5%] mt-10">
                                         <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.culture.description || "" }} />
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.culture.image} className="h-full w-full object-cover" />
                                         </div>
                                     </div>
@@ -348,14 +348,14 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 )
                                             })}
                                         </div>
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.benefits.image} className="h-full object-cover" />
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-2 mt-10">
                                         <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.benefits.description || "" }} />
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.benefits.image} className="h-full w-full object-cover" />
                                         </div>
                                     </div>
@@ -396,14 +396,14 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 )
                                             })}
                                         </div>
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.leadership.image} className="h-full object-cover" />
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-2 mt-10">
                                         <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.leadership.description || "" }} />
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.leadership.image} className="h-full w-full object-cover" />
                                         </div>
                                     </div>
@@ -439,7 +439,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 {lifePeople?.diversity.values
                                                     .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
                                                     .map((item, index) => {
-                                                        console.log(item);
+                                                        // console.log(item);
                                                         return (
                                                             <div key={index} className="mb-16">
                                                                 <img src={item.image} className="w-[50px] h-[50px] object-contain" />
@@ -450,14 +450,14 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                     })}
                                             </div>
                                         ))}
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "rgb(132, 132, 132) -2px 67px 10px -62px" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "rgb(132, 132, 132) -2px 67px 10px -62px" }}>
                                             <img src={lifePeople?.diversity.image} className="h-full object-cover" />
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-2 mt-10">
                                         <div className="people-text-description" dangerouslySetInnerHTML={{ __html: lifePeople?.diversity.description || "" }} />
-                                        <div className="bg-white p-5 lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
+                                        <div className="lg:block md:hidden sm:hidden xs:hidden" style={{ boxShadow: "-6px 67px 10px -66px #848484" }}>
                                             <img src={lifePeople?.diversity.image} className="h-full w-full object-cover" />
                                         </div>
                                     </div>

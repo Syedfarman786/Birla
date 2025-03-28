@@ -1,8 +1,7 @@
 import React from "react";
-import CommittieProfile from "./CommitteProfile";
 import { CommitteePageData } from "@/services/types/committeeInvestorPageType";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 
 interface IPropsBoard {
     boardData ?: CommitteePageData

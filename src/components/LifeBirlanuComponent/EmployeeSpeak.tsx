@@ -5,6 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { LifeEmployees } from "@/services/types/lifeBirlaNuPageType";
 import Link from "next/link";
+import HomeCustomerSection from "../HomeComponents/HomeCustomerSection";
 
 interface IPropsEmployeeSpeak {
     lifeEmployee?: LifeEmployees
@@ -201,10 +202,11 @@ const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
 
     return (
         <>
+            <HomeCustomerSection testimonialData={lifeEmployee?.testimonials} testimonialDataStatus={lifeEmployee?.status} type={true} />
             <section className="about-page-center-mode-slider-sec HomeProjectSec AboutWhoWeAreSec mb-[70px] EmployeeSpeak">
                 <div className="our-solution-sec !p-0">
                     <div className="container_">
-                        <h3 className="main-heading">{lifeEmployee?.heading}</h3>
+                        <h2 className="main-heading">{lifeEmployee?.heading}</h2>
                         {isMobile ? (
                             <Slider ref={sliderMobileRef} {...settingsMobile}>
                                 {lifeEmployee?.employees.map((item, index) => {
@@ -236,7 +238,7 @@ const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
                         )}
                     </div>
                 </div>
-                <div className="container_ flex items-center justify-center">
+                <div className="container_ flex mb-10 items-center justify-center">
                     <Link href={lifeEmployee?.buttonLink || ""}>
                         <button className="bg-[var(--red-color)] px-6 py-2 text-white font-bold mt-4 border-[1px] border-[var(--red-color)] transition-all duration-500 ease-linear hover:bg-white hover:border-[var(--red-color)] hover:text-[var(--red-color)]">
                             {lifeEmployee?.buttonName}

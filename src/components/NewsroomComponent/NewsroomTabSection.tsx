@@ -91,21 +91,21 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
     }, [activeTab])
 
     const getResourceData = async () => {
-        console.log(activeTab)
+        // console.log(activeTab)
         if (activeTab === 2) {
             const response = await PageService.getPageContent<NewsroomResourceLibrary>("newsroom/resource-library");
-            console.log(response, "-------respon")
+            // console.log(response, "-------respon")
             setResourceLibraryData(response);
         }
     }
 
     const getPressData = async () => {
-        console.log(activeTab)
+        // console.log(activeTab)
         if (activeTab === 1) {
             const fromDateConvert = fromDate ? fromDate.toISOString() : "";
             const toDateConvert = toDate ? toDate.toISOString() : "";
             const response = await PageService.getPageContent<NewsroomPressRelease>(`newsroom/press-release?from=${fromDateConvert}&to=${toDateConvert}`);
-            console.log(response, "-------responPress")
+            // console.log(response, "-------responPress")
             setPressData(response);
         }
     }
@@ -362,7 +362,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                             </div>
                             <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
                                 <div>
-                                    {Object.entries(pressData?.data || {}).map(([year, articles], index) => (
+                                    {Object.entries(pressData?.data || {}).sort(([yearA],[yearB]) => parseInt(yearB) - parseInt(yearA)).map(([year, articles], index) => (
                                         <div key={year} className="PressReleaseTabSlides" style={{ background: "#f9f9f9", padding: "14px 20px" }}>
                                             <h6
                                                 className="font-semibold text-m mb-5 text-black flex justify-between items-center gap-5 cursor-pointer"
@@ -430,7 +430,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                             </div>
                             <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 2 ? 'active' : ''}`} id="tab3">
                                 {resourceLibraryData && resourceLibraryData.data.length > 0 ? (
-                                    <div className="grid !gap-10 md:grid-cols-2 lg:grid-cols-3">
+                                    <div className="grid !gap-10 md:grid-cols-2 xs:grid-cols-1 lg:grid-cols-3">
                                         {resourceLibraryData?.data.map((item, index) => {
                                             return (
                                                 <div className="bg-white flex gap-5 p-5 ResourcesTabCard" key={index}>

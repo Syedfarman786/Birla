@@ -170,14 +170,14 @@ const PopupForm = ({ options }: any) => {
                                 <div className="PopupInnerField grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-5 gap-x-10">
                                     <div>
                                         <div className='grid grid-cols-1'>
-                                            <input type="text" placeholder="Name" required {...register('name', { required: "Name is required" })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                            <input type="text" placeholder="Name*" required {...register('name', { required: "Name is required" })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
                                         </div>
                                         {errors.name && <span className="text-red-500">{errors.name.message as string}</span>}
                                     </div>
 
                                     <div>
                                         <div className='grid grid-cols-1'>
-                                            <input type="text" placeholder="Phone" required {...register('phone', { required: 'Phone number is required', pattern: { value: /^[0-9]{10}$/, message: 'Invalid phone number' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
+                                            <input type="text" placeholder="Phone*" required {...register('phone', { required: 'Phone number is required', pattern: { value: /^[0-9]{10}$/, message: 'Invalid phone number' } })} className="bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" />
                                         </div>
                                         {errors.phone && <span className="text-red-500">{errors.phone.message as string}</span>}
                                     </div>
@@ -192,7 +192,7 @@ const PopupForm = ({ options }: any) => {
                                     <div className='w-full'>
                                         <div className='relative'>
                                             <select {...register('enquiryType', { required: 'Enquiry type is required' })} required className="w-full bg-[#f9f9f9] text-[#999999] text-[17px] py-[6px] px-[12px] rounded-[4px]" defaultValue={""}>
-                                                <option value="" disabled>Choose your query type</option>
+                                                <option value="" disabled>Choose your query type*</option>
                                                 {options.map((option: any, index: number) => (
                                                     <option key={index} value={option}>{option}</option>
                                                 ))}
@@ -211,13 +211,14 @@ const PopupForm = ({ options }: any) => {
                                 {errors.message && <span className="text-red-500">{errors.message.message as string}</span>} */}
 
                                 {/* Buttons */}
-                                <div className="PopupBtns mt-5 flex items-center gap-10">
+                                <p className="text-[#999999] text-[14px] mt-3" style={{fontFamily: "var(--AvenirLTStd-Medium)", letterSpacing: "0.5px"}}>*Mandatory fields</p>
+                                <div className="PopupBtns flex items-center gap-10">
                                     <input
                                         type="hidden"
                                         value={"Popup"}
                                         {...register("enquiry")}
                                     />
-                                    <button type="submit" className="bg-[#f3888c] text-[16px] px-5 py-1 text-white font-bold border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" disabled={loading}>{loading ? 'Submitting...' : 'Submit'}</button>
+                                    <button type="submit" className="bg-[#f3888c] text-[16px] mt-4 px-5 py-1 text-white font-bold border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" disabled={loading}>{loading ? 'Submitting...' : 'Submit'}</button>
                                     <button type="button" className="px-5 py-1 text-[#000] border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" onClick={closePopup}>Cancel</button>
                                 </div>
                             </form>

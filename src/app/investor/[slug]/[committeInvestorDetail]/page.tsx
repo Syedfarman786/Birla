@@ -36,7 +36,7 @@ const CommitteInvestorDetailPage = () => {
     const breadcrumbData = [
         { label: "Home", href: "/" },
         { label: "Investor", href: `${WEB_BASE_URL}/investor` },
-        { label: "Committee Compositions", href: `${WEB_BASE_URL}/investor/${subCommitteeData?.template}` },
+        { label: "Board Of Director", href: `${WEB_BASE_URL}/investor/board-of-directors` },
         { label: subCommitteeData?.data.name },
     ];
 

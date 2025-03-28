@@ -197,12 +197,12 @@ const CommitteTabSection = ({ committeePersonData }: IPropsCommitteePerson) => {
 
     return (
         <>
-            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec">
+            <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec mt-10">
                 <div className="container_">
                     <h3>Company Profile</h3>
                     <div className="company-tab-heading for-desktop">
                         {committeePersonData?.otherDepartment.map((item, index) => {
-                            console.log(item)
+                            // console.log(item)
                             return (
                                 <Link key={index} href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)}>{item.title}</Link>
                             )

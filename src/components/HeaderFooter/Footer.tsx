@@ -49,7 +49,7 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
           </div>
           <div className="footer-contact-info">
             <h5>Contact Info</h5>
-            <div className="footer-contact-info-inner">
+            <div className="footer-contact-info-inner mr-[60px]">
               <li>
                 {footerAddress}
               </li>

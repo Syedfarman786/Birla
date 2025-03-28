@@ -30,7 +30,7 @@ const CommittePage = ({ committeeData }: IPropsCommittee) => {
         <>
             <CommitteBanner heading={"Committee Composition"} />
             <AboutPagePagination items={breadcrumbData} />
-            <BoardOfDirector boardData={committeeData?.data} />
+            {/* <BoardOfDirector boardData={committeeData?.data} /> */}
             <CommitteTabSection committeePersonData={committeeData?.data} />
         </>
     );

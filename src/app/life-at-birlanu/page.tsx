@@ -9,12 +9,14 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import { useEffect, useState } from "react";
 import { LifeBirlaNu } from "@/services/types/lifeBirlaNuPageType";
 import "../../components/LifeBirlanuComponent/style.css";
+import HomeCustomerSection from "@/components/HomeComponents/HomeCustomerSection";
+import { CategoryTestimonials } from "@/services/types/categoryPageType";
 
 const LifeAtBirlaNu = () => {
 
     const [lifeBirlaNuData, setLifeBirlNuData] = useState<LifeBirlaNu | null>(null);
 
-    const getLifeAtBirlaNuData = async() => {
+    const getLifeAtBirlaNuData = async () => {
         const response = await PageService.getPageContent<LifeBirlaNu>("/life");
         // console.log(response, "-----------response");
         setLifeBirlNuData(response);
@@ -31,16 +33,16 @@ const LifeAtBirlaNu = () => {
     }
 
     const breadcrumbData = [
-        { label: "Home", href: "/"},
+        { label: "Home", href: "/" },
         { label: "Life At BirlaNu" }
-    ];
-
+    ]
     return (
         <>
-            <AboutBanner heading={lifeBirlaNuData?.banner.title} description={lifeBirlaNuData?.banner.description} mobileImg={lifeBirlaNuData?.banner.mobileBannerImage} desktopImg={lifeBirlaNuData?.banner.desktopBannerImage} status={lifeBirlaNuData?.banner.status}  />
+            <AboutBanner heading={lifeBirlaNuData?.banner.title} description={lifeBirlaNuData?.banner.description} mobileImg={lifeBirlaNuData?.banner.mobileBannerImage} desktopImg={lifeBirlaNuData?.banner.desktopBannerImage} status={lifeBirlaNuData?.banner.status} />
             <AboutPagePagination items={breadcrumbData} />
             <BuildingFoundation lifeFoundation={lifeBirlaNuData?.foundation} />
             <PeopleBirlaNu lifePeople={lifeBirlaNuData?.peopleAtBirulaNu} />
+            {/* <HomeCustomerSection testimonialData={lifeBirlaNuData?.employees?.testimonials} testimonialDataStatus={lifeBirlaNuData?.employees?.status} type={true} /> */}
             <EmployeeSpeak lifeEmployee={lifeBirlaNuData?.employees} />
             {/* <Link href="#" className="fixes-label">
                 Reach us

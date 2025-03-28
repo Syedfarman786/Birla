@@ -43,15 +43,15 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         if (aboutCompanyProfileData?.brandStory.status === 1) return 3;
         return 0; // Default to 0 if none are active
     };
-    
+
     // Ensure activeTab is always set to the first available tab
-    const adjustedActiveTab = aboutCompanyProfileData && 
-        [aboutCompanyProfileData?.leadership.status, aboutCompanyProfileData?.journey.status, 
-         aboutCompanyProfileData?.team.status, aboutCompanyProfileData?.brandStory.status].every(status => status !== 1) 
-        ? 0 
-        : activeTab !== 0 || getFirstActiveTab() === 0 
-        ? activeTab 
-        : getFirstActiveTab();
+    const adjustedActiveTab = aboutCompanyProfileData &&
+        [aboutCompanyProfileData?.leadership.status, aboutCompanyProfileData?.journey.status,
+        aboutCompanyProfileData?.team.status, aboutCompanyProfileData?.brandStory.status].every(status => status !== 1)
+        ? 0
+        : activeTab !== 0 || getFirstActiveTab() === 0
+            ? activeTab
+            : getFirstActiveTab();
 
     useEffect(() => {
         if (adjustedActiveTab) {
@@ -283,7 +283,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         ],
     }
 
-    if(!aboutCompanyProfileData?.status){
+    if (!aboutCompanyProfileData?.status) {
         return null;
     }
 
@@ -355,7 +355,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                             <div className="tab-heading-slides">
                                 <div className="tab-heading-slides-inner">
                                     {tabs.map((tab, originalIndex) => {
-                                        if(!tab.status) return null;
+                                        if (!tab.status) return null;
                                         return (
                                             tab.id !== selectedTab?.id && (
                                                 <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
@@ -490,7 +490,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                                             className={`year-card h-[90px] ${index === activeSlide
                                                                 ? "center-slideC"
                                                                 : (index === (activeSlide - 1 + aboutCompanyProfileData.journey.list.length) % aboutCompanyProfileData.journey.list.length) ||
-                                                                (index === (activeSlide + 1) % aboutCompanyProfileData.journey.list.length)
+                                                                    (index === (activeSlide + 1) % aboutCompanyProfileData.journey.list.length)
                                                                     ? "adjacent-slide"
                                                                     : "slide"
                                                                 }`}
@@ -504,7 +504,7 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                         <Slider ref={textSliderRef} {...textSlidersettings}>
                                             {aboutCompanyProfileData?.journey.list.map((item, index) => {
                                                 return (
-                                                    <p key={index} dangerouslySetInnerHTML={{__html : item.description || ""}} />
+                                                    <p key={index} dangerouslySetInnerHTML={{ __html: item.description || "" }} />
                                                 )
                                             })}
                                         </Slider>
@@ -518,10 +518,36 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                     <div className="flex flex-wrap gap-10 items-center justify-center">
                                         {aboutCompanyProfileData?.team.list.map((item, index) => {
                                             return (
-                                                <div key={index} className="flex flex-col items-center text-center w-64">
+                                                // <div key={index} className="flex flex-col items-center justify-center text-center w-64">
+                                                //     <img src={item.image} className="w-full h-full object-cover" alt={item.name} />
+                                                //     <p className="text-xl mt-2" style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>{item.name}</p>
+                                                //     <span className="text-lg">{item.designation}</span>
+                                                //     {item.externalLink && (
+                                                //         <Link href={item.externalLink} className="font-semibold flex items-center min-h-[30px] gap-5">Brief profile
+                                                //             <svg xmlns="http://www.w3.org/2000/svg" width="10.333" height="10.333" viewBox="0 0 15.333 15.333">
+                                                //                 <g id="noun-arrow-top-right-1916299" transform="translate(-6.808 -7)">
+                                                //                     <path id="Path_735" data-name="Path 735" d="M8.935,7.752a.752.752,0,0,0,.752.752h9.885L7.028,21.049a.752.752,0,0,0,1.064,1.064L20.636,9.568v9.885a.752.752,0,0,0,1.5,0V7.752A.752.752,0,0,0,21.389,7H9.687A.752.752,0,0,0,8.935,7.752Z" transform="translate(0)" />
+                                                //                 </g>
+                                                //             </svg>
+                                                //         </Link>
+                                                //     )}
+                                                // </div>
+                                                <div key={index} className="flex flex-col items-center text-center w-64 min-h-[250px]">
                                                     <img src={item.image} className="w-full h-full object-cover" alt={item.name} />
-                                                    <p className="text-xl mt-2" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>{item.name}</p>
+                                                    <p className="text-xl mt-2" style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>{item.name}</p>
                                                     <span className="text-lg">{item.designation}</span>
+                                                    {item.externalLink ? (
+                                                        <Link href={item.externalLink} className="font-semibold flex items-center gap-2 mt-2">
+                                                            Brief profile
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="10.333" height="10.333" viewBox="0 0 15.333 15.333">
+                                                                <g id="noun-arrow-top-right-1916299" transform="translate(-6.808 -7)">
+                                                                    <path id="Path_735" data-name="Path 735" d="M8.935,7.752a.752.752,0,0,0,.752.752h9.885L7.028,21.049a.752.752,0,0,0,1.064,1.064L20.636,9.568v9.885a.752.752,0,0,0,1.5,0V7.752A.752.752,0,0,0,21.389,7H9.687A.752.752,0,0,0,8.935,7.752Z" transform="translate(0)" />
+                                                                </g>
+                                                            </svg>
+                                                        </Link>
+                                                    ) : (
+                                                        <div className="h-7"></div> // Placeholder for consistent alignment
+                                                    )}
                                                 </div>
                                             );
                                         })}

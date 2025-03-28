@@ -25,7 +25,7 @@ const NewsroomPage = () => {
 
     const getNewsroomCMSData = async () => {
         const response = await PageService.getPageContent<NewroomCMS>("/newsroom");
-        console.log(response, "------------response");
+        // console.log(response, "------------response");
         setNewsroomCMSData(response);
     }
 

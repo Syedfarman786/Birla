@@ -51,6 +51,7 @@ export interface TeamList{
     name : string,
     image : string,
     designation : string,
+    externalLink : string
 }
 
 export interface Team{
@@ -94,8 +95,18 @@ export interface SubValue{
     description : string,
 }
 
+export interface Banners {
+    title : string,
+    description : string,
+    buttonName : string,
+    buttonUrl : string,
+    bannerImage : string
+    mobileBannerImage : string
+}
+
 export interface AboutPageData {
     banner : Banner,
+    banners : Banners[],
     whoWeAre : WhoWeAre,
     companyProfile : CompanyProfileData,
     value : Value,

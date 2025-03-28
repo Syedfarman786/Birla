@@ -10,6 +10,7 @@ import "../components/HeaderFooter/HeaderFooterCss.css";
 // import type { Metadata } from "next";
 import Head from "next/head";
 import PopUp from "@/components/HomeComponents/PopUp";
+import AlertPopUp from "@/components/HomeComponents/AlertPopUp";
 
 // let titleData: Settings | any = {};
 
@@ -20,6 +21,7 @@ import PopUp from "@/components/HomeComponents/PopUp";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const [settingsData, setSettingsData] = useState<Settings | null>(null);
+  const [showCookieAlert, setShowCookieAlert] = useState(false);
   // const [isLoading, setIsLoading] = useState(true);
   
   const getSettingsData = async () => {
@@ -32,14 +34,29 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       console.error("Error fetching settings data:", error);
     }
   };
+
+  const getCookie = (name: string) => {
+    const cookies = document.cookie.split('; ');
+    const cookie = cookies.find((row) => row.startsWith(`${name}=`));
+    return cookie ? cookie.split('=')[1] : null;
+  };
   
   useEffect(() => {
     getSettingsData();
+
+    const userConsent = getCookie('userConsent');
+
+    if(!userConsent){
+
+      const timer = setTimeout(() => {
+        setShowCookieAlert(true);
+      }, 3000);
+      
+      return () => clearTimeout(timer);
+    }
+    return;
   }, []);
 
-  // if (isLoading) {
-  //   return <div>Loading...</div>; // Replace with a proper loading spinner
-  // }
 
   return (
     <>
@@ -55,6 +72,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <PopUp settingsData={settingsData} />
 
       {children}
+
+      {showCookieAlert && <AlertPopUp showCookieAlert={showCookieAlert} setShowCookieAlert={setShowCookieAlert} />}
       
       <Footer
         footer1={settingsData?.data.footer1}

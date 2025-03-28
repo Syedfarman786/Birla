@@ -8,6 +8,8 @@ import CommitteInvestorDetailPage from "../../../components/BoardMeetingComponen
 import { InvestorContactData, InvestorPageData } from "@/services/types/investorContactPageType";
 import CommittePage from "../../../components/CommitteeCompositionComponent/CommitteeComposition";
 import { CommitteeInvestor } from "@/services/types/committeeInvestorPageType";
+import { BoardDirector } from "@/services/types/boardDirectorType";
+import DirectorBoardPage from "@/components/BoardOfDirectorComponent/DirectorsBoard";
 
 interface InvestorType {
     data: BoardMeeting | InvestorPageData | CommitteeInvestor; // Add missing types if needed
@@ -23,11 +25,11 @@ const InvestorSubSection = () => {
     const slug = params["slug"] as string;
     // console.log(params, "---------slug");
 
-    const [investorSubData, setInvestorSubData] = useState<BoardMeeting | InvestorContactData | CommitteeInvestor | null>(null);
+    const [investorSubData, setInvestorSubData] = useState<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector | null>(null);
 
     const getBoardMeetingData = async () => {
         try {
-            const response = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor>(`/investor/${slug}`);
+            const response = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector>(`/investor/${slug}`);
             // console.log(response, "------------response");
             setInvestorSubData(response);
 
@@ -49,6 +51,10 @@ const InvestorSubSection = () => {
 
     if (investorSubData?.template === "investor") {
         return <InvestorContact investorData={investorSubData as InvestorContactData} />
+    }
+
+    if (investorSubData?.template === "board-of-directors") {
+        return <DirectorBoardPage directorData={investorSubData as BoardDirector} />
     }
 
     if (investorSubData?.template === "committee-compositions") {

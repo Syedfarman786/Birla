@@ -11,12 +11,21 @@ export interface Employees{
     video : string
 }
 
+export interface Testimonials{
+    name : string,
+    video : string,
+    image : string,
+    designation : string,
+    type : string
+}
+
 export interface LifeEmployees {
     buttonLink : string,
     buttonName : string,
     employees : Employees[],
     heading : string,
     status : string,
+    testimonials : Testimonials[],
 }
 
 export interface LifeInsight{
