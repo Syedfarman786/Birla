@@ -36,7 +36,7 @@ const AboutUsPage = () => {
   return (
     <>
       {aboutData?.banners && aboutData?.banners.length > 0 ? (
-        <HomeBanner homeBannerData={aboutData.banners} />
+        <HomeBanner homeBannerData={aboutData.banners} type={"About"} />
       ) : (
         <AboutBanner heading={aboutData?.banner.title} description={aboutData?.banner.description} desktopImg={aboutData?.banner.desktopBannerImage} mobileImg={aboutData?.banner.mobileBannerImage} status={aboutData?.banner.status} />
       )}

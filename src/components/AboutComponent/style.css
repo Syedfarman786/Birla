@@ -691,6 +691,19 @@ transform:scale(1.4);
 }
 
 @media (max-width:767.99px){
+  .home-banner-main{
+    height: 60vh;
+  }
+  #about-slider-content{
+    text-align: center;
+    justify-content: center !important;
+  }
+  #about-slider-content h1{
+    color: #fff;
+  }
+  .HomePageBanner .slider-left-btn{
+    left: 4%;
+  }
 .AboutWhoWeAreSec .slider-right-btn {
   right: -10%;
 }

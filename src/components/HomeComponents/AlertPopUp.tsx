@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 interface IPropsCookiePopup {
     showCookieAlert: boolean;
@@ -19,8 +19,18 @@ const AlertPopUp = ({ showCookieAlert, setShowCookieAlert }: IPropsCookiePopup) 
     };
 
     const handleReject = () => {
+        localStorage.setItem('userConsent', 'rejected');
         setShowCookieAlert(!showCookieAlert);
     };
+
+    useEffect(() => {
+        const consent = localStorage.getItem('userConsent');
+        if (consent === 'accepted' || consent === 'rejected') {
+            setShowCookieAlert(false);
+        } else {
+            setShowCookieAlert(true);
+        }
+    }, []);
 
     return (
         <div className="w-full py-5 fixed top-[0] left-[0] h-[100%] flex justify-center items-center bg-[rgba(0,_0,_0,_0.8)] z-[9999999]">
@@ -38,7 +48,7 @@ const AlertPopUp = ({ showCookieAlert, setShowCookieAlert }: IPropsCookiePopup) 
                         Reject cookies
                     </button>
 
-                    <button className="px-6 py-3 bg-[#e60000] text-[16px] text-[#fff1ed] rounded hover:bg-[#da0603]-700 transition-colors" style={{ letterSpacing: "0.5px" }} onClick={handleAccept}>
+                    <button className="px-6 py-3 bg-[--red-color] text-[16px] text-[#fff1ed] rounded hover:bg-[#da0603]-700 transition-colors" style={{ letterSpacing: "0.5px" }} onClick={handleAccept}>
                         Accept all cookies
                     </button>
                 </div>

@@ -499,7 +499,7 @@
   position: relative;
 }
 .newsroom-left span {
-  margin: 30px 0 12px;
+  margin: 10px 0 10px;
 }
 .newsroom-sec-inner span {
   font-size: var(--font-18px);
@@ -847,6 +847,9 @@
 }
 
 @media (max-width: 991px) {
+  .HomePageBanner .slider-left-btn{
+    left: 4%;
+  }
   .forHomePageAlignment
   .HomeProductSec .slick-center {
     transform: scale(1)!important;
@@ -1042,7 +1045,7 @@
     display: none;
   }
   .home-banner-main {
-    height: 60vh;
+    height: 60vh !important;
   }
   #csr-sec .banner-slide-content p{
     width: 100%;
@@ -1074,7 +1077,7 @@
   }
   /* home banner */
   .home-banner-main h1 {
-    color: #fff;
+    color: var(--red-color);
     font-size: 42px;
     margin-bottom: 3%;
     text-align: center;
@@ -1221,9 +1224,14 @@
   .solution-slider-mode-slider .slick-current.slick-active {
     text-align: center;
   }
+  /* .HomePageBanner .slider-right-btn {
+    right: 1%;
+  } */
 }
 @media (max-width: 600px) {
-  
+  /* .HomePageBanner .slider-right-btn {
+    right: 1%;
+  } */
   .quality-image-main {
     height: 350px;
     width: 96%;

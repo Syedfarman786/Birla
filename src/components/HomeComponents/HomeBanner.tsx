@@ -8,9 +8,10 @@ import Link from "next/link";
 
 interface IPropsHomeBanner {
   homeBannerData?: Banner[]
+  type?: string
 }
 
-const HomeBanner = ({ homeBannerData }: IPropsHomeBanner) => {
+const HomeBanner = ({ homeBannerData, type }: IPropsHomeBanner) => {
   const sliderRef = useRef<Slider>(null);
 
   const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -44,9 +45,13 @@ const HomeBanner = ({ homeBannerData }: IPropsHomeBanner) => {
               ) : (
                 <img src={item.bannerImage} alt="" />
               )}
-              <div className="banner-slide-content container_">
-                <p className="!text-3xl">{item?.title}</p>
-                <h1 className="text-left">{item?.description}</h1>
+              <div className={`${type === "About" ? "" : "container_"} banner-slide-content`} id={`${type === "About" ? "about-slider-content" : ""}`}>
+                {type === "About" ? (
+                  <h1 className={`${type === "About" ? "lg:mr-10 xs:text-[37px] text-center text-white" : "text-left"}`}>{item?.title}</h1>
+                ) : (
+                  <p className="!text-3xl">{item?.title}</p>
+                )}
+                <h1 className={`${type === "About" ? "text-center text-white" : "text-left"}`}>{item?.description}</h1>
                 {item.buttonName && (
                   <div className="home-banner-btn-main">
                     <Link href={item.buttonUrl} className="main-btn">

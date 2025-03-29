@@ -46,13 +46,20 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
     const userConsent = getCookie('userConsent');
 
+    const consent = localStorage.getItem('userConsent');
+
     if(!userConsent){
 
-      const timer = setTimeout(() => {
-        setShowCookieAlert(true);
-      }, 3000);
+      if (consent === 'accepted' || consent === 'rejected') {
+        setShowCookieAlert(false);
+      } else {
+        const timer = setTimeout(() => {
+          setShowCookieAlert(true);
+        }, 3000);
+        // setShowCookieAlert(true);
+        return () => clearTimeout(timer);
+      }
       
-      return () => clearTimeout(timer);
     }
     return;
   }, []);

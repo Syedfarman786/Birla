@@ -27,9 +27,9 @@ const HomeBuilding = ({ homeBuildingData }: IPropsHomeBuilding) => {
                   {homeBuildingData?.description}
                 </p>
                 <div className="xs:mx-auto items-center justify-center">
-                  <div className="main-btn">
+                  <div className="main-btn" style={{padding: "15px 25px"}}>
                     Learn More
-                    <svg
+                    {/* <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="22"
                       height="22.703"
@@ -66,7 +66,7 @@ const HomeBuilding = ({ homeBuildingData }: IPropsHomeBuilding) => {
                           />
                         </g>
                       </g>
-                    </svg>
+                    </svg> */}
                   </div>
                 </div>
               </div>

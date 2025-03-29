@@ -121,7 +121,7 @@ const HomeNewsRoom = ({ homeNewsroomData }: IPropsNewsroom) => {
             )}
             <span>{homeNewsroomData?.pin.date}</span>
             <h6>{homeNewsroomData?.pin.title}</h6>
-            <p className='lg:min-h-[60px]'>
+            <p>
               {homeNewsroomData?.pin.shortDescription}
             </p>
             <Link href={homeNewsroomData?.pin.link || ""} target="_blank" rel="noopener noreferrer" className="main-btn">

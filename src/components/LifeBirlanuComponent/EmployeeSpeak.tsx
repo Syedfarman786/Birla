@@ -202,7 +202,7 @@ const EmployeeSpeak = ({ lifeEmployee }: IPropsEmployeeSpeak) => {
 
     return (
         <>
-            <HomeCustomerSection testimonialData={lifeEmployee?.testimonials} testimonialDataStatus={lifeEmployee?.status} type={true} />
+            
             <section className="about-page-center-mode-slider-sec HomeProjectSec AboutWhoWeAreSec mb-[70px] EmployeeSpeak">
                 <div className="our-solution-sec !p-0">
                     <div className="container_">

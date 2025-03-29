@@ -436,7 +436,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                 <div className="bg-white flex gap-5 p-5 ResourcesTabCard" key={index}>
                                                     <img src={item.thumbnail} className="w-[100px] h-auto" />
                                                     <div>
-                                                        <p className="text-lg pr-5">{item.title}</p>
+                                                        <p className="text-lg pr-5 min-h-[55px]">{item.title}</p>
                                                         <button className="px-4 py-1 border-[1px] flex items-center mt-2 border-gray-400 text-gray-500 font-bold">
                                                             <img src="img/newsroom-download-icon.png" alt="" style={{ width: "17px", marginRight: "8px" }} />
                                                             <Link href={item.pdf} download target="_blank" rel="noopener noreferrer">

@@ -76,15 +76,15 @@
     grid-template-columns: 1fr 1fr;
     row-gap:0;
   }
-  .mobile-left-sec{
+  /* .mobile-left-sec{
     padding:20px;
     background: #f9f9f9;
     box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
-  }
-  .health-and-well-sec-main-sec .mobile-left-sec{
+  } */
+  /* .health-and-well-sec-main-sec .mobile-left-sec{
     background: #f9f9f9;
     box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
-  }
+  } */
   .mobile-left-sec img {
     width: 100%;
     /* width: auto; */
@@ -144,15 +144,16 @@
   }
   .education-sec .health-right-content-sec{
     padding:14px 30px 42px;
+    background: #f9f9f9;
   }
   .education-sec .mobile-medical-sec > div {
     padding: 0;
   }
   .education-sec .mobile-left-img-sec{
     height: 450px;
-    box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
-    padding: 20px;
-    background: #f9f9f9;
+    /* box-shadow: -5px 21px 13px -17px rgba(32, 33, 36, 0.28);
+    padding: 20px; */
+    /* background: #f9f9f9; */
   }
   .education-sec .mobile-right-img-sec{
     height: 450px;
