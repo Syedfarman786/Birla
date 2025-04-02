@@ -11,12 +11,13 @@ interface IPropsTestimonial {
   testimonialDataStatus?: string
   categoryData?: CategoryTestimonials;
   type?: boolean
+  testimonialDataHeading ?: string
 }
 
-const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryData, type = false }: IPropsTestimonial) => {
+const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryData, testimonialDataHeading, type = false }: IPropsTestimonial) => {
   const sliderRef = useRef<Slider>(null);
 
-  console.log(testimonialData, type, "---------testimonialData");
+  // console.log(testimonialDataHeading, type, "---------testimonialData");
   // Slider settings    
   function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
@@ -93,7 +94,7 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryD
   return (
     <section className="customer-sec-main my-[5%]">
       <div className="container_">
-        <h2 className="main-heading mb-10">{type ? "Testimonials" : categoryData?.heading}</h2>
+        <h2 className="main-heading mb-10">{type ? testimonialDataHeading : categoryData?.heading}</h2>
         {showData ? (
           <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider HomeTestiMainSec">
 

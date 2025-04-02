@@ -42,7 +42,7 @@ const LifeAtBirlaNu = () => {
             <AboutPagePagination items={breadcrumbData} />
             <BuildingFoundation lifeFoundation={lifeBirlaNuData?.foundation} />
             <PeopleBirlaNu lifePeople={lifeBirlaNuData?.peopleAtBirulaNu} />
-            <HomeCustomerSection testimonialData={lifeBirlaNuData?.employees?.testimonials} testimonialDataStatus={lifeBirlaNuData?.employees?.status} type={true} />
+            <HomeCustomerSection testimonialData={lifeBirlaNuData?.employees?.testimonials} testimonialDataStatus={lifeBirlaNuData?.employees?.status} testimonialDataHeading={lifeBirlaNuData?.employees.heading} type={true} />
             {/* <EmployeeSpeak lifeEmployee={lifeBirlaNuData?.employees} /> */}
             {/* <Link href="#" className="fixes-label">
                 Reach us

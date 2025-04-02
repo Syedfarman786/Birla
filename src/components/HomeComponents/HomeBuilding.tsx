@@ -13,7 +13,7 @@ const HomeBuilding = ({ homeBuildingData }: IPropsHomeBuilding) => {
   const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
   return (
-    <section className="home-banner-main home-building-sec HomeBuildingSec" id="csr-sec">
+    <section className="home-building-sec HomeBuildingSec" id="csr-sec">
       <div className="container_">
         <h2 className="main-heading" style={{ textTransform: "unset" }}>
           {homeBuildingData?.heading}

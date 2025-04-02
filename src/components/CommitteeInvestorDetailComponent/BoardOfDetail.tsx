@@ -12,7 +12,7 @@ const BoardOfDetail = ({informationDetail} : IPropsInformationDetail) =>{
           <>
         <div className="BoardOfDetailSec mb-20 mt-8">
             <div className="container_">
-                <h4 className="main-heading mb-5">{informationDetail?.departmentTitle}</h4>
+                <h4 className="main-heading mb-5">{informationDetail?.slug === "avanti-birla" ? "Brief Profile" : informationDetail?.departmentTitle}</h4>
                 <div className="BoardOfDetailSecInner">
                     <div className="CkBirlaSec">
                         <img src={informationDetail?.thumbnail} alt="" />

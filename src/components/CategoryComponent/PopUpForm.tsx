@@ -219,7 +219,7 @@ const PopupForm = ({ options }: any) => {
                                         {...register("enquiry")}
                                     />
                                     <button type="submit" className="bg-[#f3888c] text-[16px] mt-4 px-5 py-1 text-white font-bold border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" disabled={loading}>{loading ? 'Submitting...' : 'Submit'}</button>
-                                    <button type="button" className="px-5 py-1 text-[#000] border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" onClick={closePopup}>Cancel</button>
+                                    <button type="button" className="px-5 py-1 mt-4 text-[#000] border border-[#f3888c] transition-all duration-500 hover:bg-white hover:text-[#f3888c]" onClick={closePopup}>Cancel</button>
                                 </div>
                             </form>
                             {message && <p className='text-green-500'>{message}</p>}

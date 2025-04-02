@@ -321,7 +321,7 @@ p {
 .main-heading {
   text-align: center;
   color: var(--main-heading-color);
-  text-transform:capitalize;
+  /* text-transform:capitalize; */
 }
 .fixes-label {
   background: var(--red-color);

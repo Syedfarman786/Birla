@@ -43,7 +43,7 @@ const CommitteInvestorDetailPage = () => {
     return (
         <>
             <CommitteBanner heading={subCommitteeData?.data.name} />
-            <AboutPagePagination items={breadcrumbData} />
+            <AboutPagePagination items={subCommitteeData?.data.slug === "avanti-birla" ? [] : breadcrumbData} />
             <BoardOfDetail informationDetail={subCommitteeData?.data} />
             {/* <Link href="#" className="fixes-label">
                 Reach us
