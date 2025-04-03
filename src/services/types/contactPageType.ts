@@ -29,9 +29,26 @@ export interface OfficeInfo {
     status : number
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface ContactUsPageData {
     banner : ContactBanner,
     contactFormInfo : ContactFormInfo,
     contactInfo : ContactInfo,
     officeInfo : OfficeInfo[],
+    meta : Meta
 }

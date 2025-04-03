@@ -1,54 +1,81 @@
-"use client";
-import Link from "next/link";
-import AboutBanner from "../../components/AboutComponent/AboutBanner"
-import AboutPagePagination from "../../components/AboutComponent/AboutPagePagination";
-import BuildingFoundation from "../../components/LifeBirlanuComponent/BuildingFoundation";
-import EmployeeSpeak from "../../components/LifeBirlanuComponent/EmployeeSpeak";
-import PeopleBirlaNu from "../../components/LifeBirlanuComponent/PeopleBirlaNu";
+import LifeAtBirlaNuScreen from "@/components/LifeBirlanuComponent/LifeAtBirlaNuScreen";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { useEffect, useState } from "react";
 import { LifeBirlaNu } from "@/services/types/lifeBirlaNuPageType";
-import "../../components/LifeBirlanuComponent/style.css";
-import HomeCustomerSection from "@/components/HomeComponents/HomeCustomerSection";
-import { CategoryTestimonials } from "@/services/types/categoryPageType";
 
-const LifeAtBirlaNu = () => {
 
-    const [lifeBirlaNuData, setLifeBirlNuData] = useState<LifeBirlaNu | null>(null);
-
-    const getLifeAtBirlaNuData = async () => {
-        const response = await PageService.getPageContent<LifeBirlaNu>("/life");
-        // console.log(response, "-----------response");
-        setLifeBirlNuData(response);
+export async function generateMetadata() {
+    try {
+      const homePageData = await PageService.getPageContent<LifeBirlaNu>("life");
+      return {
+        title: homePageData?.meta?.metaTitle || "Default Title",
+        description: homePageData?.meta?.metaDescription || "Default description",
+        robots: homePageData?.meta?.metaRobots || "index, follow",
+        openGraph: {
+          title: homePageData?.meta?.ogTitle || homePageData?.meta?.metaTitle || "Default OG Title",
+          description: homePageData?.meta?.ogDescription || homePageData?.meta?.metaDescription || "Default OG Description",
+          url: homePageData?.meta?.ogUrl || "https://example.com",
+          images: [{
+            url: homePageData?.meta?.ogImage || "/default-og-image.jpg",
+          }],
+        },
+        twitter: {
+          title: homePageData?.meta?.twitterTitle || homePageData?.meta?.metaTitle || "Default Twitter Title",
+          description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
+          images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
+          card: homePageData?.meta?.twitterCard || "summary",
+        },
+        // ... other metadata fields
+      };
+    } catch (error) {
+      return {
+        title: "Default Title",
+        description: "Default description",
+      };
     }
+  }
+  
+  export default async function LifeAtBirlaNu() {
+    
+    return <LifeAtBirlaNuScreen />
+  }
 
-    useEffect(() => {
-        getLifeAtBirlaNuData();
-    }, [])
+// const LifeAtBirlaNu = () => {
 
-    const LifeBirlaNuBannerContent = {
-        heading: "People@BirlaNu",
-        description: "",
-        img: "/img/about-us-banner.png"
-    }
+//     const [lifeBirlaNuData, setLifeBirlNuData] = useState<LifeBirlaNu | null>(null);
 
-    const breadcrumbData = [
-        { label: "Home", href: "/" },
-        { label: "Life At BirlaNu" }
-    ]
-    return (
-        <>
-            <AboutBanner heading={lifeBirlaNuData?.banner.title} description={lifeBirlaNuData?.banner.description} mobileImg={lifeBirlaNuData?.banner.mobileBannerImage} desktopImg={lifeBirlaNuData?.banner.desktopBannerImage} status={lifeBirlaNuData?.banner.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            <BuildingFoundation lifeFoundation={lifeBirlaNuData?.foundation} />
-            <PeopleBirlaNu lifePeople={lifeBirlaNuData?.peopleAtBirulaNu} />
-            <HomeCustomerSection testimonialData={lifeBirlaNuData?.employees?.testimonials} testimonialDataStatus={lifeBirlaNuData?.employees?.status} testimonialDataHeading={lifeBirlaNuData?.employees.heading} type={true} />
-            {/* <EmployeeSpeak lifeEmployee={lifeBirlaNuData?.employees} /> */}
-            {/* <Link href="#" className="fixes-label">
-                Reach us
-            </Link> */}
-        </>
-    )
-}
+//     const getLifeAtBirlaNuData = async () => {
+//         const response = await PageService.getPageContent<LifeBirlaNu>("/life");
+//         // console.log(response, "-----------response");
+//         setLifeBirlNuData(response);
+//     }
 
-export default LifeAtBirlaNu;
+//     useEffect(() => {
+//         getLifeAtBirlaNuData();
+//     }, [])
+
+//     const LifeBirlaNuBannerContent = {
+//         heading: "People@BirlaNu",
+//         description: "",
+//         img: "/img/about-us-banner.png"
+//     }
+
+//     const breadcrumbData = [
+//         { label: "Home", href: "/" },
+//         { label: "Life At BirlaNu" }
+//     ]
+//     return (
+//         <>
+//             <AboutBanner heading={lifeBirlaNuData?.banner.title} description={lifeBirlaNuData?.banner.description} mobileImg={lifeBirlaNuData?.banner.mobileBannerImage} desktopImg={lifeBirlaNuData?.banner.desktopBannerImage} status={lifeBirlaNuData?.banner.status} />
+//             <AboutPagePagination items={breadcrumbData} />
+//             <BuildingFoundation lifeFoundation={lifeBirlaNuData?.foundation} />
+//             <PeopleBirlaNu lifePeople={lifeBirlaNuData?.peopleAtBirulaNu} />
+//             <HomeCustomerSection testimonialData={lifeBirlaNuData?.employees?.testimonials} testimonialDataStatus={lifeBirlaNuData?.employees?.status} testimonialDataHeading={lifeBirlaNuData?.employees.heading} type={true} />
+//             {/* <EmployeeSpeak lifeEmployee={lifeBirlaNuData?.employees} /> */}
+//             {/* <Link href="#" className="fixes-label">
+//                 Reach us
+//             </Link> */}
+//         </>
+//     )
+// }
+
+// export default LifeAtBirlaNu;

@@ -1,3 +1,19 @@
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface NewsroomCMSData{
     title : string,
     description : string,
@@ -6,7 +22,8 @@ export interface NewsroomCMSData{
     heading : string,
     phoneNumber : string,
     email : string,
-    status : number
+    status : number,
+    meta : Meta
 }
 
 export interface NewsroomNewsData{

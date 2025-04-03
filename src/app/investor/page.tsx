@@ -1,48 +1,77 @@
-"use client"
-import React, { useEffect, useState } from 'react';
-import AboutBanner from "../../components/AboutComponent/AboutBanner";
-import Link from 'next/link';
-import AboutPagePagination from "../../components/AboutComponent/AboutPagePagination";
-import InvestorPageTabSec from "../../components/InvestorComponent/InvestorPageTabSec";
-import CorporateGovernance from '../../components/InvestorComponent/CorporateGovernance';
-import ImageReport from '../../components/InvestorComponent/ImageReport';
-import { PageService } from '@/services/api/endpoints/pageService';
-import { InvestorPageData } from '@/services/types/investorPageType';
-import "../../components/InvestorComponent/style.css";
+import InvestorScreen from "@/components/InvestorComponent/InvestorScreen";
+import { PageService } from "@/services/api/endpoints/pageService";
+import { InvestorPageData } from "@/services/types/investorPageType";
 
 
-
-const InvestorPage = () => {
-    
-    const [investorData, setInvestorData] = useState<InvestorPageData | null>(null);
-    
-    const getInvestorData = async() => {
-        const response = await PageService.getPageContent<InvestorPageData>("/investor")
-        // console.log(response, "------response");
-        setInvestorData(response)
+export async function generateMetadata() {
+    try {
+      const homePageData = await PageService.getPageContent<InvestorPageData>("/investor");
+      return {
+        title: homePageData?.meta?.metaTitle || "Default Title",
+        description: homePageData?.meta?.metaDescription || "Default description",
+        robots: homePageData?.meta?.metaRobots || "index, follow",
+        openGraph: {
+          title: homePageData?.meta?.ogTitle || homePageData?.meta?.metaTitle || "Default OG Title",
+          description: homePageData?.meta?.ogDescription || homePageData?.meta?.metaDescription || "Default OG Description",
+          url: homePageData?.meta?.ogUrl || "https://example.com",
+          images: [{
+            url: homePageData?.meta?.ogImage || "/default-og-image.jpg",
+          }],
+        },
+        twitter: {
+          title: homePageData?.meta?.twitterTitle || homePageData?.meta?.metaTitle || "Default Twitter Title",
+          description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
+          images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
+          card: homePageData?.meta?.twitterCard || "summary",
+        },
+        // ... other metadata fields
+      };
+    } catch (error) {
+      return {
+        title: "Default Title",
+        description: "Default description",
+      };
     }
+  }
+  
+  export default async function InvestorPage() {
+    
+    return <InvestorScreen />
+  }
 
-    const breadcrumbData = [
-        { label: "Home", href: "/" },
-        { label: investorData?.banner.title }
-    ];
 
-    useEffect(() => {
-        getInvestorData();
-    }, [])
 
-    return (
-        <>
-            <AboutBanner heading={investorData?.banner.title} description={investorData?.banner.description} mobileImg={investorData?.banner.mobileBannerImage} desktopImg={investorData?.banner.desktopBannerImage} status={investorData?.banner.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            <InvestorPageTabSec financialData={investorData?.financialInfo} />
-            <ImageReport reportData={investorData?.insights} />
-            <CorporateGovernance governanceData={investorData?.governance} />
-            {/* <Link href="#" className="fixes-label">
-                Reach us
-            </Link> */}
-        </>
-    );
-};
+// const InvestorPage = () => {
+    
+//     const [investorData, setInvestorData] = useState<InvestorPageData | null>(null);
+    
+//     const getInvestorData = async() => {
+//         const response = await PageService.getPageContent<InvestorPageData>("/investor")
+//         // console.log(response, "------response");
+//         setInvestorData(response)
+//     }
 
-export default InvestorPage;
+//     const breadcrumbData = [
+//         { label: "Home", href: "/" },
+//         { label: investorData?.banner.title }
+//     ];
+
+//     useEffect(() => {
+//         getInvestorData();
+//     }, [])
+
+//     return (
+//         <>
+//             <AboutBanner heading={investorData?.banner.title} description={investorData?.banner.description} mobileImg={investorData?.banner.mobileBannerImage} desktopImg={investorData?.banner.desktopBannerImage} status={investorData?.banner.status} />
+//             <AboutPagePagination items={breadcrumbData} />
+//             <InvestorPageTabSec financialData={investorData?.financialInfo} />
+//             <ImageReport reportData={investorData?.insights} />
+//             <CorporateGovernance governanceData={investorData?.governance} />
+//             {/* <Link href="#" className="fixes-label">
+//                 Reach us
+//             </Link> */}
+//         </>
+//     );
+// };
+
+// export default InvestorPage;

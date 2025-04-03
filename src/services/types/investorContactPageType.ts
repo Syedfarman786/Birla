@@ -39,13 +39,30 @@ export interface InvestorSection1{
     investors : InvestorSubSection[]
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface InvestorPageData{
     isActive : number,
     section1 : InvestorSection1,
     section2 : InvestorSection2,
     section3 : InvestorSection3,
     slug : string,
-    title : string
+    title : string,
+    meta : Meta
 }
 
 export interface InvestorContactData{

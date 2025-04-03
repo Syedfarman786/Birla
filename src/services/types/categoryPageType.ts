@@ -70,6 +70,22 @@ export interface CategoryProducs{
     title : string
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface Data{
     admin_id : number,
     advantage : CategoryAdvantage,
@@ -89,7 +105,8 @@ export interface Data{
     testimonials : CategoryTestimonials,
     thumbnail : string,
     title : string,
-    updated_at : string
+    updated_at : string,
+    meta : Meta
 }
 
 

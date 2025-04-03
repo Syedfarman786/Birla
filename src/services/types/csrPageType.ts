@@ -59,9 +59,26 @@ export interface CSRHealth{
     sections : CSRHealthSection[]
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface CSRPageData{
     about : CSRAbout,
     banner : CSRBanner,
     community : CSRCommunity,
-    health : CSRHealth
+    health : CSRHealth,
+    meta : Meta
 }

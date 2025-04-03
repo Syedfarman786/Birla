@@ -89,9 +89,26 @@ export interface PeopleAtBirlaNu {
     title : string
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface LifeBirlaNu {
     banner : LifeBanner,
     employees : LifeEmployees
     foundation : LifeFoundation,
-    peopleAtBirulaNu : PeopleAtBirlaNu
+    peopleAtBirulaNu : PeopleAtBirlaNu,
+    meta : Meta
 }
