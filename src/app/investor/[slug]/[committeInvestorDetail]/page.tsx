@@ -1,55 +1,96 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import CommitteBanner from "../../../../components/CommitteeCompositionComponent/CommitteBanner";
-import AboutPagePagination from "../../../../components/AboutComponent/AboutPagePagination";
-import BoardOfDetail from "../../../../components/CommitteeInvestorDetailComponent/BoardOfDetail";
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
 import "../../../../components/CommitteeInvestorDetailComponent/style.css";
+import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
+import CommitteInvestorDetailScreen from "@/components/CommitteeInvestorDetailComponent/CommitteInvestorDetailScreen";
 
-const CommitteInvestorDetailPage = () => {
-    const params = useParams();
-    const router = useRouter();
-    const subCommittee = params.committeInvestorDetail as string;
-    const committee = params.slug as string;
-    // console.log(params, "--------params")
-    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
+export async function generateMetadata({ params }: { params: Promise<{ slug: string, committeInvestorDetail : string }> }) {
+  try {
+    const resolvedParams = await params; // Await params to resolve it
+    // console.log("Resolved Params:", resolvedParams); // Debugging
 
-    const [subCommitteeData, setSubCommitteeData] = useState<CommitteeDetail | null>(null)
-
-    const getInvestorDetailData = async() => {
-        const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${committee}/${subCommittee}`)
-        // console.log(response, "-------response");
-        setSubCommitteeData(response)
-
-        if (response.status == 400) {
-            router.push(`/investor/${committee}`);
-        }
+    if (!resolvedParams?.slug || !resolvedParams.committeInvestorDetail) {
+      throw new Error("Category param is missing");
     }
 
-    useEffect(() => {
-        getInvestorDetailData();
-    }, [])
+    const directorSlug = resolvedParams.slug; 
+    const committeDetailSlug = resolvedParams.committeInvestorDetail; 
 
-    const breadcrumbData = [
-        { label: "Home", href: "/" },
-        { label: "Investor", href: `${WEB_BASE_URL}/investor` },
-        { label: "Board Of Director", href: `${WEB_BASE_URL}/investor/board-of-directors` },
-        { label: subCommitteeData?.data.name },
-    ];
-
-    return (
-        <>
-            <CommitteBanner heading={subCommitteeData?.data.name} />
-            <AboutPagePagination items={subCommitteeData?.data.slug === "avanti-birla" ? [] : breadcrumbData} />
-            <BoardOfDetail informationDetail={subCommitteeData?.data} />
-            {/* <Link href="#" className="fixes-label">
-                Reach us
-            </Link> */}
-        </>
-    );
+    // console.log("Category Slug:", resolvedParams); // Debugging
+    const homePageData = await PageService.getPageContent<CommitteeDetail>(`/investor/${directorSlug}/${committeDetailSlug}`);
+    return {
+      title: homePageData?.data?.meta?.metaTitle || "Default Title",
+      description: homePageData?.data?.meta?.metaDescription || "Default description",
+      robots: homePageData?.data?.meta?.metaRobots || "index, follow",
+      openGraph: {
+        title: homePageData?.data?.meta?.ogTitle || homePageData?.data?.meta?.metaTitle || "Default OG Title",
+        description: homePageData?.data?.meta?.ogDescription || homePageData?.data?.meta?.metaDescription || "Default OG Description",
+        url: homePageData?.data?.meta?.ogUrl || "https://example.com",
+        images: [{
+          url: homePageData?.data?.meta?.ogImage || "/default-og-image.jpg",
+        }],
+      },
+      twitter: {
+        title: homePageData?.data?.meta?.twitterTitle || homePageData?.data?.meta?.metaTitle || "Default Twitter Title",
+        description: homePageData?.data?.meta?.twitterDescription || homePageData?.data?.meta?.metaDescription || "Default Twitter Description",
+        images: homePageData?.data?.meta?.twitterImage || "/default-twitter-image.jpg",
+        card: homePageData?.data?.meta?.twitterCard || "summary",
+      },
+      // ... other metadata fields
+    };
+  } catch (error) {
+    return {
+      title: "Default Title",
+      description: "Default description",
+    };
+  }
 }
 
-export default CommitteInvestorDetailPage;
+export default async function CommitteInvestorDetailPage() {
+  
+  return <CommitteInvestorDetailScreen />
+}
+
+// const CommitteInvestorDetailPage = () => {
+//     const params = useParams();
+//     const router = useRouter();
+//     const subCommittee = params.committeInvestorDetail as string;
+//     const committee = params.slug as string;
+//     // console.log(params, "--------params")
+//     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
+
+//     const [subCommitteeData, setSubCommitteeData] = useState<CommitteeDetail | null>(null)
+
+//     const getInvestorDetailData = async() => {
+//         const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${committee}/${subCommittee}`)
+//         // console.log(response, "-------response");
+//         setSubCommitteeData(response)
+
+//         if (response.status == 400) {
+//             router.push(`/investor/${committee}`);
+//         }
+//     }
+
+//     useEffect(() => {
+//         getInvestorDetailData();
+//     }, [])
+
+//     const breadcrumbData = [
+//         { label: "Home", href: "/" },
+//         { label: "Investor", href: `${WEB_BASE_URL}/investor` },
+//         { label: "Board Of Director", href: `${WEB_BASE_URL}/investor/board-of-directors` },
+//         { label: subCommitteeData?.data.name },
+//     ];
+
+//     return (
+//         <>
+//             <CommitteBanner heading={subCommitteeData?.data.name} />
+//             <AboutPagePagination items={subCommitteeData?.data.slug === "avanti-birla" ? [] : breadcrumbData} />
+//             <BoardOfDetail informationDetail={subCommitteeData?.data} />
+//             {/* <Link href="#" className="fixes-label">
+//                 Reach us
+//             </Link> */}
+//         </>
+//     );
+// }
+
+// export default CommitteInvestorDetailPage;

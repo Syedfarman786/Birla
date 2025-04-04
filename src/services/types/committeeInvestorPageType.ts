@@ -50,11 +50,28 @@ export interface OtherDepartment{
     title : string,
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface CommitteePageData{
     firstCommittees : FirstCommittees[],
     firstDeparment : FirstDeparment,
     otherCommittees : OtherCommittees,
     otherDepartment : OtherDepartment[],
+     meta : Meta
 }
 
 export interface CommitteeInvestor {

@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
     const categorySlug = resolvedParams.category; // Now category is resolved
     const homePageData = await PageService.getPageContent<CategoryData>(`category/${categorySlug}`);
-    console.log("Home Page Data:", homePageData); // Debugging
+    // console.log("Home Page Data:", homePageData); // Debugging
 
     return {
       title: homePageData?.data?.meta?.metaTitle || "Default Title",

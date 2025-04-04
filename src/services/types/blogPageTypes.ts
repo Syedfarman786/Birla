@@ -33,13 +33,30 @@ export interface BlogCommitment{
     title : string
 }
 
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface BlogCMS{
     commitment : BlogCommitment,
     description : string,
     desktopBannerImage : string,
     mobileBannerImage : string,
     status : number,
-    title : string
+    title : string,
+    meta : Meta
 }
 
 export interface BlogPageData{
