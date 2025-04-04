@@ -1,51 +1,90 @@
-"use client";
-import Link from "next/link";
-import AboutBanner from "../../../components/AboutComponent/AboutBanner"
-import AboutPagePagination from "../../../components/AboutComponent/AboutPagePagination";
-import BlogDetail from "../../../components/BlogDetailComponet/BlogDetail";
-import BlogAlsoLike from "../../../components/BlogDetailComponet/BlogAlsoLike";
-import { useEffect, useState } from "react";
-import { BlogDetailResponse } from "@/services/types/blogDetailPageType";
 import { PageService } from "@/services/api/endpoints/pageService";
-import { useParams } from "next/navigation";
 import "../../../components/BlogDetailComponet/style.css";
+import { BlogDetailResponse } from "@/services/types/blogDetailPageType";
+import BlogDetailScreen from "@/components/BlogDetailComponet/BlogDetailScreen";
 
-const BlogDetailsPage = () => {
-
-    const params = useParams()
-    const blogDetailSlug = params["blog-detail"] as string;
-    console.log(params, "---------blogslug");
-    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
-
-    const [blogDetailData, setBlogDetailData] = useState<BlogDetailResponse | null>(null);
-
-    useEffect(() => {
-        getBlogDetailData();
-    }, [])
-
-    const getBlogDetailData = async () => {
-        const response = await PageService.getPageContent<BlogDetailResponse>(`/blog/${blogDetailSlug}`);
-        // console.log(response, "----------response")
-        setBlogDetailData(response);
+export async function generateMetadata({ params }: { params: Promise<{ ["blog-detail"]: string }> }) {
+    try {
+      const resolvedParams = await params; // Await params to resolve it
+      // console.log("Resolved Params:", resolvedParams); // Debugging
+  
+    //   if (!resolvedParams?.slug) {
+    //     throw new Error("Category param is missing");
+    //   }
+  
+      const directorSlug = resolvedParams['blog-detail'];
+  
+    //   console.log("Category Slug:", directorSlug); // Debugging
+      const homePageData = await PageService.getPageContent<BlogDetailResponse>(`/blog/${directorSlug}`);
+      return {
+        title: homePageData?.data?.blog?.meta?.metaTitle || "Default Title",
+        description: homePageData?.data?.blog?.meta?.metaDescription || "Default description",
+        robots: homePageData?.data?.blog?.meta?.metaRobots || "index, follow",
+        openGraph: {
+          title: homePageData?.data?.blog?.meta?.ogTitle || homePageData?.data?.blog?.meta?.metaTitle || "Default OG Title",
+          description: homePageData?.data?.blog?.meta?.ogDescription || homePageData?.data?.blog?.meta?.metaDescription || "Default OG Description",
+          url: homePageData?.data?.blog?.meta?.ogUrl || "https://example.com",
+          images: [{
+            url: homePageData?.data?.blog?.meta?.ogImage || "/default-og-image.jpg",
+          }],
+        },
+        twitter: {
+          title: homePageData?.data?.blog?.meta?.twitterTitle || homePageData?.data?.blog?.meta?.metaTitle || "Default Twitter Title",
+          description: homePageData?.data?.blog?.meta?.twitterDescription || homePageData?.data?.blog?.meta?.metaDescription || "Default Twitter Description",
+          images: homePageData?.data?.blog?.meta?.twitterImage || "/default-twitter-image.jpg",
+          card: homePageData?.data?.blog?.meta?.twitterCard || "summary",
+        },
+        // ... other metadata fields
+      };
+    } catch (error) {
+      return {
+        title: "Default Title",
+        description: "Default description",
+      };
     }
+  }
+  
+  export default async function BlogDetailsPage() {
+    
+    return <BlogDetailScreen />
+  }
 
-    const breadcrumbData = [
-        { label: "Home", href: "/"},
-        { label: "Blog", href: `${WEB_BASE_URL}/blog`},
-        { label: blogDetailData?.data.blog.title }
-    ];
+// const BlogDetailsPage = () => {
 
-    return (
-        <>
-            <AboutBanner heading={blogDetailData?.data.blog.title} description={blogDetailData?.data.blog.shortDescription} desktopImg={blogDetailData?.data.blog.thumbnail} mobileImg={blogDetailData?.data.blog.thumbnail} status={blogDetailData?.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            {/* <Link href="#" className="fixes-label">
-                Reach Us
-            </Link> */}
-            <BlogDetail blogDetail={blogDetailData?.data} />
-            <BlogAlsoLike blogAlsoLike={blogDetailData?.data.relatedBlogs} />
-        </>
-    )
-}
+//     const params = useParams()
+//     const blogDetailSlug = params["blog-detail"] as string;
+//     console.log(params, "---------blogslug");
+//     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
-export default BlogDetailsPage;
+//     const [blogDetailData, setBlogDetailData] = useState<BlogDetailResponse | null>(null);
+
+//     useEffect(() => {
+//         getBlogDetailData();
+//     }, [])
+
+//     const getBlogDetailData = async () => {
+//         const response = await PageService.getPageContent<BlogDetailResponse>(`/blog/${blogDetailSlug}`);
+//         // console.log(response, "----------response")
+//         setBlogDetailData(response);
+//     }
+
+//     const breadcrumbData = [
+//         { label: "Home", href: "/"},
+//         { label: "Blog", href: `${WEB_BASE_URL}/blog`},
+//         { label: blogDetailData?.data.blog.title }
+//     ];
+
+//     return (
+//         <>
+//             <AboutBanner heading={blogDetailData?.data.blog.title} description={blogDetailData?.data.blog.shortDescription} desktopImg={blogDetailData?.data.blog.thumbnail} mobileImg={blogDetailData?.data.blog.thumbnail} status={blogDetailData?.status} />
+//             <AboutPagePagination items={breadcrumbData} />
+//             {/* <Link href="#" className="fixes-label">
+//                 Reach Us
+//             </Link> */}
+//             <BlogDetail blogDetail={blogDetailData?.data} />
+//             <BlogAlsoLike blogAlsoLike={blogDetailData?.data.relatedBlogs} />
+//         </>
+//     )
+// }
+
+// export default BlogDetailsPage;

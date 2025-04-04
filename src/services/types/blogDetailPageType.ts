@@ -1,3 +1,19 @@
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface BlogData {
     id : number,
     admin_id : number,
@@ -12,6 +28,7 @@ export interface BlogData {
     created_at : string,
     updated_at : string,
     categoryTitle : string,
+    meta : Meta
 }
 
 export interface LatestBlogData {

@@ -1,3 +1,19 @@
+export interface Meta {
+    metaTitle : string,
+    metaDescription : string,
+    canonicalUrl : string,
+    ogTitle : string,
+    ogDescription: string,
+    ogImage : string,
+    ogUrl : string,
+    twitterTitle : string,
+    twitterDescription : string,
+    twitterImage : string,
+    schemaData : string,
+    twitterCard : string,
+    metaRobots : string,
+}
+
 export interface CommitteeDetailData{
     admin_id : number,
     created_at : string,
@@ -14,7 +30,8 @@ export interface CommitteeDetailData{
     shortDescription : string,
     slug : string,
     thumbnail : string,
-    updated_at : string
+    updated_at : string,
+    meta : Meta
 }
 
 export interface CommitteeDetail{
