@@ -99,12 +99,26 @@ export async function generateMetadata(): Promise<Metadata> {
       icons: {
         icon: settings.data?.favicon || "https://default-favicon.jpg",
       },
+      robots: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     };
   } catch (error) {
     return {
       title: "BIRLANU",
       icons: {
         icon: "https://default-favicon.jpg",
+      },
+      robots: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
       },
     };
   }

@@ -238,7 +238,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                         <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white">
                                                             <Link href={item.link !== null ? item.link : `/newsroom/${item.slug}`}
                                                                 target={item.link !== null ? "_blank" : "_self"}
-                                                                rel={item.link !== null ? "noopener noreferrer" : undefined}>
+                                                                rel={item.link !== null ? "noopener noreferrer nofollow" : undefined}>
                                                                     Read more
                                                             </Link>
                                                         </button>

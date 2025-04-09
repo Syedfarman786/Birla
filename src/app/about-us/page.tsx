@@ -14,10 +14,11 @@ import AboutUsScreen from "@/components/AboutComponent/AboutScreen";
 export async function generateMetadata() {
   try {
     const homePageData = await PageService.getPageContent<AboutPageData>("about-us");
+    const canonicalUrl = `https://birlanu.com/about-us`;
     return {
       title: homePageData?.meta?.metaTitle || "Default Title",
       description: homePageData?.meta?.metaDescription || "Default description",
-      robots: homePageData?.meta?.metaRobots || "index, follow",
+      // robots: homePageData?.meta?.metaRobots || "index, follow",
       openGraph: {
         title: homePageData?.meta?.ogTitle || homePageData?.meta?.metaTitle || "Default OG Title",
         description: homePageData?.meta?.ogDescription || homePageData?.meta?.metaDescription || "Default OG Description",
@@ -31,6 +32,9 @@ export async function generateMetadata() {
         description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
         images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
         card: homePageData?.meta?.twitterCard || "summary",
+      },
+      alternates: {
+        canonical: canonicalUrl,
       },
       // ... other metadata fields
     };

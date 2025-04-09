@@ -4,40 +4,44 @@ import { LifeBirlaNu } from "@/services/types/lifeBirlaNuPageType";
 
 
 export async function generateMetadata() {
-    try {
-      const homePageData = await PageService.getPageContent<LifeBirlaNu>("life");
-      return {
-        title: homePageData?.meta?.metaTitle || "Default Title",
-        description: homePageData?.meta?.metaDescription || "Default description",
-        robots: homePageData?.meta?.metaRobots || "index, follow",
-        openGraph: {
-          title: homePageData?.meta?.ogTitle || homePageData?.meta?.metaTitle || "Default OG Title",
-          description: homePageData?.meta?.ogDescription || homePageData?.meta?.metaDescription || "Default OG Description",
-          url: homePageData?.meta?.ogUrl || "https://example.com",
-          images: [{
-            url: homePageData?.meta?.ogImage || "/default-og-image.jpg",
-          }],
-        },
-        twitter: {
-          title: homePageData?.meta?.twitterTitle || homePageData?.meta?.metaTitle || "Default Twitter Title",
-          description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
-          images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
-          card: homePageData?.meta?.twitterCard || "summary",
-        },
-        // ... other metadata fields
-      };
-    } catch (error) {
-      return {
-        title: "Default Title",
-        description: "Default description",
-      };
-    }
+  try {
+    const homePageData = await PageService.getPageContent<LifeBirlaNu>("life");
+    const canonicalUrl = `https://birlanu.com/people`;
+    return {
+      title: homePageData?.meta?.metaTitle || "Default Title",
+      description: homePageData?.meta?.metaDescription || "Default description",
+      // robots: homePageData?.meta?.metaRobots || "index, follow",
+      openGraph: {
+        title: homePageData?.meta?.ogTitle || homePageData?.meta?.metaTitle || "Default OG Title",
+        description: homePageData?.meta?.ogDescription || homePageData?.meta?.metaDescription || "Default OG Description",
+        url: homePageData?.meta?.ogUrl || "https://example.com",
+        images: [{
+          url: homePageData?.meta?.ogImage || "/default-og-image.jpg",
+        }],
+      },
+      twitter: {
+        title: homePageData?.meta?.twitterTitle || homePageData?.meta?.metaTitle || "Default Twitter Title",
+        description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
+        images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
+        card: homePageData?.meta?.twitterCard || "summary",
+      },
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      // ... other metadata fields
+    };
+  } catch (error) {
+    return {
+      title: "Default Title",
+      description: "Default description",
+    };
   }
-  
-  export default async function LifeAtBirlaNu() {
-    
-    return <LifeAtBirlaNuScreen />
-  }
+}
+
+export default async function LifeAtBirlaNu() {
+
+  return <LifeAtBirlaNuScreen />
+}
 
 // const LifeAtBirlaNu = () => {
 

@@ -3,7 +3,7 @@ import "../../../../components/CommitteeInvestorDetailComponent/style.css";
 import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
 import CommitteInvestorDetailScreen from "@/components/CommitteeInvestorDetailComponent/CommitteInvestorDetailScreen";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string, committeInvestorDetail : string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string, committeInvestorDetail: string }> }) {
   try {
     const resolvedParams = await params; // Await params to resolve it
     // console.log("Resolved Params:", resolvedParams); // Debugging
@@ -12,15 +12,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       throw new Error("Category param is missing");
     }
 
-    const directorSlug = resolvedParams.slug; 
-    const committeDetailSlug = resolvedParams.committeInvestorDetail; 
+    const directorSlug = resolvedParams.slug;
+    const committeDetailSlug = resolvedParams.committeInvestorDetail;
 
     // console.log("Category Slug:", resolvedParams); // Debugging
     const homePageData = await PageService.getPageContent<CommitteeDetail>(`/investor/${directorSlug}/${committeDetailSlug}`);
+    const canonicalUrl = `https://birlanu.com/investor/${directorSlug}/${committeDetailSlug}`;
     return {
       title: homePageData?.data?.meta?.metaTitle || "Default Title",
       description: homePageData?.data?.meta?.metaDescription || "Default description",
-      robots: homePageData?.data?.meta?.metaRobots || "index, follow",
+      // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
       openGraph: {
         title: homePageData?.data?.meta?.ogTitle || homePageData?.data?.meta?.metaTitle || "Default OG Title",
         description: homePageData?.data?.meta?.ogDescription || homePageData?.data?.meta?.metaDescription || "Default OG Description",
@@ -35,6 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         images: homePageData?.data?.meta?.twitterImage || "/default-twitter-image.jpg",
         card: homePageData?.data?.meta?.twitterCard || "summary",
       },
+      alternates: {
+        canonical: canonicalUrl,
+      },
       // ... other metadata fields
     };
   } catch (error) {
@@ -46,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function CommitteInvestorDetailPage() {
-  
+
   return <CommitteInvestorDetailScreen />
 }
 

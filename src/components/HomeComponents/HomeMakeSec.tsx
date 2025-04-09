@@ -285,7 +285,7 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                             <div key={index} className={`company-content-slides-main ${activeTab === index ? 'active' : ''}`} id={`tab${index + 1}`}>
                                 {isMobile ? (
                                     <div className="web-content-sec">
-                                        <h3 className="for-mobile">{tab.name}</h3>
+                                        {/* <h3 className="for-mobile">{tab.name}</h3> */}
                                         <div className="webImg">
                                             <img src={tab.image} alt={tab.name} />
                                         </div>

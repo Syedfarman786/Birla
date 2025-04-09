@@ -29,7 +29,10 @@ const DirectBenificiarSec = ({ benefitData }: IPropsBenefitData) => {
                 </div>
 
 
-                <div className="direct-sec">
+                <div className={`direct-sec ${benefitData.section.left.status === 1 && benefitData.section.right.status !== 1
+                        ? "!flex justify-center"
+                        : ""
+                    }`}>
                     {benefitData.section.left.status === 1 && (
 
                         <div className="direct-sec-left">
