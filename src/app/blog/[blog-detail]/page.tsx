@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ["blog-de
       return {
         title: homePageData?.data?.blog?.meta?.metaTitle || "Default Title",
         description: homePageData?.data?.blog?.meta?.metaDescription || "Default description",
-        robots: homePageData?.data?.blog?.meta?.metaRobots || "index, follow",
+        // robots: homePageData?.data?.blog?.meta?.metaRobots || "index, follow",
         openGraph: {
           title: homePageData?.data?.blog?.meta?.ogTitle || homePageData?.data?.blog?.meta?.metaTitle || "Default OG Title",
           description: homePageData?.data?.blog?.meta?.ogDescription || homePageData?.data?.blog?.meta?.metaDescription || "Default OG Description",

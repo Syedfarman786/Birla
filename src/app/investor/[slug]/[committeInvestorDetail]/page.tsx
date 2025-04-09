@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
       title: homePageData?.data?.meta?.metaTitle || "Default Title",
       description: homePageData?.data?.meta?.metaDescription || "Default description",
-      robots: homePageData?.data?.meta?.metaRobots || "index, follow",
+      // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
       openGraph: {
         title: homePageData?.data?.meta?.ogTitle || homePageData?.data?.meta?.metaTitle || "Default OG Title",
         description: homePageData?.data?.meta?.ogDescription || homePageData?.data?.meta?.metaDescription || "Default OG Description",

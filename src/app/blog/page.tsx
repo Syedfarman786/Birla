@@ -10,7 +10,7 @@ export async function generateMetadata() {
       return {
         title: homePageData?.cms?.meta?.metaTitle || "Default Title",
         description: homePageData?.cms?.meta?.metaDescription || "Default description",
-        robots: homePageData?.cms?.meta?.metaRobots || "index, follow",
+        // robots: homePageData?.cms?.meta?.metaRobots || "index, follow",
         openGraph: {
           title: homePageData?.cms?.meta?.ogTitle || homePageData?.cms?.meta?.metaTitle || "Default OG Title",
           description: homePageData?.cms?.meta?.ogDescription || homePageData?.cms?.meta?.metaDescription || "Default OG Description",

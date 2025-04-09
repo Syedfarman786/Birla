@@ -99,12 +99,20 @@ export async function generateMetadata(): Promise<Metadata> {
       icons: {
         icon: settings.data?.favicon || "https://default-favicon.jpg",
       },
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   } catch (error) {
     return {
       title: "BIRLANU",
       icons: {
         icon: "https://default-favicon.jpg",
+      },
+      robots: {
+        index: false,
+        follow: false,
       },
     };
   }
