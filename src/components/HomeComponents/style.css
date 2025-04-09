@@ -229,6 +229,9 @@
   width: auto;
   text-align: center;
 }
+.company-tab-heading a:first-child{
+  border-left: 0;
+}
 .company-tab-heading a:last-child {
   border-right: 0;
 }

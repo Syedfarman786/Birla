@@ -92,6 +92,8 @@ import { headers } from "next/headers";
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
+  const isStaging = process.env.NEXT_PUBLIC_ENV === 'staging';
+
   try {
     const settings = await PageService.getPageContent<Settings>("/setting");
     return {
@@ -100,8 +102,11 @@ export async function generateMetadata(): Promise<Metadata> {
         icon: settings.data?.favicon || "https://default-favicon.jpg",
       },
       robots: {
-        index: false,
-        follow: false,
+        index: !isStaging,
+        follow: !isStaging,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
       },
     };
   } catch (error) {
@@ -111,8 +116,11 @@ export async function generateMetadata(): Promise<Metadata> {
         icon: "https://default-favicon.jpg",
       },
       robots: {
-        index: false,
-        follow: false,
+        index: !isStaging,
+        follow: !isStaging,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
       },
     };
   }

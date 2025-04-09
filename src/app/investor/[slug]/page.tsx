@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         const investorSlug = resolvedParams.slug; // Now category is resolved
         console.log("Home Page Data:", investorSlug);
         const homePageData = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector>(`investor/${investorSlug}`);
+        const canonicalUrl = `https://birlanu.com/investor/${investorSlug}`;
         return {
             title: homePageData?.data?.meta?.metaTitle || "Default Title",
             description: homePageData?.data?.meta?.metaDescription || "Default description",
@@ -35,6 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
                 description: homePageData?.data?.meta?.twitterDescription || homePageData?.data?.meta?.metaDescription || "Default Twitter Description",
                 images: homePageData?.data?.meta?.twitterImage || "/default-twitter-image.jpg",
                 card: homePageData?.data?.meta?.twitterCard || "summary",
+            },
+            alternates: {
+                canonical: canonicalUrl,
             },
             // ... other metadata fields
         };

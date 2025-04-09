@@ -141,18 +141,31 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                             })}
                                         </Slider>
                                     ) : (
-                                        <div className="grid grid-cols-3 xs:grid xs:grid-cols-1 gap-5">
+                                        // <div className="grid grid-cols-3 xs:grid xs:grid-cols-1 gap-5">
+                                        //     {productsData?.products.map((item, index) => {
+                                        //         return (
+                                        //             <div className="our-solution-card" key={index}>
+                                        //                 <img src={item.thumbnail} />
+                                        //                 <div>
+                                        //                     <h3>{item.title}</h3>
+                                        //                     <p className="line-clamp-4">{item.shortDescription}</p>
+                                        //                     {/* <Link href="#" className="main-btn">Know more</Link> */}
+                                        //                 </div>
+                                        //             </div>
+                                        //         )
+                                        //     })}
+                                        // </div>
+                                        <div className="flex flex-wrap justify-center gap-5 lg:gap-20">
                                             {productsData?.products.map((item, index) => {
                                                 return (
-                                                    <div className="our-solution-card" key={index}>
-                                                        <img src={item.thumbnail} />
+                                                    <div className="our-solution-card w-full sm:w-[45%] lg:w-[23%]" key={index}>
+                                                        <img src={item.thumbnail} className="w-full" />
                                                         <div>
                                                             <h3>{item.title}</h3>
                                                             <p className="line-clamp-4">{item.shortDescription}</p>
-                                                            {/* <Link href="#" className="main-btn">Know more</Link> */}
                                                         </div>
                                                     </div>
-                                                )
+                                                );
                                             })}
                                         </div>
                                     )}

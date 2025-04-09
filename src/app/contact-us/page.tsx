@@ -6,6 +6,7 @@ import { ContactUsPageData } from "@/services/types/contactPageType";
 export async function generateMetadata() {
     try {
       const homePageData = await PageService.getPageContent<ContactUsPageData>("contact-us");
+      const canonicalUrl = `https://birlanu.com/contact-us`;
       return {
         title: homePageData?.meta?.metaTitle || "Default Title",
         description: homePageData?.meta?.metaDescription || "Default description",
@@ -23,6 +24,9 @@ export async function generateMetadata() {
           description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
           images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
           card: homePageData?.meta?.twitterCard || "summary",
+        },
+        alternates: {
+          canonical: canonicalUrl,
         },
         // ... other metadata fields
       };

@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ["blog-de
   
     //   console.log("Category Slug:", directorSlug); // Debugging
       const homePageData = await PageService.getPageContent<BlogDetailResponse>(`/blog/${directorSlug}`);
+      const canonicalUrl = `https://birlanu.com/blog/${directorSlug}`;
       return {
         title: homePageData?.data?.blog?.meta?.metaTitle || "Default Title",
         description: homePageData?.data?.blog?.meta?.metaDescription || "Default description",
@@ -33,6 +34,9 @@ export async function generateMetadata({ params }: { params: Promise<{ ["blog-de
           description: homePageData?.data?.blog?.meta?.twitterDescription || homePageData?.data?.blog?.meta?.metaDescription || "Default Twitter Description",
           images: homePageData?.data?.blog?.meta?.twitterImage || "/default-twitter-image.jpg",
           card: homePageData?.data?.blog?.meta?.twitterCard || "summary",
+        },
+        alternates: {
+          canonical: canonicalUrl,
         },
         // ... other metadata fields
       };

@@ -7,6 +7,7 @@ import { BlogPageData } from "@/services/types/blogPageTypes";
 export async function generateMetadata() {
     try {
       const homePageData = await PageService.getPageContent<BlogPageData>("blog");
+      const canonicalUrl = `https://birlanu.com/blog`;
       return {
         title: homePageData?.cms?.meta?.metaTitle || "Default Title",
         description: homePageData?.cms?.meta?.metaDescription || "Default description",
@@ -24,6 +25,9 @@ export async function generateMetadata() {
           description: homePageData?.cms?.meta?.twitterDescription || homePageData?.cms?.meta?.metaDescription || "Default Twitter Description",
           images: homePageData?.cms?.meta?.twitterImage || "/default-twitter-image.jpg",
           card: homePageData?.cms?.meta?.twitterCard || "summary",
+        },
+        alternates: {
+          canonical: canonicalUrl,
         },
         // ... other metadata fields
       };

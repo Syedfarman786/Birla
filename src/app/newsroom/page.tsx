@@ -6,6 +6,7 @@ import { NewroomCMS } from "@/services/types/newroomPageType";
 export async function generateMetadata() {
     try {
       const homePageData = await PageService.getPageContent<NewroomCMS>("newsroom");
+      const canonicalUrl = `https://birlanu.com/newsroom`;
     //   console.log(homePageData, "homePageData") 
       return {
         title: homePageData?.data?.meta?.metaTitle || "Default Title",
@@ -24,6 +25,9 @@ export async function generateMetadata() {
           description: homePageData?.data?.meta?.twitterDescription || homePageData?.data?.meta?.metaDescription || "Default Twitter Description",
           images: homePageData?.data?.meta?.twitterImage || "/default-twitter-image.jpg",
           card: homePageData?.data?.meta?.twitterCard || "summary",
+        },
+        alternates: {
+          canonical: canonicalUrl,
         },
         // ... other metadata fields
       };

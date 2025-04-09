@@ -26,6 +26,7 @@ import HomeScreen from "@/components/HomeComponents/HomeScreen";
 export async function generateMetadata() {
   try {
     const homePageData = await PageService.getPageContent<HomePageData>("/home");
+    const canonicalUrl = `https://birlanu.com/`;
     return {
       title: homePageData?.meta?.metaTitle || "Default Title",
       description: homePageData?.meta?.metaDescription || "Default description",
@@ -43,6 +44,9 @@ export async function generateMetadata() {
         description: homePageData?.meta?.twitterDescription || homePageData?.meta?.metaDescription || "Default Twitter Description",
         images: homePageData?.meta?.twitterImage || "/default-twitter-image.jpg",
         card: homePageData?.meta?.twitterCard || "summary",
+      },
+      alternates: {
+        canonical: canonicalUrl,
       },
       // ... other metadata fields
     };
