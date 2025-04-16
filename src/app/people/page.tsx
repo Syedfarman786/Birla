@@ -44,8 +44,6 @@ export default async function LifeAtBirlaNu() {
   try {
     const response = await PageService.getPageContent<LifeBirlaNu>("life");
 
-    // console.log(response, "--------response");
-
     if (!response) {
       return NotFound();
     }
