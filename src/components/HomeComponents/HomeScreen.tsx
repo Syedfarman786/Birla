@@ -9,45 +9,51 @@ import HomeNewsRoom from "./HomeNewsRoom";
 import HomeMakeSec from "./HomeMakeSec";
 import HomeProjectSec from "./HomeProjectSec";
 import { HomePageData } from "@/services/types/homePageTypes";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-interface HomeContentProps {
-    initialData: HomePageData | null;
+interface IPropsHomeData {
+    homeData: HomePageData | null;
 }
 
 
-const HomeScreen = () => {
+const HomeScreen = ({homeData} : IPropsHomeData) => {
 
-    const [homePageData, setHomePageData] = useState<HomePageData | null>(null);
+    // const { data } = usePageContent("/home");
+    // const [homePageData, setHomePageData] = useState<HomePageData | null>(null);
 
 
-    const homeData = async () => {
-        try {
-            const responseData = await PageService.getPageContent<HomePageData>("/home");
-            // console.log(responseData, "---------responseData");
-            setHomePageData(responseData);
-        } catch (error) {
-            console.log("Error fetching page data:", error);
-        }
-    }
+    // const homeData = async () => {
+    //     try {
+    //         const responseData = await PageService.getPageContent<HomePageData>("/home");
+    //         // console.log(responseData, "---------responseData");
+    //         setHomePageData(responseData);
+    //     } catch (error) {
+    //         console.log("Error fetching page data:", error);
+    //     }
+    // }
 
-    useEffect(() => {
-        homeData();
-    }, [])
+    // useEffect(() => {
+    //     homeData();
+    // }, [])
 
-    const meta = homePageData?.meta;
+    // const meta = data?.meta;
 
     return (
         <>
+            {/* {notFound  ? NotFound() : (
+                <> */}
+                    {/* <Meta meta={homePageData?.meta} /> */}
 
-            {/* <Meta meta={homePageData?.meta} /> */}
-
-            <HomeBanner homeBannerData={homePageData?.banner} />
-            <InfoGrid homeInfoGrid={homePageData?.features} />
-            <HomeOurSolution homeProductsData={homePageData?.products} />
-            <HomeMakeSec homeMakeData={homePageData?.about} />
-            <HomeProjectSec homeProjectData={homePageData?.projects} />
-            <HomeBuilding homeBuildingData={homePageData?.csr} />
-            <HomeNewsRoom homeNewsroomData={homePageData?.newsroom} />
+                    <HomeBanner homeBannerData={homeData?.banner} />
+                    <InfoGrid homeInfoGrid={homeData?.features} />
+                    <HomeOurSolution homeProductsData={homeData?.products} />
+                    <HomeMakeSec homeMakeData={homeData?.about} />
+                    <HomeProjectSec homeProjectData={homeData?.projects} />
+                    <HomeBuilding homeBuildingData={homeData?.csr} />
+                    <HomeNewsRoom homeNewsroomData={homeData?.newsroom} />
+                {/* </>
+            )} */}
             {/* <AlertPopUp /> */}
             {/* <PopUp /> */}
             {/* <Link href="/contact-us" className="fixes-label">

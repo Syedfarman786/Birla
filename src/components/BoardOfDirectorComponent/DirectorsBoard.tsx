@@ -23,7 +23,7 @@ const DirectorBoardPage = ({ directorData }: IPropsCommittee) => {
 
     return (
         <>
-            <CommitteBanner heading={"Board Of Directors"} />
+            <CommitteBanner heading={"Board of Directors"} />
             <AboutPagePagination items={breadcrumbData} />
             <BoardOfDirector boardData={directorData?.data} />
         </>

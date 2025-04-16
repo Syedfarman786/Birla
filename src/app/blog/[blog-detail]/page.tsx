@@ -2,6 +2,7 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import "../../../components/BlogDetailComponet/style.css";
 import { BlogDetailResponse } from "@/services/types/blogDetailPageType";
 import BlogDetailScreen from "@/components/BlogDetailComponet/BlogDetailScreen";
+import NotFound from "@/app/[...not-found]/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ ["blog-detail"]: string }> }) {
     try {
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ["blog-de
       const homePageData = await PageService.getPageContent<BlogDetailResponse>(`/blog/${directorSlug}`);
       const canonicalUrl = `https://birlanu.com/blog/${directorSlug}`;
       return {
-        title: homePageData?.data?.blog?.meta?.metaTitle || "Default Title",
+        title: homePageData?.data?.blog?.meta?.metaTitle || "BirlaNu",
         description: homePageData?.data?.blog?.meta?.metaDescription || "Default description",
         // robots: homePageData?.data?.blog?.meta?.metaRobots || "index, follow",
         openGraph: {
@@ -42,15 +43,31 @@ export async function generateMetadata({ params }: { params: Promise<{ ["blog-de
       };
     } catch (error) {
       return {
-        title: "Default Title",
+        title: "BirlaNu",
         description: "Default description",
       };
     }
   }
   
-  export default async function BlogDetailsPage() {
+  export default async function BlogDetailsPage({ params }: { params: Promise<{ ["blog-detail"]: string }> }) {
     
-    return <BlogDetailScreen />
+    const resolvedParams = await params; 
+      const directorSlug = resolvedParams['blog-detail'];
+      try {
+          const response = await PageService.getPageContent<BlogDetailResponse>(`/blog/${directorSlug}`);
+      
+          // console.log(response, "--------response");
+      
+          if (!response || !response.data || Object.keys(response.data).length === 0) {
+            return NotFound();
+          }
+      
+          //return <SolutionScreen data={response.data} />;
+          return <BlogDetailScreen blogDetailData={response} />
+        } catch (error) {
+          console.error("Category fetch error:", error);
+          return NotFound();
+        }
   }
 
 // const BlogDetailsPage = () => {

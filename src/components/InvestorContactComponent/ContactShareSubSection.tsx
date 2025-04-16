@@ -20,9 +20,9 @@ const ContactShareSubSection = ({ shareSubData }: IPropsShareSub) => {
                     </p> */}
                 </div>
                 <div className="bg-[#ECE9E4] p-10">
-                    <p className="text-[20px] text-[#363636]" style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>
-                        {shareSubData?.right.title}
-                    </p>
+                    <p className="text-[20px] text-[#363636]" style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }} dangerouslySetInnerHTML={{ __html: shareSubData?.right.title || "" }}/>
+                        {/* {shareSubData?.right.title}
+                    </p> */}
                     <p className="text-[#363636] mt-4">
                         {shareSubData?.right.address}
                     </p>

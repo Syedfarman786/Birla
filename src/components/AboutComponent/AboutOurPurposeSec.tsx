@@ -10,37 +10,37 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
 
     // console.log(aboutPurposeSec,"-------------about")
 
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef(null);
+    // const [isVisible, setIsVisible] = useState(false);
+    // const ref = useRef(null);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    console.log("Is Intersecting:", entry.isIntersecting);
-                    if (entry.isIntersecting) {
-                        if (!isVisible) {
-                            setIsVisible(true);
-                        }
+    // useEffect(() => {
+    //     const observer = new IntersectionObserver(
+    //         (entries) => {
+    //             entries.forEach((entry) => {
+    //                 // console.log("Is Intersecting:", entry.isIntersecting);
+    //                 if (entry.isIntersecting) {
+    //                     if (!isVisible) {
+    //                         setIsVisible(true);
+    //                     }
 
-                    }
-                });
-            },
-            {
-                threshold: 0.2,
-            }
-        );
+    //                 }
+    //             });
+    //         },
+    //         {
+    //             threshold: 0.2,
+    //         }
+    //     );
 
-        if (ref.current) {
-            observer.observe(ref.current);
-        }
+    //     if (ref.current) {
+    //         observer.observe(ref.current);
+    //     }
 
-        return () => {
-            if (ref.current) {
-                observer.unobserve(ref.current);
-            }
-        };
-    }, []);
+    //     return () => {
+    //         if (ref.current) {
+    //             observer.unobserve(ref.current);
+    //         }
+    //     };
+    // }, []);
 
     if(!aboutPurposeSec?.status){
         return null;
@@ -54,9 +54,8 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                     <div className="second-tab-mobile">
                         <div className="vision-sec-inner-main">
                             <div className="tab-mission-vision-sec">
-                                <div ref={ref}
-                                    className={`mission-sec ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
-                                `}>
+                                <div
+                                    className={`mission-sec`}>
                                     <h5>
                                         <img src={aboutPurposeSec?.vision.image} className="invisible" alt="" />
                                         {aboutPurposeSec?.vision.heading}
@@ -74,9 +73,8 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                                     </div>
                                 </div>
                             </div>
-                                <div ref={ref}
-                                    className={`mission-sec mission-left ${isVisible ? "animate__animated animate__fadeInLeftBig animate__delay-0.5s" : ""}
-                                `}>
+                                <div
+                                    className={`mission-sec mission-left`}>
                                     <h5>
                                         <img src={aboutPurposeSec?.value.image} className="invisible" alt="" />
                                         {aboutPurposeSec?.value.heading}
@@ -86,9 +84,8 @@ const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
                                 </div>
                             </div>
                         </div>
-                        <div ref={ref}
-                            className={`values-sec for-desktop ${isVisible ? "animate__animated animate__fadeInRightBig animate__delay-0.5s" : ""}
-                        `}>
+                        <div
+                            className={`values-sec for-desktop`}>
                             <span className="diamond-icon">
                                 <img src={aboutPurposeSec?.mission.image} className="invisible" alt="" />
                                 {aboutPurposeSec?.mission.heading}

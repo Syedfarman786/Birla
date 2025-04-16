@@ -80,6 +80,7 @@
   .company-tab-heading {
     display: flex;
     align-items: center;
+    justify-content: center;
   }
   .company-tab-heading a {
     font-size: 15px;

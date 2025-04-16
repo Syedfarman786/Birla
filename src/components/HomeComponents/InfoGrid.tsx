@@ -87,18 +87,18 @@ const InfoGrid = ({homeInfoGrid} : IPropsHomeInfo) => {
                             ref={(el) => {
                                 refs.current[index] = el!;
                             }}
-                            className={`animate__animated ${visibleItems.includes(index.toString())
-                                ? index % 2 === 0
-                                    ? "animate__fadeInUp"
-                                    : "animate__fadeInUp"
-                                : ""
-                                } animate__delay-0.5s animate__slower`}
+                            // className={`animate__animated ${visibleItems.includes(index.toString())
+                            //     ? index % 2 === 0
+                            //         ? "animate__fadeInUp"
+                            //         : "animate__fadeInUp"
+                            //     : ""
+                            //     } animate__delay-0.5s animate__slower`}
                         >
                             <img src={item.image} alt="" className="mx-auto" />
                             <div>
                                 <span className="text-[--red-color] text-lg font-[--AvenirLTStd-Heavy]" dangerouslySetInnerHTML={{ __html: item.title }} />
                                 <br />
-                                {<p dangerouslySetInnerHTML={{ __html: item.description }} />}
+                                <p dangerouslySetInnerHTML={{ __html: item.description }} />
                             </div>
                         </div>
                     ))}

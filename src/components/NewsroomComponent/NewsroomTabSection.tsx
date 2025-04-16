@@ -25,10 +25,12 @@ interface IPropsNews {
     currentPage: number,
     handlePrevious: () => void,
     handleNext: () => void,
-    handlePageChange: (page: number) => void
+    handlePageChange: (page: number) => void,
+    setSearchQuery: (search: string) => void,
+    handleSearch: () => void
 }
 
-const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handlePageChange, handlePrevious }: IPropsNews) => {
+const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handlePageChange, handlePrevious, setSearchQuery, handleSearch }: IPropsNews) => {
     const [activeTab, setActivetab] = useState(0);
     const [selectedTab, setSelectedTab] = useState(tabs[0]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -123,14 +125,18 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                         </div>
                         <div className={`flex justify-between items-center`}>
                             {activeTab === 0 ? (
-                                <>
+                                <div className="flex">
                                     <input
                                         type="text"
                                         placeholder="Search here"
-                                        className="bg-[#EEEEEE] p-2"
+                                        className="bg-[#EEEEEE] px-2"
+                                        onChange={(e) => setSearchQuery(e.target.value)}
                                     />
-                                    <FontAwesomeIcon icon={faSearch} className="text-white p-3 bg-[var(--choco-color)]" />
-                                </>
+                                    <button onClick={handleSearch} className="text-white p-4 bg-[var(--choco-color)]">
+                                        <FontAwesomeIcon icon={faSearch}/>
+                                    </button>
+                                    {/* <FontAwesomeIcon icon={faSearch} className="text-white p-3 bg-[var(--choco-color)]" /> */}
+                                </div>
                             ) : activeTab === 1 ? (
                                 <>
                                     <div
@@ -239,7 +245,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                                             <Link href={item.link !== null ? item.link : `/newsroom/${item.slug}`}
                                                                 target={item.link !== null ? "_blank" : "_self"}
                                                                 rel={item.link !== null ? "noopener noreferrer nofollow" : undefined}>
-                                                                    Read more
+                                                                Read more
                                                             </Link>
                                                         </button>
                                                     </div>
@@ -362,7 +368,7 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                             </div>
                             <div className={`company-content-slides-main second-tab-mobile-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
                                 <div>
-                                    {Object.entries(pressData?.data || {}).sort(([yearA],[yearB]) => parseInt(yearB) - parseInt(yearA)).map(([year, articles], index) => (
+                                    {Object.entries(pressData?.data || {}).sort(([yearA], [yearB]) => parseInt(yearB) - parseInt(yearA)).map(([year, articles], index) => (
                                         <div key={year} className="PressReleaseTabSlides" style={{ background: "#f9f9f9", padding: "14px 20px" }}>
                                             <h6
                                                 className="font-semibold text-m mb-5 text-black flex justify-between items-center gap-5 cursor-pointer"

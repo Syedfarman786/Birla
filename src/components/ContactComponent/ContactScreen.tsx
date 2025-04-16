@@ -10,36 +10,48 @@ import { PageService } from '@/services/api/endpoints/pageService';
 import { ContactUsPageData } from '@/services/types/contactPageType';
 import "../../components/ContactComponent/style.css";
 import AboutBanner from '@/components/AboutComponent/AboutBanner';
+import { usePageContent } from '@/utils/hooks/usePageContent';
+import NotFound from '@/app/[...not-found]/page';
 
-const ContactScreen = () => {
+interface IPropsContactData {
+  contactData : ContactUsPageData | null;
+}
 
-    const [contactPageData, setContactPageData] = useState<ContactUsPageData | null>(null)
 
-    const getContactData = async() => {
-        const response = await PageService.getPageContent<ContactUsPageData>("/contact-us");
-        // console.log(response, "----------contact")
-        setContactPageData(response);
-    }
+const ContactScreen = ({contactData} : IPropsContactData) => {
 
-    useEffect(() => {
-        getContactData();
-    }, [])
+    // const { data } = usePageContent("/contact-us");
+    // const [contactPageData, setContactPageData] = useState<ContactUsPageData | null>(null)
+
+    // const getContactData = async() => {
+    //     const response = await PageService.getPageContent<ContactUsPageData>("/contact-us");
+    //     // console.log(response, "----------contact")
+    //     setContactPageData(response);
+    // }
+
+    // useEffect(() => {
+    //     getContactData();
+    // }, [])
 
 
     const breadcrumbData = [
         { label: "Home", href: "/" },
-        { label: contactPageData?.banner.title }
+        { label: contactData?.banner.title }
     ];
     return (
         <>
-            <AboutBanner heading={contactPageData?.banner.title} description={contactPageData?.banner.description} desktopImg={contactPageData?.banner.desktopBannerImage} mobileImg={contactPageData?.banner.mobileBannerImage} status={contactPageData?.banner.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            {/* <Link href="#" className="fixes-label">
+            {/* {notFound ? NotFound : (
+                <> */}
+                    <AboutBanner heading={contactData?.banner.title} description={contactData?.banner.description} desktopImg={contactData?.banner.desktopBannerImage} mobileImg={contactData?.banner.mobileBannerImage} status={contactData?.banner.status} />
+                    <AboutPagePagination items={breadcrumbData} />
+                    {/* <Link href="#" className="fixes-label">
                 Reach Us
-            </Link> */}
-            <ContactDetails contactDetails={contactPageData?.contactInfo} />
-            <OfficeAddress officeDetails={contactPageData?.officeInfo} />
-            <ContactForm contactForm={contactPageData?.contactFormInfo} />
+                </Link> */}
+                    <ContactDetails contactDetails={contactData?.contactInfo} />
+                    <OfficeAddress officeDetails={contactData?.officeInfo} />
+                    <ContactForm contactForm={contactData?.contactFormInfo} />
+                {/* </>
+            )} */}
         </>
     );
 }

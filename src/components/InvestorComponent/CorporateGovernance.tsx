@@ -33,7 +33,7 @@ const CorporateGovernance = ({ governanceData }: IPropsGovernance) => {
     const [thumbnailSlider, setThumbnailSlider] = useState<Slider>();
     const [activeSlide, setActiveSlide] = useState(0);
 
-    console.log(governanceData?.data, "-----------governanceData");
+    // console.log(governanceData?.data, "-----------governanceData");
 
     useEffect(() => {
         if (mainSliderRef.current && thumbnailSliderRef.current) {

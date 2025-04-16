@@ -1,6 +1,7 @@
 import LifeAtBirlaNuScreen from "@/components/LifeBirlanuComponent/LifeAtBirlaNuScreen";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { LifeBirlaNu } from "@/services/types/lifeBirlaNuPageType";
+import NotFound from "../[...not-found]/page";
 
 
 export async function generateMetadata() {
@@ -8,7 +9,7 @@ export async function generateMetadata() {
     const homePageData = await PageService.getPageContent<LifeBirlaNu>("life");
     const canonicalUrl = `https://birlanu.com/people`;
     return {
-      title: homePageData?.meta?.metaTitle || "Default Title",
+      title: homePageData?.meta?.metaTitle || "BirlaNu",
       description: homePageData?.meta?.metaDescription || "Default description",
       // robots: homePageData?.meta?.metaRobots || "index, follow",
       openGraph: {
@@ -32,7 +33,7 @@ export async function generateMetadata() {
     };
   } catch (error) {
     return {
-      title: "Default Title",
+      title: "BirlaNu",
       description: "Default description",
     };
   }
@@ -40,7 +41,21 @@ export async function generateMetadata() {
 
 export default async function LifeAtBirlaNu() {
 
-  return <LifeAtBirlaNuScreen />
+  try {
+    const response = await PageService.getPageContent<LifeBirlaNu>("life");
+
+    // console.log(response, "--------response");
+
+    if (!response) {
+      return NotFound();
+    }
+
+    //return <SolutionScreen data={response.data} />;
+    return <LifeAtBirlaNuScreen peopleData={response} />
+  } catch (error) {
+    console.error("Category fetch error:", error);
+    return NotFound();
+  }
 }
 
 // const LifeAtBirlaNu = () => {

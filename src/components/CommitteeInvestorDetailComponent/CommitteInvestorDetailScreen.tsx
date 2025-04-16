@@ -7,8 +7,14 @@ import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
 import CommitteBanner from "../CommitteeCompositionComponent/CommitteBanner";
 import AboutPagePagination from "../AboutComponent/AboutPagePagination";
 import BoardOfDetail from "./BoardOfDetail";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-const CommitteInvestorDetailScreen = () => {
+interface IPropsCommitteeDetailData{
+    detailData : CommitteeDetail | null;
+}
+
+const CommitteInvestorDetailScreen = ({detailData} : IPropsCommitteeDetailData) => {
     const params = useParams();
     const router = useRouter();
     const subCommittee = params.committeInvestorDetail as string;
@@ -16,34 +22,39 @@ const CommitteInvestorDetailScreen = () => {
     // console.log(params, "--------params")
     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
-    const [subCommitteeData, setSubCommitteeData] = useState<CommitteeDetail | null>(null)
+    // const { data } = usePageContent(`/investor/${committee}/${subCommittee}`);
+    // const [subCommitteeData, setSubCommitteeData] = useState<CommitteeDetail | null>(null)
 
-    const getInvestorDetailData = async() => {
-        const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${committee}/${subCommittee}`)
-        // console.log(response, "-------response");
-        setSubCommitteeData(response)
+    // const getInvestorDetailData = async() => {
+    //     const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${committee}/${subCommittee}`)
+    //     // console.log(response, "-------response");
+    //     setSubCommitteeData(response)
 
-        if (response.status == 400) {
-            router.push(`/investor/${committee}`);
-        }
-    }
+    //     if (response.status == 400) {
+    //         router.push(`/investor/${committee}`);
+    //     }
+    // }
 
-    useEffect(() => {
-        getInvestorDetailData();
-    }, [])
+    // useEffect(() => {
+    //     getInvestorDetailData();
+    // }, [])
 
     const breadcrumbData = [
         { label: "Home", href: "/" },
         { label: "Investor", href: `${WEB_BASE_URL}/investor` },
         { label: "Board Of Director", href: `${WEB_BASE_URL}/investor/board-of-directors` },
-        { label: subCommitteeData?.data.name },
+        { label: detailData?.data.name },
     ];
 
     return (
         <>
-            <CommitteBanner heading={subCommitteeData?.data.name} />
-            <AboutPagePagination items={subCommitteeData?.data.slug === "avanti-birla" ? [] : breadcrumbData} />
-            <BoardOfDetail informationDetail={subCommitteeData?.data} />
+            {/* {notFound ? NotFound() : (
+                <> */}
+                    <CommitteBanner heading={detailData?.data.name} />
+                    <AboutPagePagination items={detailData?.data.slug === "avanti-birla" ? [] : breadcrumbData} />
+                    <BoardOfDetail informationDetail={detailData?.data} />
+                {/* </>
+            )} */}
             {/* <Link href="#" className="fixes-label">
                 Reach us
             </Link> */}

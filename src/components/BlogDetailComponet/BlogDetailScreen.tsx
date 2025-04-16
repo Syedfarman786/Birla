@@ -7,41 +7,54 @@ import AboutBanner from "../AboutComponent/AboutBanner";
 import AboutPagePagination from "../AboutComponent/AboutPagePagination";
 import BlogDetail from "./BlogDetail";
 import BlogAlsoLike from "./BlogAlsoLike";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-const BlogDetailScreen = () => {
+interface IPropsBlogDetailData {
+    blogDetailData: BlogDetailResponse | null;
+}
+
+
+const BlogDetailScreen = ({blogDetailData} : IPropsBlogDetailData) => {
 
     const params = useParams()
     const blogDetailSlug = params["blog-detail"] as string;
     // console.log(params, "---------blogslug");
     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
-    const [blogDetailData, setBlogDetailData] = useState<BlogDetailResponse | null>(null);
+    // const { data } = usePageContent(`/blog/${blogDetailSlug}`);
 
-    useEffect(() => {
-        getBlogDetailData();
-    }, [])
+    // const [blogDetailData, setBlogDetailData] = useState<BlogDetailResponse | null>(null);
 
-    const getBlogDetailData = async () => {
-        const response = await PageService.getPageContent<BlogDetailResponse>(`/blog/${blogDetailSlug}`);
-        // console.log(response, "----------response")
-        setBlogDetailData(response);
-    }
+    // useEffect(() => {
+    //     getBlogDetailData();
+    // }, [])
+
+    // const getBlogDetailData = async () => {
+    //     const response = await PageService.getPageContent<BlogDetailResponse>(`/blog/${blogDetailSlug}`);
+    //     // console.log(response, "----------response")
+    //     setBlogDetailData(response);
+    // }
 
     const breadcrumbData = [
-        { label: "Home", href: "/"},
-        { label: "Blog", href: `${WEB_BASE_URL}/blog`},
+        { label: "Home", href: "/" },
+        { label: "Blog", href: `${WEB_BASE_URL}/blog` },
         { label: blogDetailData?.data.blog.title }
     ];
 
     return (
         <>
-            <AboutBanner heading={blogDetailData?.data.blog.title} description={blogDetailData?.data.blog.shortDescription} desktopImg={blogDetailData?.data.blog.thumbnail} mobileImg={blogDetailData?.data.blog.thumbnail} status={blogDetailData?.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            {/* <Link href="#" className="fixes-label">
+            {/* {notFound ? NotFound : (
+                <> */}
+                    <AboutBanner heading={blogDetailData?.data.blog.title} description={blogDetailData?.data.blog.shortDescription} desktopImg={blogDetailData?.data.blog.thumbnail} mobileImg={blogDetailData?.data.blog.thumbnail} status={blogDetailData?.status} />
+                    <AboutPagePagination items={breadcrumbData} />
+                    {/* <Link href="#" className="fixes-label">
                 Reach Us
-            </Link> */}
-            <BlogDetail blogDetail={blogDetailData?.data} />
-            <BlogAlsoLike blogAlsoLike={blogDetailData?.data.relatedBlogs} />
+                </Link> */}
+                    <BlogDetail blogDetail={blogDetailData?.data} />
+                    <BlogAlsoLike blogAlsoLike={blogDetailData?.data.relatedBlogs} />
+                {/* </>
+            )} */}
         </>
     )
 }
