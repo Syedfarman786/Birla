@@ -8,36 +8,47 @@ import HealthAndWellness from "../../components/CsrComponent/HealthAndWellness";
 import EducationSec from "../../components/CsrComponent/EducationSec";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { CSRPageData } from "@/services/types/csrPageType";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-const CSRScreen = () => {
+interface IPropsCSRData {
+    csrData : CSRPageData | null;
+}
 
-    const [csrData, setCSRData] = useState<CSRPageData | null>(null)
+const CSRScreen = ({csrData} : IPropsCSRData) => {
 
-    const getCSRData = async() => {
-        const response = await PageService.getPageContent<CSRPageData>("/csr");
-        // console.log(response, "----------response");
-        setCSRData(response);
-    }
+    // const { data } = usePageContent("/csr");
+    // const [csrData, setCSRData] = useState<CSRPageData | null>(null)
 
-    useEffect(() => {
-        getCSRData();
-    }, [])
+    // const getCSRData = async() => {
+    //     const response = await PageService.getPageContent<CSRPageData>("/csr");
+    //     // console.log(response, "----------response");
+    //     setCSRData(response);
+    // }
 
-const breadcrumbData = [
-    { label: "Home", href: "/" },
-    { label: csrData?.banner.title },
-];
+    // useEffect(() => {
+    //     getCSRData();
+    // }, [])
 
-return (
-    <>
-    <AboutBanner heading={csrData?.banner.title} description={csrData?.banner.description} desktopImg={csrData?.banner.desktopBannerImage} mobileImg={csrData?.banner.mobileBannerImage} status={csrData?.banner.status} />
-    <AboutPagePagination items={breadcrumbData} />
-    {/* <Link href="#" className="fixes-label">Reach us</Link> */}
-    <DirectBenificiarSec benefitData={csrData?.about} />
-    <HealthAndWellness healthData={csrData?.health} />
-    <EducationSec educationData={csrData?.community} />
-    </>
-);
+    const breadcrumbData = [
+        { label: "Home", href: "/" },
+        { label: csrData?.banner.title },
+    ];
+
+    return (
+        <>
+            {/* {notFound ? NotFound : (
+                <> */}
+                    <AboutBanner heading={csrData?.banner.title} description={csrData?.banner.description} desktopImg={csrData?.banner.desktopBannerImage} mobileImg={csrData?.banner.mobileBannerImage} status={csrData?.banner.status} />
+                    <AboutPagePagination items={breadcrumbData} />
+                    {/* <Link href="#" className="fixes-label">Reach us</Link> */}
+                    <DirectBenificiarSec benefitData={csrData?.about} />
+                    <HealthAndWellness healthData={csrData?.health} />
+                    <EducationSec educationData={csrData?.community} />
+                {/* </>
+            )} */}
+        </>
+    );
 
 }
 

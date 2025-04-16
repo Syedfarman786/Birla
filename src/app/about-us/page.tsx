@@ -10,13 +10,14 @@ import { AboutPageData } from "@/services/types/aboutPageTypes";
 import "../../components/AboutComponent/style.css";
 import HomeBanner from "@/components/HomeComponents/HomeBanner";
 import AboutUsScreen from "@/components/AboutComponent/AboutScreen";
+import NotFound from "../[...not-found]/page";
 
 export async function generateMetadata() {
   try {
     const homePageData = await PageService.getPageContent<AboutPageData>("about-us");
     const canonicalUrl = `https://birlanu.com/about-us`;
     return {
-      title: homePageData?.meta?.metaTitle || "Default Title",
+      title: homePageData?.meta?.metaTitle || "BirlaNu",
       description: homePageData?.meta?.metaDescription || "Default description",
       // robots: homePageData?.meta?.metaRobots || "index, follow",
       openGraph: {
@@ -40,15 +41,29 @@ export async function generateMetadata() {
     };
   } catch (error) {
     return {
-      title: "Default Title",
+      title: "BirlaNu",
       description: "Default description",
     };
   }
 }
 
 export default async function AboutUsPage() {
-  
-  return <AboutUsScreen />
+
+  try {
+    const response = await PageService.getPageContent<AboutPageData>("about-us");
+
+    // console.log(response, "--------response");
+
+    if (!response) {
+      return NotFound();
+    }
+
+    //return <SolutionScreen data={response.data} />;
+    return <AboutUsScreen aboutData={response} />
+  } catch (error) {
+    console.error("Category fetch error:", error);
+    return NotFound();
+  }
 }
 
 // const AboutUsPage = () => {

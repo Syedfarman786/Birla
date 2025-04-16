@@ -1,6 +1,7 @@
 import NewsroomScreen from "@/components/NewsroomComponent/NewsroomScreen";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { NewroomCMS } from "@/services/types/newroomPageType";
+import NotFound from "../[...not-found]/page";
 
 
 export async function generateMetadata() {
@@ -9,7 +10,7 @@ export async function generateMetadata() {
       const canonicalUrl = `https://birlanu.com/newsroom`;
     //   console.log(homePageData, "homePageData") 
       return {
-        title: homePageData?.data?.meta?.metaTitle || "Default Title",
+        title: homePageData?.data?.meta?.metaTitle || "BirlaNu",
         description: homePageData?.data?.meta?.metaDescription || "Default description",
         // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
         openGraph: {
@@ -33,15 +34,29 @@ export async function generateMetadata() {
       };
     } catch (error) {
       return {
-        title: "Default Title",
+        title: "BirlaNu",
         description: "Default description",
       };
     }
   }
   
   export default async function NewsroomPage() {
-    
-    return <NewsroomScreen />
+
+    try {
+      const response = await PageService.getPageContent<NewroomCMS>("newsroom");
+  
+      // console.log(response, "--------response");
+  
+      if (!response) {
+        return NotFound();
+      }
+  
+      //return <SolutionScreen data={response.data} />;
+      return <NewsroomScreen newsroomData={response} />
+    } catch (error) {
+      console.error("Category fetch error:", error);
+      return NotFound();
+    }
   }
 
 

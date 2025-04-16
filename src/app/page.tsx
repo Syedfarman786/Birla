@@ -17,6 +17,7 @@ import { PageService } from "@/services/api/endpoints/pageService";
 // import { Metadata } from "next";
 // import Meta from "@/components/HeaderFooter/Meta";
 import HomeScreen from "@/components/HomeComponents/HomeScreen";
+import NotFound from "./[...not-found]/page";
 // import AlertPopUp from "@/components/HomeComponents/AlertPopUp";
 
 // export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export async function generateMetadata() {
     const homePageData = await PageService.getPageContent<HomePageData>("/home");
     const canonicalUrl = `https://birlanu.com/`;
     return {
-      title: homePageData?.meta?.metaTitle || "Default Title",
+      title: homePageData?.meta?.metaTitle || "BirlaNu",
       description: homePageData?.meta?.metaDescription || "Default description",
       // robots: homePageData?.meta?.metaRobots || "index, follow",
       openGraph: {
@@ -52,15 +53,29 @@ export async function generateMetadata() {
     };
   } catch (error) {
     return {
-      title: "Default Title",
+      title: "BirlaNu",
       description: "Default description",
     };
   }
 }
 
 export default async function HomePage() {
-  
-  return <HomeScreen />
+
+  try {
+    const response = await PageService.getPageContent<HomePageData>("/home");
+
+    // console.log(response, "--------response");
+
+    if (!response) {
+      return NotFound();
+    }
+
+    //return <SolutionScreen data={response.data} />;
+    return <HomeScreen homeData={response} />
+  } catch (error) {
+    console.error("Category fetch error:", error);
+    return NotFound();
+  }
 }
 
 // const HomePage = () => {

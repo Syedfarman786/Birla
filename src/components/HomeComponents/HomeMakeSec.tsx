@@ -137,11 +137,23 @@ const CompanyProfile = ({ homeMakeData }: IPropsHomeMake) => {
                         <h3 className={`for-desktops`}>{homeMakeData?.heading}</h3>
                         {/* <p>{homeMakeData?.sectionDescription}</p> */}
                         <div className="what-makes-us-description" dangerouslySetInnerHTML={{ __html: homeMakeData?.sectionDescription }} />
-                        <div className="make-top-img-sec">
-                            <img src={homeMakeData?.awardImage1} alt="" />
+                        {homeMakeData.awardImages.length < 4 ? (
+                            <div className="make-top-img-sec">
+                                <img src={homeMakeData?.awardImage1} alt="" />
+                                <img src={homeMakeData?.awardImage2} alt="" />
+                                <img src={homeMakeData?.awardImage3} alt="" />
+                                {/* <img src={homeMakeData?.awardImage3} alt="" /> */}
+                            </div>
+                        ) : (
+                            <div className="make-top-img-sec !grid-cols-5 !w-full">
+                                {homeMakeData?.awardImages?.map((image, index) => {
+                                    return <img src={image} alt="" key={index} />
+                                })}
+                                {/* <img src={homeMakeData?.awardImage1} alt="" />
                             <img src={homeMakeData?.awardImage2} alt="" />
-                            <img src={homeMakeData?.awardImage3} alt="" />
-                        </div>
+                            <img src={homeMakeData?.awardImage3} alt="" /> */}
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="company-tab-heading for-desktop">

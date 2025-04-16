@@ -28,6 +28,7 @@ export interface About {
     awardImage1 : string,
     awardImage2 : string,
     awardImage3 : string,
+    awardImages : [],
     sectionDescription : string,
     sections : Section[],
 }

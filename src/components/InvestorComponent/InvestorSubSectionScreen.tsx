@@ -10,57 +10,70 @@ import DirectorBoardPage from "@/components/BoardOfDirectorComponent/DirectorsBo
 import CommitteInvestorDetailPage from "../BoardMeetingComponent/BoardMeeting";
 import InvestorContact from "../InvestorContactComponent/InvestorContact";
 import CommittePage from "../CommitteeCompositionComponent/CommitteeComposition";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-interface InvestorType {
-    data: BoardMeeting | InvestorPageData | CommitteeInvestor; // Add missing types if needed
-    message: string;
-    status: number;
-    template: string;
+// interface InvestorType {
+//     data: BoardMeeting | InvestorPageData | CommitteeInvestor; // Add missing types if needed
+//     message: string;
+//     status: number;
+//     template: string;
+// }
+
+interface IPropsInvestorData {
+    investorData: BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector | null;
 }
 
-const InvestorSubSectionScreen = () => {
+const InvestorSubSectionScreen = ({investorData} : IPropsInvestorData) => {
 
     const params = useParams()
     const router = useRouter();
     const slug = params["slug"] as string;
     // console.log(params, "---------slug");
 
-    const [investorSubData, setInvestorSubData] = useState<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector | null>(null);
+    // const { data } = usePageContent(`/investor/${slug}`);
 
-    const getBoardMeetingData = async () => {
-        try {
-            const response = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector>(`/investor/${slug}`);
-            // console.log(response, "------------response");
-            setInvestorSubData(response);
+    // const [investorSubData, setInvestorSubData] = useState<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector | null>(null);
 
-            if (response.status === 400) {
-                router.push("/investor");
-            }
-        } catch (error) {
-            console.error("Error fetching data:", error);
-            router.push("/investor"); // Redirect on error
+    // const getBoardMeetingData = async () => {
+    //     try {
+    //         const response = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector>(`/investor/${slug}`);
+    //         // console.log(response, "------------response");
+    //         setInvestorSubData(response);
+
+    //         if (response.status === 400) {
+    //             router.push("/investor");
+    //         }
+    //     } catch (error) {
+    //         console.error("Error fetching data:", error);
+    //         router.push("/investor"); // Redirect on error
+    //     }
+    // }
+    // useEffect(() => {
+    //     getBoardMeetingData();
+    // }, [])
+
+    // console.log(data, "-----------data");
+
+    // if (notFound) {
+    //     NotFound();
+    // } else {
+        if (investorData?.template === "meeting") {
+            return <CommitteInvestorDetailPage boardMeetingData={investorData as BoardMeeting} />
         }
-    }
-    useEffect(() => {
-        getBoardMeetingData();
-    }, [])
 
-    if (investorSubData?.template === "meeting") {
-        return <CommitteInvestorDetailPage boardMeetingData={investorSubData as BoardMeeting} />
-    }
+        if (investorData?.template === "investor") {
+            return <InvestorContact investorData={investorData as InvestorContactData} />
+        }
 
-    if (investorSubData?.template === "investor") {
-        return <InvestorContact investorData={investorSubData as InvestorContactData} />
-    }
+        if (investorData?.template === "board-of-directors") {
+            return <DirectorBoardPage directorData={investorData as BoardDirector} />
+        }
 
-    if (investorSubData?.template === "board-of-directors") {
-        return <DirectorBoardPage directorData={investorSubData as BoardDirector} />
-    }
-
-    if (investorSubData?.template === "committee-compositions") {
-        return <CommittePage committeeData={investorSubData as CommitteeInvestor} />;
-    }
-
+        if (investorData?.template === "committee-compositions") {
+            return <CommittePage committeeData={investorData as CommitteeInvestor} />;
+        }
+    // }
 
 }
 

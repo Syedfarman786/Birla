@@ -7,30 +7,34 @@ import NewsroomTabSection from "../../components/NewsroomComponent/NewsroomTabSe
 import { NewroomCMS, NewsroomNews } from "@/services/types/newroomPageType";
 import { PageService } from "@/services/api/endpoints/pageService";
 import "../../components/NewsroomComponent/style.css";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-const NewsroomScreen = () => {
+interface IPropsNewsroomData {
+    newsroomData: NewroomCMS | null;
+}
 
-    const [newsroomCMSData, setNewsroomCMSData] = useState<NewroomCMS | null>(null);
+const NewsroomScreen = ({newsroomData} : IPropsNewsroomData) => {
+
+    // const [newsroomCMSData, setNewsroomCMSData] = useState<NewroomCMS | null>(null);
+    const [searchQuery, setSearchQuery] = useState('');
     const [newsroomNewsData, setNewsroomNewsData] = useState<NewsroomNews | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
+    // const { data } = usePageContent("/newsroom");
 
-    useEffect(() => {
-        getNewsroomCMSData();
-    }, [])
+    // useEffect(() => {
+    //     getNewsroomCMSData();
+    // }, [])
 
-    useEffect(() => {
-        getNewsroomNews(currentPage);
-    }, [currentPage])
+    // const getNewsroomCMSData = async () => {
+    //     const response = await PageService.getPageContent<NewroomCMS>("/newsroom");
+    //     // console.log(response, "------------response");
+    //     setNewsroomCMSData(response);
+    // }
 
-    const getNewsroomCMSData = async () => {
-        const response = await PageService.getPageContent<NewroomCMS>("/newsroom");
-        // console.log(response, "------------response");
-        setNewsroomCMSData(response);
-    }
-
-    const getNewsroomNews = async (page: number) => {
+    const getNewsroomNews = async (page: number, search: string = '') => {
         // console.log(page, "------------page")
-        const response = await PageService.getPageContent<NewsroomNews>(`newsroom/news?page=${page}`);
+        const response = await PageService.getPageContent<NewsroomNews>(`newsroom/news?page=${page}&search=${encodeURIComponent(search)}`);
         // console.log(response, "--------getNewsroomNews");
         setNewsroomNewsData(response)
     }
@@ -54,31 +58,44 @@ const NewsroomScreen = () => {
         console.log("trigerred from page change...")
     };
 
+    const handleSearch = () => {
+        setCurrentPage(1); // reset to page 1
+        getNewsroomNews(1, searchQuery);
+    };
+
     const breadcrumbData = [
-        { label: "Home", href: "/"},
-        { label: newsroomCMSData?.data.title }
+        { label: "Home", href: "/" },
+        { label: newsroomData?.data.title }
     ];
+
+    useEffect(() => {
+        getNewsroomNews(currentPage);
+    }, [currentPage])
 
     return (
         <>
-            <AboutBanner heading={newsroomCMSData?.data.title} description={newsroomCMSData?.data.description} desktopImg={newsroomCMSData?.data.desktopBannerImage} mobileImg={newsroomCMSData?.data.mobileBannerImage} status={newsroomCMSData?.data.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            {/* <Link href="/contact-us" className="fixes-label">
+            {/* {notFound ? NotFound() : (
+                <> */}
+                    <AboutBanner heading={newsroomData?.data.title} description={newsroomData?.data.description} desktopImg={newsroomData?.data.desktopBannerImage} mobileImg={newsroomData?.data.mobileBannerImage} status={newsroomData?.data.status} />
+                    <AboutPagePagination items={breadcrumbData} />
+                    {/* <Link href="/contact-us" className="fixes-label">
                 Reach Us
             </Link> */}
-            <NewsroomTabSection newsroomNewsData={newsroomNewsData} currentPage={currentPage} handlePrevious={handlePrevious} handleNext={handleNext} handlePageChange={handlePageChange} />
+                    <NewsroomTabSection newsroomNewsData={newsroomNewsData} currentPage={currentPage} handlePrevious={handlePrevious} handleNext={handleNext} handlePageChange={handlePageChange} setSearchQuery={setSearchQuery} handleSearch={handleSearch} />
 
-            {newsroomCMSData?.data.status === 1 && (
-                <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
-                    <div className="lg:mb-0 mb-10">
-                        <h3 className="text-center xs:text-[20px]">{newsroomCMSData.data.heading}</h3>
-                        <div className="flex items-center justify-center mt-10 gap-20">
-                            <p className="text-lg font-[--Avenir-Regular]"><img src="img/message-image.png" alt="" />{newsroomCMSData.data.email}</p>
-                            <p><img src="img/phone-image.png" alt="" />{newsroomCMSData.data.phoneNumber}</p>
-                        </div>
-                    </div>
-                </section>
-            )}
+                    {newsroomData?.data.status === 1 && (
+                        <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
+                            <div className="lg:mb-0 mb-10">
+                                <h3 className="text-center xs:text-[20px]">{newsroomData.data.heading}</h3>
+                                <div className="flex items-center justify-center mt-10 gap-20">
+                                    <p className="text-lg font-[--Avenir-Regular]"><img src="img/message-image.png" alt="" />{newsroomData.data.email}</p>
+                                    <p><img src="img/phone-image.png" alt="" />{newsroomData.data.phoneNumber}</p>
+                                </div>
+                            </div>
+                        </section>
+                    )}
+                {/* </>
+            )} */}
         </>
     )
 }

@@ -11,26 +11,33 @@ import { LifeBirlaNu } from "@/services/types/lifeBirlaNuPageType";
 import "../../components/LifeBirlanuComponent/style.css";
 import HomeCustomerSection from "@/components/HomeComponents/HomeCustomerSection";
 import { CategoryTestimonials } from "@/services/types/categoryPageType";
+import { usePageContent } from "@/utils/hooks/usePageContent";
+import NotFound from "@/app/[...not-found]/page";
 
-const LifeAtBirlaNuScreen = () => {
+interface IPropsPeopleData {
+    peopleData : LifeBirlaNu | null;
+}
 
-    const [lifeBirlaNuData, setLifeBirlNuData] = useState<LifeBirlaNu | null>(null);
+const LifeAtBirlaNuScreen = ({peopleData} : IPropsPeopleData) => {
 
-    const getLifeAtBirlaNuData = async () => {
-        const response = await PageService.getPageContent<LifeBirlaNu>("/life");
-        // console.log(response, "-----------response");
-        setLifeBirlNuData(response);
-    }
+    // const [lifeBirlaNuData, setLifeBirlNuData] = useState<LifeBirlaNu | null>(null);
+    // const { data } = usePageContent("/life");
 
-    useEffect(() => {
-        getLifeAtBirlaNuData();
-    }, [])
+    // const getLifeAtBirlaNuData = async () => {
+    //     const response = await PageService.getPageContent<LifeBirlaNu>("/life");
+    //     // console.log(response, "-----------response");
+    //     setLifeBirlNuData(response);
+    // }
 
-    const LifeBirlaNuBannerContent = {
-        heading: "People@BirlaNu",
-        description: "",
-        img: "/img/about-us-banner.png"
-    }
+    // useEffect(() => {
+    //     getLifeAtBirlaNuData();
+    // }, [])
+
+    // const LifeBirlaNuBannerContent = {
+    //     heading: "People@BirlaNu",
+    //     description: "",
+    //     img: "/img/about-us-banner.png"
+    // }
 
     const breadcrumbData = [
         { label: "Home", href: "/" },
@@ -38,11 +45,15 @@ const LifeAtBirlaNuScreen = () => {
     ]
     return (
         <>
-            <AboutBanner heading={lifeBirlaNuData?.banner.title} description={lifeBirlaNuData?.banner.description} mobileImg={lifeBirlaNuData?.banner.mobileBannerImage} desktopImg={lifeBirlaNuData?.banner.desktopBannerImage} status={lifeBirlaNuData?.banner.status} />
-            <AboutPagePagination items={breadcrumbData} />
-            <BuildingFoundation lifeFoundation={lifeBirlaNuData?.foundation} />
-            <PeopleBirlaNu lifePeople={lifeBirlaNuData?.peopleAtBirulaNu} />
-            <HomeCustomerSection testimonialData={lifeBirlaNuData?.employees?.testimonials} testimonialDataStatus={lifeBirlaNuData?.employees?.status} testimonialDataHeading={lifeBirlaNuData?.employees.heading} type={true} />
+            {/* {notFound ? NotFound() : (
+                <> */}
+                    <AboutBanner heading={peopleData?.banner.title} description={peopleData?.banner.description} mobileImg={peopleData?.banner.mobileBannerImage} desktopImg={peopleData?.banner.desktopBannerImage} status={peopleData?.banner.status} />
+                    <AboutPagePagination items={breadcrumbData} />
+                    <BuildingFoundation lifeFoundation={peopleData?.foundation} />
+                    <PeopleBirlaNu lifePeople={peopleData?.peopleAtBirulaNu} />
+                    <HomeCustomerSection testimonialData={peopleData?.employees?.testimonials} testimonialDataStatus={peopleData?.employees?.status} testimonialDataHeading={peopleData?.employees.heading} type={true} />
+                {/* </>
+            )} */}
             {/* <EmployeeSpeak lifeEmployee={lifeBirlaNuData?.employees} /> */}
             {/* <Link href="#" className="fixes-label">
                 Reach us

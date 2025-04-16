@@ -1,6 +1,7 @@
 import ContactScreen from "@/components/ContactComponent/ContactScreen";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { ContactUsPageData } from "@/services/types/contactPageType";
+import NotFound from "../[...not-found]/page";
 
 
 export async function generateMetadata() {
@@ -8,7 +9,7 @@ export async function generateMetadata() {
       const homePageData = await PageService.getPageContent<ContactUsPageData>("contact-us");
       const canonicalUrl = `https://birlanu.com/contact-us`;
       return {
-        title: homePageData?.meta?.metaTitle || "Default Title",
+        title: homePageData?.meta?.metaTitle || "BirlaNu",
         description: homePageData?.meta?.metaDescription || "Default description",
         // robots: homePageData?.meta?.metaRobots || "index, follow",
         openGraph: {
@@ -32,15 +33,29 @@ export async function generateMetadata() {
       };
     } catch (error) {
       return {
-        title: "Default Title",
+        title: "BirlaNu",
         description: "Default description",
       };
     }
   }
   
   export default async function ContactUsPage() {
-    
-    return <ContactScreen />
+
+    try {
+      const response = await PageService.getPageContent<ContactUsPageData>("contact-us");
+  
+      // console.log(response, "--------response");
+  
+      if (!response) {
+        return NotFound();
+      }
+  
+      //return <SolutionScreen data={response.data} />;
+      return <ContactScreen contactData={response} />
+    } catch (error) {
+      console.error("Category fetch error:", error);
+      return NotFound();
+    }
   }
 
 // const ContactUsPage = () => {

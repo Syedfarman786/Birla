@@ -2,6 +2,7 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import "../../../../components/CommitteeInvestorDetailComponent/style.css";
 import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
 import CommitteInvestorDetailScreen from "@/components/CommitteeInvestorDetailComponent/CommitteInvestorDetailScreen";
+import NotFound from "@/app/[...not-found]/page";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string, committeInvestorDetail: string }> }) {
   try {
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const homePageData = await PageService.getPageContent<CommitteeDetail>(`/investor/${directorSlug}/${committeDetailSlug}`);
     const canonicalUrl = `https://birlanu.com/investor/${directorSlug}/${committeDetailSlug}`;
     return {
-      title: homePageData?.data?.meta?.metaTitle || "Default Title",
+      title: homePageData?.data?.meta?.metaTitle || "BirlaNu",
       description: homePageData?.data?.meta?.metaDescription || "Default description",
       // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
       openGraph: {
@@ -43,15 +44,37 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   } catch (error) {
     return {
-      title: "Default Title",
+      title: "BirlaNu",
       description: "Default description",
     };
   }
 }
 
-export default async function CommitteInvestorDetailPage() {
+export default async function CommitteInvestorDetailPage({ params }: { params: Promise<{ slug: string, committeInvestorDetail: string }> }) {
 
-  return <CommitteInvestorDetailScreen />
+  try {
+    const resolvedParams = await params; // Await params to resolve it
+
+    if (!resolvedParams?.slug || !resolvedParams.committeInvestorDetail) {
+      throw new Error("Category param is missing");
+    }
+
+    const directorSlug = resolvedParams.slug;
+    const committeDetailSlug = resolvedParams.committeInvestorDetail;
+    const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${directorSlug}/${committeDetailSlug}`);
+
+    // console.log(response, "--------response");
+
+    if (!response) {
+      return NotFound();
+    }
+
+    //return <SolutionScreen data={response.data} />;
+    return <CommitteInvestorDetailScreen detailData={response} />
+  } catch (error) {
+    console.error("Category fetch error:", error);
+    return NotFound();
+  }
 }
 
 // const CommitteInvestorDetailPage = () => {

@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     const canonicalUrl = `https://birlanu.com/${categorySlug}`;
 
     return {
-      title: homePageData?.data?.meta?.metaTitle || "Default Title",
+      title: homePageData?.data?.meta?.metaTitle || "BirlaNu",
       description: homePageData?.data?.meta?.metaDescription || "Default description",
       // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
       openGraph: {
@@ -100,17 +100,38 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   } catch (error) {
     console.error("Error fetching metadata:", error);
     return {
-      title: "Default Title",
+      title: "BirlaNu",
       description: "Default description",
     };
   }
 }
 
+export default async function SolutionPage({ params }: { params: Promise<{ category: string }> }) {
 
-export default async function SolutionPage() {
-  
-  return <SolutionScreen />
+  try {
+    const resolvedParams = await params;
+    const categorySlug = resolvedParams.category;
+    
+    const response = await PageService.getPageContent<CategoryData>(`category/${categorySlug}`);
+
+    // console.log(response, "--------response");
+
+    if (!response || !response.data || Object.keys(response.data).length === 0) {
+      return NotFound();
+    }
+
+    //return <SolutionScreen data={response.data} />;
+    return <SolutionScreen categoryData={response} />
+  } catch (error) {
+    console.error("Category fetch error:", error);
+    return NotFound();
+  }
 }
+
+// export default async function SolutionPage({ params }: Props) {
+  
+//   return <SolutionScreen />
+// }
 
 // const solutionPage = () => {
 

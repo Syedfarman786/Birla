@@ -31,6 +31,7 @@ export interface CommitteeDetailData{
     slug : string,
     thumbnail : string,
     updated_at : string,
+    pageHeading : string,
     meta : Meta
 }
 

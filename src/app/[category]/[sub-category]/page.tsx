@@ -9,6 +9,7 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import { useParams, useRouter } from "next/navigation";
 import "../../../components/SubCategoryComponent/style.css";
 import NotFound from "@/app/[...not-found]/page";
+import { usePageContent } from "@/utils/hooks/usePageContent";
 
 const SubCategory = () => {
 
@@ -22,31 +23,33 @@ const SubCategory = () => {
     NotFound();
   }
 
-  const [subCategoryData, setSubCategoryData] = useState<SubCategoryResponse | null>(null);
+  const { data } = usePageContent(`/subcategory/${subCategory}`);
 
-  useEffect(() => {
-    getSubCategoryData();
-  }, [])
+  // const [subCategoryData, setSubCategoryData] = useState<SubCategoryResponse | null>(null);
 
-  const getSubCategoryData = async () => {
-    try{
+  // useEffect(() => {
+  //   getSubCategoryData();
+  // }, [])
 
-      const response = await PageService.getPageContent<SubCategoryResponse>(`/subcategory/${subCategory}`)
-      // console.log(response, "------------response");
-      if(!response){
-        router.push("/not-found")
-      }
-      setSubCategoryData(response);
-    }catch (error){
-      console.log("Error : ", error);
-      router.push("/not-found")
-    }
-  }
+  // const getSubCategoryData = async () => {
+  //   try{
+
+  //     const response = await PageService.getPageContent<SubCategoryResponse>(`/subcategory/${subCategory}`)
+  //     // console.log(response, "------------response");
+  //     if(!response){
+  //       router.push("/not-found")
+  //     }
+  //     setSubCategoryData(response);
+  //   }catch (error){
+  //     console.log("Error : ", error);
+  //     router.push("/not-found")
+  //   }
+  // }
 
   const breadcrumbData = [
     { label: "Home", href: "/" },
-    { label: subCategoryData?.data.categoryTitle, href: `${WEB_BASE_URL}/${params.category}` },
-    { label: subCategoryData?.data.title },
+    { label: data?.data.categoryTitle, href: `${WEB_BASE_URL}/${params.category}` },
+    { label: data?.data.title },
   ];
 
   const AboutBannerContent = {
@@ -58,12 +61,16 @@ const SubCategory = () => {
 
   return (
     <>
-      <AboutBanner heading={subCategoryData?.data.title} description={subCategoryData?.data.shortDescription} desktopImg={subCategoryData?.data.thumbnailImage} />
-      <AboutPagePagination items={breadcrumbData} />
-      <ProductListing productData={subCategoryData?.data} />
-      {/* <Link href="#" className="fixes-label">
+      {/* {notFound ? NotFound : (
+        <> */}
+          <AboutBanner heading={data?.data.title} description={data?.data.shortDescription} desktopImg={data?.data.thumbnailImage} />
+          <AboutPagePagination items={breadcrumbData} />
+          <ProductListing productData={data?.data} />
+          {/* <Link href="#" className="fixes-label">
         Reach us
-      </Link> */}
+        </Link> */}
+        {/* </>
+      )} */}
     </>
   );
 }

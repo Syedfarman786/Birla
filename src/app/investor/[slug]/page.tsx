@@ -1,3 +1,4 @@
+import NotFound from "@/app/[...not-found]/page";
 import InvestorSubSectionScreen from "@/components/InvestorComponent/InvestorSubSectionScreen";
 import { PageService } from "@/services/api/endpoints/pageService";
 import { BoardDirector, BoardOfDirectorPage } from "@/services/types/boardDirectorType";
@@ -16,11 +17,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         }
 
         const investorSlug = resolvedParams.slug; // Now category is resolved
-        console.log("Home Page Data:", investorSlug);
+        // console.log("Home Page Data:", investorSlug);
         const homePageData = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector>(`investor/${investorSlug}`);
         const canonicalUrl = `https://birlanu.com/investor/${investorSlug}`;
         return {
-            title: homePageData?.data?.meta?.metaTitle || "Default Title",
+            title: homePageData?.data?.meta?.metaTitle || "BirlaNu",
             description: homePageData?.data?.meta?.metaDescription || "Default description",
             // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
             openGraph: {
@@ -44,15 +45,35 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         };
     } catch (error) {
         return {
-            title: "Default Title",
+            title: "BirlaNu",
             description: "Default description",
         };
     }
 }
 
-export default async function InvestorSubSection() {
+export default async function InvestorSubSection({ params }: { params: Promise<{ slug: string }> }) {
 
-    return <InvestorSubSectionScreen />
+    try {
+
+        const resolvedParams = await params;
+        if (!resolvedParams?.slug) {
+            throw new Error("Category param is missing");
+        }
+        const investorSlug = resolvedParams.slug;
+        const response = await PageService.getPageContent<BoardMeeting | InvestorContactData | CommitteeInvestor | BoardDirector>(`investor/${investorSlug}`);;
+
+        // console.log(response, "--------response");
+
+        if (!response) {
+            return NotFound();
+        }
+
+        //return <SolutionScreen data={response.data} />;
+        return <InvestorSubSectionScreen investorData={response} />
+    } catch (error) {
+        console.error("Category fetch error:", error);
+        return NotFound();
+    }
 }
 
 // const InvestorSubSection = () => {
