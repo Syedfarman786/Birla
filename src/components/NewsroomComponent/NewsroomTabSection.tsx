@@ -27,10 +27,11 @@ interface IPropsNews {
     handleNext: () => void,
     handlePageChange: (page: number) => void,
     setSearchQuery: (search: string) => void,
-    handleSearch: () => void
+    handleSearch: () => void,
+    isLoading: boolean
 }
 
-const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handlePageChange, handlePrevious, setSearchQuery, handleSearch }: IPropsNews) => {
+const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handlePageChange, handlePrevious, setSearchQuery, handleSearch, isLoading }: IPropsNews) => {
     const [activeTab, setActivetab] = useState(0);
     const [selectedTab, setSelectedTab] = useState(tabs[0]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -96,9 +97,16 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                                         placeholder="Search here"
                                         className="bg-[#EEEEEE] px-2"
                                         onChange={(e) => setSearchQuery(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                              e.preventDefault();
+                                              handleSearch();
+                                            }
+                                        }}
+                                        inputMode="search"
                                     />
                                     <button onClick={handleSearch} className="text-white p-4 bg-[var(--choco-color)]">
-                                        <FontAwesomeIcon icon={faSearch}/>
+                                        <FontAwesomeIcon icon={faSearch} />
                                     </button>
                                 </div>
                             ) : activeTab === 1 ? (
@@ -192,55 +200,43 @@ const NewsroomTabSection = ({ newsroomNewsData, currentPage, handleNext, handleP
                             <div className={`company-content-slides-main second-tab-mobile-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
                                 {newsroomNewsData && newsroomNewsData.data.length > 0 ? (
                                     <div className="grid !gap-10 md:grid-cols-2 xs:grid-cols-1 lg:grid-cols-3">
-                                        {newsroomNewsData?.data.map((item, index) => {
-                                            return (
-                                                <div key={index}>
-                                                    <img src={item.thumbnail} className="w-full lg:h-[250px] md:h-[170px] h-[220px]" />
-                                                    <div className="px-4 bg-[#fff]">
-                                                        <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{item.date}</p>
-                                                        <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>
-                                                        <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-16 line-clamp-2">{item.shortDescription}</p>
-                                                        <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white">
-                                                            <Link href={item.link !== null ? item.link : `/newsroom/${item.slug}`}
-                                                                target={item.link !== null ? "_blank" : "_self"}
-                                                                rel={item.link !== null ? "noopener noreferrer nofollow" : undefined}>
-                                                                Read more
-                                                            </Link>
-                                                        </button>
-                                                    </div>
+                                        {newsroomNewsData.data.map((item, index) => (
+                                            <div key={index}>
+                                                <img src={item.thumbnail} className="w-full lg:h-[250px] md:h-[170px] h-[220px]" />
+                                                <div className="px-4 bg-[#fff]">
+                                                    <p className="lg:text-[15px] text-[#707070] pt-4 h-6 mb-2">{item.date}</p>
+                                                    <p className="lg:text-[17px] text-[#3A3A3A] font-bold pt-4 lg:h-16 lg:mb-3 mb-[5px]">{item.title}</p>
+                                                    <p className="lg:text-[15px] text-[#707070] lg:pt-4 md:pt-0 lg:h-16 line-clamp-2">{item.shortDescription}</p>
+                                                    <button className="px-4 py-2 border-[1px] lg:text-[18px] border-[var(--red-color)] text-[var(--red-color)] font-semibold my-4 transition-all duration-500 ease-in-out hover:bg-[--red-color] hover:text-white">
+                                                        <Link
+                                                            href={item.link !== null ? item.link : `/newsroom/${item.slug}`}
+                                                            target={item.link !== null ? "_blank" : "_self"}
+                                                            rel={item.link !== null ? "noopener noreferrer nofollow" : undefined}
+                                                        >
+                                                            Read more
+                                                        </Link>
+                                                    </button>
                                                 </div>
-                                            )
-                                        })}
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : isLoading ? (
+                                    <div className="text-center py-10 text-gray-600 text-xl">
+                                        No search results found !
                                     </div>
                                 ) : (
                                     <div className="flex space-x-4">
-                                        <div className="animate-pulse flex-1">
-                                            <div className="w-full h-[200px] bg-gray-200 shimmer" />
-                                            <div className="px-4 bg-[#fff]">
-                                                <p className="text-[10px] bg-gray-100 pt-4 h-6 shimmer" />
-                                                <p className="text-lg bg-gray-100 font-bold pt-4 h-16 shimmer" />
-                                                <p className="text-xs bg-gray-100 pt-4 h-12 line-clamp-2 shimmer" />
-                                                <button className="px-4 py-2 text-[var(--red-color)] font-semibold my-4 bg-gray-100 shimmer" />
+                                        {[1, 2, 3].map((_, index) => (
+                                            <div key={index} className="animate-pulse flex-1">
+                                                <div className="w-full h-[200px] bg-gray-200 shimmer" />
+                                                <div className="px-4 bg-[#fff]">
+                                                    <p className="text-[10px] bg-gray-100 pt-4 h-6 shimmer" />
+                                                    <p className="text-lg bg-gray-100 font-bold pt-4 h-16 shimmer" />
+                                                    <p className="text-xs bg-gray-100 pt-4 h-12 shimmer" />
+                                                    <button className="px-4 py-2 text-[var(--red-color)] font-semibold my-4 bg-gray-100 shimmer" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="animate-pulse flex-1">
-                                            <div className="w-full h-[200px] bg-gray-200 shimmer" />
-                                            <div className="px-4 bg-[#fff]">
-                                                <p className="text-[10px] bg-gray-100 pt-4 h-6 shimmer" />
-                                                <p className="text-lg bg-gray-100 font-bold pt-4 h-16 shimmer" />
-                                                <p className="text-xs bg-gray-100 pt-4 h-12 line-clamp-2 shimmer" />
-                                                <button className="px-4 py-2 text-[var(--red-color)] font-semibold my-4 bg-gray-100 shimmer" />
-                                            </div>
-                                        </div>
-                                        <div className="animate-pulse flex-1">
-                                            <div className="w-full h-[200px] bg-gray-200 shimmer" />
-                                            <div className="px-4 bg-[#fff]">
-                                                <p className="text-[10px] bg-gray-100 pt-4 h-6 shimmer" />
-                                                <p className="text-lg bg-gray-100 font-bold pt-4 h-16 shimmer" />
-                                                <p className="text-xs bg-gray-100 pt-4 h-12 line-clamp-2 shimmer" />
-                                                <button className="px-4 py-2 text-[var(--red-color)] font-semibold my-4 bg-gray-100 shimmer" />
-                                            </div>
-                                        </div>
+                                        ))}
                                     </div>
                                 )}
                                 {newsroomNewsData && newsroomNewsData.pagination.lastPage > 1 && (
