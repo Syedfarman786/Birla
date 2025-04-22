@@ -15,10 +15,8 @@ interface IPropsTestimonial {
 }
 
 const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryData, testimonialDataHeading, type = false }: IPropsTestimonial) => {
-  const sliderRef = useRef<Slider>(null);
 
-  // console.log(testimonialDataHeading, type, "---------testimonialData");
-  // Slider settings    
+  const sliderRef = useRef<Slider>(null);
   function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
       <div className="slider-left-btn" onClick={onClick}>
@@ -97,10 +95,7 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryD
         <h2 className="main-heading mb-10">{type ? testimonialDataHeading : categoryData?.heading}</h2>
         {showData ? (
           <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider HomeTestiMainSec">
-
-            {/* {categoryData?.testimonials.map((item, index) => { */}
             {(type ? testimonialData : categoryData?.testimonials)?.map((item, index) => {
-              // console.log(item, "-------------item")
               return (
                 <div className="customer-left-sec" key={index}>
                   {item.type === "video" ? (
@@ -167,98 +162,6 @@ const HomeCustomerSection = ({ testimonialData, testimonialDataStatus, categoryD
             })}
           </div>
         )}
-        {/* <Slider ref={sliderRef} {...settings} className="customer-sec-inner customer-slider">
-
-          {testimonialData?.testimonials.map((item, index) => {
-            return (
-              <div className="customer-left-sec" key={index}>
-                <iframe
-                  width="100%"
-                  height="315"
-                  src={item.video}
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-                <div className="customer-profile-sec">
-                  <span><img src={item.image} alt="Profile 1" /></span>
-                  <div>
-                    <h6>{item.name}</h6>
-                    <p>{item.designation}</p>
-                  </div>
-                </div>
-              </div>
-            )
-          })} */}
-        {/* <div className="customer-left-sec">
-            <iframe
-              width="100%"
-              height="315"
-              src="https://www.youtube.com/embed/hjB8K3x03HI"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-            <div className="customer-profile-sec">
-              <span><img src="img/video-profile-img2.png" alt="Profile 1" /></span>
-              <div>
-                <h6>A. Jagan Mohan Reddy</h6>
-                <p>Sneha Farms Pvt. Ltd.</p>
-              </div>
-            </div>
-          </div>
-          <div className="customer-left-sec">
-            <iframe
-              width="100%"
-              height="315"
-              src="https://www.youtube.com/embed/m05MY8zvYV0"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-            <div className="customer-profile-sec">
-              <span><img src="img/video-profile-img1.png" alt="Profile 2" /></span>
-              <div>
-                <h6>Prateek Deshmukh</h6>
-                <p>Prashanth Deshmukh Associates</p>
-              </div>
-            </div>
-          </div>
-          <div className="customer-left-sec">
-            <iframe
-              width="100%"
-              height="315"
-              src="https://www.youtube.com/embed/hjB8K3x03HI"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-            <div className="customer-profile-sec">
-              <span><img src="img/video-profile-img2.png" alt="Profile 3" /></span>
-              <div>
-                <h6>A. Jagan Mohan Reddy</h6>
-                <p>Sneha Farms Pvt. Ltd.</p>
-              </div>
-            </div>
-          </div>
-          <div className="customer-left-sec">
-            <iframe
-              width="100%"
-              height="315"
-              src="https://www.youtube.com/embed/m05MY8zvYV0"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-            <div className="customer-profile-sec">
-              <span><img src="img/video-profile-img1.png" alt="Profile 4" /></span>
-              <div>
-                <h6>Prateek Deshmukh</h6>
-                <p>Prashanth Deshmukh Associates</p>
-              </div>
-            </div>
-          </div> */}
-        {/* </Slider> */}
       </div>
     </section>
   );

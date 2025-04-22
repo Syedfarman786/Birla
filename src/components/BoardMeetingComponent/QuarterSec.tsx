@@ -10,8 +10,6 @@ interface IPropsQuarter {
 
 const QuarterSec = ({ quarterData }: IPropsQuarter) => {
 
-    // console.log(quarterData, "---------quarterData")
-
     return (
         <>
             <section>

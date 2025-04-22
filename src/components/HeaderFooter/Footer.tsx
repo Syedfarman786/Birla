@@ -16,7 +16,6 @@ interface IPropsFooter {
 }
 
 const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescription, footerAddress, mailAddress, mobileNumber, tollFreeNumber }: IPropsFooter) => {
-  // console.log(social, "-----------foter1")
   const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
   return (
     <footer id="conatc-us">
@@ -40,11 +39,6 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
                     rel={item.link.startsWith("https") ? "noopener noreferrer" : undefined}>{item.name}</Link>
                 )
               })}
-              {/* <a href="#">Walling Solutions</a>
-              <a href="#">Pipes & Fittings</a>
-              <a href="#">Wall Solution / Putty</a>
-              <a href="#">Flooring</a>
-              <a href="#">Sitemap</a> */}
             </div>
           </div>
           <div className="footer-contact-info">
@@ -191,12 +185,6 @@ const Footer = ({ footer1, footer3, footerLogo, copyright, social, footerDescrip
           <Link href="#" className="mobile-footer-logo">
             <img src="/img/birlanu-logo.png" alt="" />
           </Link>
-          {/* <ul className="mobile-first-ul">
-            <Link href="/about-us">About us</Link>
-            <Link href="#">Solutions</Link>
-            <Link href="#">Life at BirlaNu</Link>
-            <Link href="#">Contact us</Link>
-          </ul> */}
           <ul className="mobile-second-ul">
             {footer1?.map((item, index) => {
               return (

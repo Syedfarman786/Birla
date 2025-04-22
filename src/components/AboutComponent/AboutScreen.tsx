@@ -5,34 +5,14 @@ import AboutPagePagination from "./AboutPagePagination";
 import CompanyProfile from "./CompanyProfile";
 import AboutWhoWeAreSec from "../../components/AboutComponent/AboutWhoWeAreSec";
 import AboutOurPurposeSec from "../../components/AboutComponent/AboutOurPurposeSec";
-import { useEffect, useState } from "react";
-import { PageService } from "@/services/api/endpoints/pageService";
 import { AboutPageData } from "@/services/types/aboutPageTypes";
-import { usePageContent } from "@/utils/hooks/usePageContent";
-import NotFound from "@/app/[...not-found]/page";
+import "./style.css";
 
 interface IPropsAboutData {
   aboutData : AboutPageData | null;
 }
 
 const AboutUsScreen = ({aboutData} : IPropsAboutData) => {
-
-  // const { data } = usePageContent("about-us");
-  // const [aboutData, setAboutData] = useState<AboutPageData | null>(null);
-
-  // const getAboutData = async () => {
-  //   try {
-  //     const data = await PageService.getPageContent<AboutPageData>("about-us");
-  //     // console.log(data ,"-----------data");
-  //     setAboutData(data);
-  //   } catch (error) {
-  //     console.log("Error :", error);
-  //   }
-  // }
-
-  // useEffect(() => {
-  //   getAboutData();
-  // }, [])
 
   const breadcrumbData = [
     { label: "Home", href: "/" },
@@ -41,8 +21,6 @@ const AboutUsScreen = ({aboutData} : IPropsAboutData) => {
 
   return (
     <>
-      {/* {notFound ? NotFound : (
-        <> */}
           {aboutData?.banners && aboutData?.banners.length > 0 ? (
             <HomeBanner homeBannerData={aboutData.banners} type={"About"} />
           ) : (
@@ -53,12 +31,6 @@ const AboutUsScreen = ({aboutData} : IPropsAboutData) => {
           <CompanyProfile aboutCompanyProfileData={aboutData?.companyProfile} />
           <AboutOurPurposeSec aboutPurposeSec={aboutData?.value} />
         </>
-      // )}
-      // {/* <HomeTestimonialSec /> */}
-      // {/* <Link href="#" className="fixes-label">
-      //     Reach us
-      //   </Link> */}
-    // </>
   );
 };
 

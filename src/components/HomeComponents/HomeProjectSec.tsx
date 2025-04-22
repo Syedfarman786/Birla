@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState, } from "react";
-import Slider from "react-slick"; // Import react-slick
+import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Projects } from "@/services/types/homePageTypes";
@@ -12,7 +12,6 @@ interface IPropsHomeProject {
 
 const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) => {
 
-    // Create a ref for the slider
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const sliderRef = useRef<Slider>(null);
 
@@ -27,8 +26,6 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
         }
     }, []);
 
-
-    // Slider settings    
     function PrevArrow({ onClick }: { onClick: () => void }) {
         return (
             <div className="slider-left-btn" onClick={onClick}>
@@ -99,10 +96,8 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
 
     if (!homeProjectData?.length) return null;
 
-    // Check status only if it exists
     const status = homeProjectDataStatus ? parseInt(homeProjectDataStatus) : null;
 
-    // If status exists and is falsy (0, NaN, etc.), return null
     if (status !== null && !status) return null;
 
     return (
@@ -126,7 +121,6 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                     })}
                                 </Slider> :
                                     <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider">
-                                        {/* <> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
                                                 <div className="our-solution-cards" key={index}>
@@ -138,16 +132,13 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
 
                                             )
                                         })}
-                                        {/* </> */}
                                     </Slider>
                                 }
                             </>
                             :
-
                             <div className="lg:grid lg:grid-cols-3 lg:gap-10">
                                 {isMobile ?
                                     <>
-                                        {/* <Slider ref={sliderRef} {...settings} className="solution-slider-mode-slider center-slider about-page-award-slider"> */}
                                         {homeProjectData?.map((item, index) => {
                                             return (
                                                 <div className="our-solution-cards" key={index}>
@@ -158,7 +149,6 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                                 </div>
                                             )
                                         })}
-                                        {/* </Slider> */}
                                     </>
                                     :
                                     <>
@@ -178,7 +168,6 @@ const Awards = ({ homeProjectData, homeProjectDataStatus }: IPropsHomeProject) =
                                 }
                             </div>
                         }
-
                     </div>
                 </div>
             </section>

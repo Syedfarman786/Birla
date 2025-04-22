@@ -6,8 +6,6 @@ interface IPropsContactDetails {
 
 const ContactDetails = ({contactDetails} : IPropsContactDetails) => {
 
-    // console.log(contactDetails, "-------contactDetails");
-
     if (!contactDetails?.status) return null; 
 
     return (
@@ -26,10 +24,6 @@ const ContactDetails = ({contactDetails} : IPropsContactDetails) => {
                         <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>Email</h5>
                         <p className="text-[24px] text-center choco-color">{contactDetails?.email}</p>
                     </div>
-                    {/* <div>
-                        <h5 className="text-center choco-color" style={{fontFamily: "var(--AvenirLTStd-Heavy)"}}>CIN No</h5>
-                        <p className="text-[24px] text-center choco-color">{contactDetails?.cinNo}</p>
-                    </div> */}
                 </div>
             </div>
         </section>

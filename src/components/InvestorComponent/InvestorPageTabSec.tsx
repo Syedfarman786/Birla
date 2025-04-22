@@ -17,8 +17,7 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
     ];
 
     const [activeTab, setActivetab] = useState(0);
-    const [selectedTab, setSelectedTab] = useState(tabs[0]);
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    // const [selectedTab, setSelectedTab] = useState(tabs[0]);
 
     const [isMobile, setIsMobile] = useState(false);
 
@@ -26,38 +25,11 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
     useEffect(() => {
-        if (financialData) {
-            setSelectedTab(tabs[0]);
-        }
-    }, [financialData]);
-
-    // console.log(financialData, "------------financial")
-
-    const toggleDropdown = () => {
-        setIsDropdownOpen(!isDropdownOpen);
-    };
-
-    const handleTabSelect = (tab: any, index: any) => {
-        setSelectedTab(tab);
-        setIsDropdownOpen(false);
-        setActivetab(index);
-        console.log(index);
-    };
-
-    useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth <= 768);
         handleResize();
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, []);
-
-    useEffect(() => {
-        // Uninitialize the slider when the active tab changes
-        if (sliderRef.current) {
-            sliderRef.current.slickGoTo(0); // Reset to the first slide
-        }
-    }, [activeTab]);
-
 
     const settings = {
         slidesToShow: 1,
@@ -117,6 +89,18 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
         )
     };
 
+    useEffect(() => {
+        if (sliderRef.current) {
+            sliderRef.current.slickGoTo(0); // Reset to the first slide
+        }
+    }, [activeTab]);
+
+    // useEffect(() => {
+    //     if (financialData) {
+    //         setSelectedTab(tabs[0]);
+    //     }
+    // }, [financialData]);
+
     if (!financialData?.status) return null;
 
     return (
@@ -128,24 +112,6 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                         <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{financialData.standalone.status === 1 && financialData?.standalone.heading}</Link>
                         <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)}>{financialData.consolidated.status === 1 && financialData?.consolidated.heading}</Link>
                     </div>
-                    {/* <div className="company-tab-heading for-mobile">
-                        <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                            {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
-                        </Link>
-                        {isDropdownOpen && (
-                            <div className="tab-heading-slides">
-                                <div className="tab-heading-slides-inner">
-                                    {tabs.map((tab, originalIndex) =>
-                                        tab.id !== selectedTab.id && (
-                                            <Link key={tab.id} href="javascript:void(0)" onClick={() => handleTabSelect(tab, originalIndex)}>
-                                                {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
-                                            </Link>
-                                        )
-                                    )}
-                                </div>
-                            </div>
-                        )}
-                    </div> */}
                 </div>
                 <div className="company-tab-content-sec container_" key={activeTab}>
                     <div className="company-content-slides !border-none" style={{ background: "none", padding: 0 }}>
@@ -153,7 +119,6 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                             {isMobile && financialData.standalone.status === 1 ? (
                                 <div className="financial-card-sec mt-5">
                                     <div className="grid grid-cols-2 gap-8">
-                                        {/* <Slider ref={sliderRef} {...settings}> */}
                                         {financialData?.standalone.data.map((item, index) => {
                                             return (
                                                 <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
@@ -168,7 +133,6 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                                                 </div>
                                             )
                                         })}
-                                        {/* </Slider> */}
                                     </div>
                                 </div>
                             ) : (
@@ -199,7 +163,6 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                     {isMobile && financialData.consolidated.status === 1 ? (
                                 <div className="financial-card-sec mt-5">
                                     <div className="grid grid-cols-2 gap-8">
-                                        {/* <Slider ref={sliderRef} {...settings}> */}
                                         {financialData?.consolidated.data.map((item, index) => {
                                             return (
                                                 <div className="financial-card transition-colors duration-300 ease-in-out" key={index} onMouseEnter={() => setHoveredIndex(index)}
@@ -214,7 +177,6 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                                                 </div>
                                             )
                                         })}
-                                        {/* </Slider> */}
                                     </div>
                                 </div>
                             ) : (
@@ -239,23 +201,6 @@ const InvestorPageTabSec = ({ financialData }: IPropsFinancial) => {
                                     )}
                                 </>
                             )}
-                        {/* {financialData.consolidated.status === 1 && (
-                            <div className="financial-card-sec">
-                                {financialData?.consolidated.data.map((item, index) => {
-                                    return (
-                                        <div className="financial-card" key={index} onMouseEnter={() => setHoveredIndex(index)} onMouseLeave={() => setHoveredIndex(null)}>
-                                            <img src={hoveredIndex === index ? item.hoverImage : item.image} alt={item.title} />
-                                            <h2>
-                                                {item.title}
-                                            </h2>
-                                            <p>
-                                                {item.description}
-                                            </p>
-                                        </div>
-                                    )
-                                })}
-                            </div>
-                        )} */}
                     </div>
                 </div>
             </section >

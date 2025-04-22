@@ -7,8 +7,6 @@ interface IPropsHealth {
 
 const HealthAndWellness = ({ healthData }: IPropsHealth) => {
 
-    // console.log(healthData, "-----------health");
-
     if(!healthData?.status) return null;
 
     return (

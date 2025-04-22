@@ -1,4 +1,4 @@
-import { Data, Pagination } from "@/services/types/blogPageTypes";
+import { Data } from "@/services/types/blogPageTypes";
 import Link from "next/link";
 
 interface IPropsBlogData {
@@ -11,22 +11,15 @@ const BlogCard = ({ blogCardData }: IPropsBlogData) => {
         <section className="m-20">
             <div className="grid lg:grid-cols-3 xs:grid-cols-1 justify-center gap-10 blogPageGrid">
                 {blogCardData?.map((item, index) => {
-
                     const dateString = item.created_at;
                     const date = new Date(dateString);
-
                     const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')
                         }/${date.getFullYear()}`;
 
                     return (
                         <Link href={`/blog/${item.slug}`} key={index}>
-                            <div
-                                className="mt-4 group transition-transform duration-300 overflow-hidden hover:shadow-lg"
-                            >
-                                <img
-                                    src={item.thumbnail}
-                                    className="h-[300px] object-cover ove transform transition-transform duration-500 group-hover:scale-110"
-                                />
+                            <div className="mt-4 group transition-transform duration-300 overflow-hidden hover:shadow-lg">
+                                <img src={item.thumbnail} className="h-[300px] object-cover ove transform transition-transform duration-500 group-hover:scale-110" />
                                 <div className="mt-5 p-4 bg-white rounded-b-md overflow-hidden">
                                     <p className="text-[25px] font-bold lg:min-h-[120px]">{item.title}</p>
                                     <div className="flex justify-between items-center mt-3">

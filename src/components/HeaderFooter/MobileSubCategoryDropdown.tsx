@@ -11,8 +11,6 @@ interface IPropsSubCategoryDropdownProps {
 
 const MobileSubCategoryDropdown = ({ selectedMobileSubCategory, mobileSubCategoryToggle }: IPropsSubCategoryDropdownProps) => {
 
-    console.log(selectedMobileSubCategory, "------------selectedMobileCategory");
-
     return (
         <div className="MobileSubCategoryDropdown bg-white pt-2">
             <div className="container_">
@@ -22,7 +20,6 @@ const MobileSubCategoryDropdown = ({ selectedMobileSubCategory, mobileSubCategor
                 </div>
                 <img src={selectedMobileSubCategory ? selectedMobileSubCategory.thumbnail : ""} className="w-full shadow-[0px_10px_11px_-2px_#b8b8b8] mt-2 h-[110px] object-cover object-center" />
                 <div className="mt-5 text-[14px] text-[#656565] mb-5" dangerouslySetInnerHTML={{ __html: selectedMobileSubCategory && selectedMobileSubCategory.description || "" }} />
-                {/* <p className="mt-5 text-[14px] text-[#656565] mb-5">{selectedMobileSubCategory.description}</p> */}
                 <div className="MobileSubCategoryGridSec flex flex-wrap justify-between gap-y-4">
                     <div className="SubCategoryCard w-[48%]">
                         <h2 className="text-[var(--red-color)] text-[18px] mb-3">Sub Category</h2>

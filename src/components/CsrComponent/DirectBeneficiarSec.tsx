@@ -7,8 +7,6 @@ interface IPropsBenefitData {
 
 const DirectBenificiarSec = ({ benefitData }: IPropsBenefitData) => {
 
-    // console.log(benefitData, "------------benefitData");
-
     if (!benefitData?.status) return null;
 
     return (

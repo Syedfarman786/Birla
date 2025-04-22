@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect } from "react";
+import React, { useRef } from "react";
 import Slider from "react-slick"; // Import react-slick
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -10,18 +10,7 @@ interface IPropsAboutBanner{
 
 const Awards = ({aboutWhoWeAreData} : IPropsAboutBanner) => {
     const sliderRef = useRef<Slider>(null);
-    const [isMobile, setIsMobile] = useState<boolean>(false);
-    
-     useEffect(() => {
-        if (typeof window !== 'undefined') {  
-            const handleResize = () => setIsMobile(window.innerWidth <= 768);
-            setIsMobile(window.innerWidth <= 768);
-            window.addEventListener('resize', handleResize);
-            return () => window.removeEventListener('resize', handleResize);
-        }
-    }, []);
-
-    // Slider settings    
+       
     function PrevArrow({ onClick }: { onClick: () => void }){
         return (
         <div className="slider-left-btn" onClick={onClick}>
@@ -126,10 +115,8 @@ const Awards = ({aboutWhoWeAreData} : IPropsAboutBanner) => {
                                     );
                                 } )}
                             </div>
-
                         }
                         <div className="AboutWhoWeAreSecContent" dangerouslySetInnerHTML={{__html : aboutWhoWeAreData?.description || ""}}>
-                            {/* <p>{aboutWhoWeAreData?.description}</p> */}
                         </div> 
                     </div>
                 </div>

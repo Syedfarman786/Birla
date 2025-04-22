@@ -1,7 +1,5 @@
 import React from "react";
-import { CommitteePageData } from "@/services/types/committeeInvestorPageType";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { BoardOfDirectorPage } from "@/services/types/boardDirectorType";
 
 interface IPropsBoard {
@@ -9,10 +7,6 @@ interface IPropsBoard {
 }
 
 const BoardOfDirector = ({ boardData }: IPropsBoard) => {
-    // console.log(boardData, "-------------borrd")
-    const params = useParams();
-    const committee = params.slug as string;
-    // console.log(committee, "----params")
     return (
         <>
             <div className="BoardOfDirectorSec my-12">
@@ -39,14 +33,6 @@ const BoardOfDirector = ({ boardData }: IPropsBoard) => {
                                 </div>
                             )
                         })}
-                        {/* <CommittieProfile />
-                    <CommittieProfile />
-                    <CommittieProfile />
-                    <CommittieProfile />
-                    <CommittieProfile />
-                    <CommittieProfile />
-                    <CommittieProfile />
-                    <CommittieProfile /> */}
                     </div>
                 </div>
             </div>

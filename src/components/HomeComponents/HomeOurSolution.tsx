@@ -1,9 +1,8 @@
 "use client";
 import React, { useRef, useState } from 'react';
-import Slider from "react-slick"; // Import react-slick
+import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { useInView } from 'react-intersection-observer';
 import { Products } from '@/services/types/homePageTypes';
 import Link from 'next/link';
 
@@ -14,8 +13,6 @@ interface IPropsHomeProduct {
 const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
   const sliderRef = useRef<Slider>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-
-  // console.log(homeProductsData, "---------homeProductsData");
 
   function PrevArrow({ onClick }: { onClick: () => void }) {
     return (
@@ -98,72 +95,28 @@ const HomeOurSolution = ({ homeProductsData }: IPropsHomeProduct) => {
         <div className="container_ pb-10">
           <h2 className={`main-heading`}>Products</h2>
           <Slider ref={sliderRef} {...settings} className="center-mode-slick-slider solution-slider-mode-slider">
-
             {homeProductsData?.map((product, index) => {
               return (
                 <Link href={product.externalLink ? `${product.externalLink}` : `/${product.slug}`} passHref key={index}>
-                <div
-                  className={`our-solution-cards ${index === activeSlide
+                  <div
+                    className={`our-solution-cards ${index === activeSlide
                       ? 'center-slide'
                       : index === (activeSlide + 1) % homeProductsData.length
                         ? 'adjacent-slide move-left'
                         : index === (activeSlide - 1 + homeProductsData.length) % homeProductsData.length
                           ? 'adjacent-slide move-right'
                           : 'slides'
-                    }`}
-                >
-                  <img src={product.thumbnail} alt={product.title} />
-                  <div>
-                    <h6>{product.title}</h6>
-                    <p>{product.shortDescription}</p>
+                      }`}
+                  >
+                    <img src={product.thumbnail} alt={product.title} />
+                    <div>
+                      <h6>{product.title}</h6>
+                      <p>{product.shortDescription}</p>
+                    </div>
                   </div>
-                </div>
                 </Link>
               );
             })}
-
-            {/* <div className={`our-solution-cards ${0 == activeSlide ? 'center-slide' : 1 == activeSlide ? 'adjacent-slide move-left' : 5 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
-              <img src="/img/solution1.png" alt="Walling Solutions" />
-              <div>
-                <h6>Walling Solutions</h6>
-                <p>Birla Aerocon provides you with reliable...</p>
-              </div>
-            </div>
-            <div className={`our-solution-cards ${1 == activeSlide ? 'center-slide' : 2 == activeSlide ? 'adjacent-slide move-left' : 0 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
-              <img src="/img/solution2.png" alt="Roofing Solutions" />
-              <div>
-                <h6>Roofing Solutions</h6>
-                <p>Charminar, the market leader, offers innovative and eco-friendly roofing and cladding..</p>
-              </div>
-            </div>
-            <div className={`our-solution-cards ${2 == activeSlide ? 'center-slide' : 3 == activeSlide ? 'adjacent-slide move-left' : 1 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
-              <img src="/img/solution3.png" alt="Flooring" />
-              <div>
-                <h6>Flooring</h6>
-                <p>Parador is one of the leading global brands known for its high-quality floors. As a German manufacturer of Laminate...</p>
-              </div>
-            </div>
-            <div className={`our-solution-cards ${3 == activeSlide ? 'center-slide' : 4 == activeSlide ? 'adjacent-slide move-left' : 2 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
-              <img src="/img/solution4.png" alt="Pipes & Fittings" />
-              <div>
-                <h6>Pipes & Fittings</h6>
-                <p>BirlaNu Pipes and Fittings features a versatile range of high-quality...</p>
-              </div>
-            </div>
-            <div className={`our-solution-cards ${4 == activeSlide ? 'center-slide' : 5 == activeSlide ? 'adjacent-slide move-left' : 3 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
-              <img src="/img/solution5.png" alt="Wall Solution / Putty" />
-              <div>
-                <h6>Wall Solution / Putty</h6>
-                <p>BirlaNu Putty is a popular solution that enhances...</p>
-              </div>
-            </div>
-            <div className={`our-solution-cards ${5 == activeSlide ? 'center-slide' : 0 == activeSlide ? 'adjacent-slide move-left' : 4 == activeSlide ? 'adjacent-slide move-right' : 'slide'}`}>
-              <img src="/img/solution6.jpg" alt="Construction Chemicals" />
-              <div>
-                <h6>Construction Chemicals</h6>
-                <p>Fosroc is a world-leading provider of innovative construction...</p>
-              </div>
-            </div> */}
           </Slider>
         </div>
       </div>

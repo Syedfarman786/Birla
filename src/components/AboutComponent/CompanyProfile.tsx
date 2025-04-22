@@ -15,8 +15,6 @@ interface IpropsAboutCompanyProfileData {
 
 const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileData) => {
 
-    // console.log(aboutCompanyProfileData, "------------tabsection");
-
     const tabs = [
         { id: 'tab1', label: aboutCompanyProfileData?.leadership.heading, status: aboutCompanyProfileData?.leadership.status },
         { id: 'tab2', label: aboutCompanyProfileData?.journey.heading, status: aboutCompanyProfileData?.journey.status },
@@ -71,31 +69,14 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
         }
     }, [aboutCompanyProfileData]);
 
-    // console.log(selectedTab, "--------------selectTab")
-
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);
     };
-
-    // const handleTabSelect = (tab: any, index: any) => {
-    //     setSelectedTab(tab);
-    //     setIsDropdownOpen(false);
-    //     setActivetab(index);
-    //     console.log(index);
-    //     if (index === 0) {
-    //         setIsDropdownOpen(!isDropdownOpen);
-    //     } else {
-    //         setIsDropdownOpen(false);
-    //     }
-    // };
 
     const handleTabSelect = (tab: any, index: number) => {
         setSelectedTab({ ...tab }); // Ensure a new object reference to trigger re-render
         setActivetab(index);
 
-        // console.log("Selected Index:", index);
-
-        // Ensure dropdown toggles correctly
         if (index === 0) {
             setIsDropdownOpen((prev) => !prev); // Use functional update to prevent stale state issues
         } else {
@@ -292,23 +273,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
             <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec">
                 <div className="container_">
                     <h3>{aboutCompanyProfileData?.heading}</h3>
-                    {/* <div className="company-tab-heading for-desktop">
-                        {aboutCompanyProfileData?.leadership.status && (
-                            <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{aboutCompanyProfileData?.leadership.heading}</Link>
-                        )}
-                        {aboutCompanyProfileData?.journey.status && (
-                            <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{aboutCompanyProfileData?.journey.heading}</Link>
-                        )}
-                        {aboutCompanyProfileData?.team.status && (
-                            <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{aboutCompanyProfileData?.team.heading}</Link>
-                        )}
-                        {aboutCompanyProfileData?.brandStory.status && (
-                            <Link href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == 0 ? 'active' : ''}`} onClick={() => setActivetab(0)}>{aboutCompanyProfileData?.brandStory.heading}</Link>
-                        )} */}
-                    {/* <Link href="javascript:void(0)" className={`${activeTab == 1 ? 'active' : ''}`} onClick={() => setActivetab(1)}>{aboutCompanyProfileData?.journey.heading}</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 2 ? 'active' : ''}`} onClick={() => setActivetab(2)}>{aboutCompanyProfileData?.team.heading}</Link>
-                        <Link href="javascript:void(0)" className={`${activeTab == 3 ? 'active' : ''}`} onClick={() => setActivetab(3)}>{aboutCompanyProfileData?.brandStory.heading}</Link> */}
-                    {/* </div> */}
                     <div className="company-tab-heading for-desktop">
                         {aboutCompanyProfileData?.leadership.status === 1 && (
                             <Link
@@ -368,67 +332,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                 </div>
                             </div>
                         )}
-                        {/* <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
-                            {selectedTab.label} <i className={`fa-solid fa-chevron-${isDropdownOpen ? 'up' : 'down'} mobile-dropdown-for-tab`}></i>
-                        </Link> */}
-                        {/* {isDropdownOpen && (
-                            <div className="tab-heading-slides">
-                                <div className="tab-heading-slides-inner">
-                                    {tabs.map((tab, index) => (
-                                        <Link
-                                            key={tab.id}
-                                            href="javascript:void(0)"
-                                            className={selectedTab.id === tab.id ? 'active' : ''}
-                                            onClick={() => handleTabSelect(tab, index)}
-                                        >
-                                            {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        )} */}
-                        {/* <div className="tab-heading-slides">
-                            <div className="tab-heading-slides-inner">
-                                {tabs.map((tab, index) => (
-                                    <Link
-                                        key={tab.id}
-                                        href="javascript:void(0)"
-                                        className={selectedTab.id === tab.id ? 'active' : ''}
-                                        onClick={() => handleTabSelect(tab, index)}
-                                    >
-                                        {tab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div> */}
-                        {/* <div className="tab-heading-slides">
-                            <div className="tab-heading-slides-inner">
-                                <Link
-                                    href="javascript:void(0)"
-                                    className="active"
-                                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                >
-                                    {selectedTab.label} <i className="fa-solid fa-chevron-down mobile-dropdown-for-tab"></i>
-                                </Link>
-
-                                {isDropdownOpen && (
-                                    <div className="dropdown-tabs">
-                                        {tabs
-                                            .filter((tab) => tab.id !== selectedTab.id) // Remove active tab from dropdown
-                                            .map((tab, index) => (
-                                                <Link
-                                                    key={tab.id}
-                                                    href="javascript:void(0)"
-                                                    className={selectedTab.id === tab.id ? "active" : ""}
-                                                    onClick={() => handleTabSelect(tab, index + 1)}
-                                                >
-                                                    {tab.label}
-                                                </Link>
-                                            ))}
-                                    </div>
-                                )}
-                            </div>
-                        </div> */}
                     </div>
                 </div>
                 <div className="company-tab-content-sec">
@@ -467,7 +370,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                             </div>
                         )}
                         {aboutCompanyProfileData?.journey.status === 1 && (
-
                             <div className={`company-content-slides-main ${adjustedActiveTab === 1 ? 'active' : ''}`} id="tab2">
                                 <div className="our-journey-tab-main-sec">
                                     <Slider ref={mainSliderRef} {...MainSlidersettings} className="our-journey-tab-section">
@@ -479,7 +381,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                             )
                                         })}
                                     </Slider>
-
                                     <div className="SecondTabCollectiveSlider">
                                         <div className="year-img-sec">
                                             <div className="year-sec-main">
@@ -518,20 +419,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                     <div className="flex flex-wrap gap-10 items-center justify-center">
                                         {aboutCompanyProfileData?.team.list.map((item, index) => {
                                             return (
-                                                // <div key={index} className="flex flex-col items-center justify-center text-center w-64">
-                                                //     <img src={item.image} className="w-full h-full object-cover" alt={item.name} />
-                                                //     <p className="text-xl mt-2" style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>{item.name}</p>
-                                                //     <span className="text-lg">{item.designation}</span>
-                                                //     {item.externalLink && (
-                                                //         <Link href={item.externalLink} className="font-semibold flex items-center min-h-[30px] gap-5">Brief profile
-                                                //             <svg xmlns="http://www.w3.org/2000/svg" width="10.333" height="10.333" viewBox="0 0 15.333 15.333">
-                                                //                 <g id="noun-arrow-top-right-1916299" transform="translate(-6.808 -7)">
-                                                //                     <path id="Path_735" data-name="Path 735" d="M8.935,7.752a.752.752,0,0,0,.752.752h9.885L7.028,21.049a.752.752,0,0,0,1.064,1.064L20.636,9.568v9.885a.752.752,0,0,0,1.5,0V7.752A.752.752,0,0,0,21.389,7H9.687A.752.752,0,0,0,8.935,7.752Z" transform="translate(0)" />
-                                                //                 </g>
-                                                //             </svg>
-                                                //         </Link>
-                                                //     )}
-                                                // </div>
                                                 <div key={index} className="flex flex-col items-center text-center w-64 min-h-[250px]">
                                                     <img src={item.image} className="w-full h-full object-cover" alt={item.name} />
                                                     <p className="text-xl mt-2" style={{ fontFamily: "var(--AvenirLTStd-Heavy)" }}>{item.name}</p>
@@ -556,7 +443,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                     <div className="our-journey-tab-main-sec managementTeam">
                                         <Slider {...settings1} className="our-journey-tab-section management-team-tab-slider">
                                             {aboutCompanyProfileData?.team.list.map((item, index) => {
-                                                // console.log(item,"-------------item")
                                                 return (
                                                     <span key={index}>
                                                         <img src={item.image} />
@@ -575,9 +461,6 @@ const CompanyProfile = ({ aboutCompanyProfileData }: IpropsAboutCompanyProfileDa
                                 <div className="quality-management-sec">
                                     <div className="quality-management-sec-inner-sec">
                                         <div className="quality-management-card-section" dangerouslySetInnerHTML={{ __html: aboutCompanyProfileData?.brandStory.description || "" }}>
-                                            {/* <p>{aboutCompanyProfileData?.brandStory.description}
-                                        </p> */}
-                                            {/* <p>BirlaNu marks the next step inspired by the people we serve and driven by a passion for continuous growth. Rooted in connection, creativity, and sustainability: we empower homeowners, builders, and designers to bring vision to life, crafting innovative buildings and structures that stand the test of time. As the world evolves, we remain committed to shaping spaces where life unfolds and inspiring beautiful, lasting design with our customers at the heart of everything we do. BirlaNu isn’t just a name. It’s a reflection of purpose, a promise to be the partner you trust in building the future.</p> */}
                                         </div>
                                         <div className="quality-image-main for-desktop">
                                             <img src={aboutCompanyProfileData?.brandStory.image} className="quality-img" />

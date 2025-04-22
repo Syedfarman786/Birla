@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import AboutPagePagination from "../AboutComponent/AboutPagePagination";
 import CommitteBanner from "../CommitteeCompositionComponent/CommitteBanner";
@@ -10,14 +9,11 @@ interface IPropsCommittee {
 }
 
 const DirectorBoardPage = ({ directorData }: IPropsCommittee) => {
-
-    // console.log(directorData, "---------directorData");
-    // console.log(committeeData, "---------committeeData");
     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
     const breadcrumbData = [
         { label: "Home", href : "/" },
-        { label: "Investor" , href : `${WEB_BASE_URL}/investor`},
+        { label: "Investors" , href : `${WEB_BASE_URL}/investor`},
         { label: "Board Of Director" },
     ];
 
