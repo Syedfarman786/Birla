@@ -16,9 +16,13 @@ const NewsroomScreen = ({ newsroomData }: IPropsNewsroomData) => {
     const [searchQuery, setSearchQuery] = useState('');
     const [newsroomNewsData, setNewsroomNewsData] = useState<NewsroomNews | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
 
     const getNewsroomNews = async (page: number, search: string = '') => {
         const response = await PageService.getPageContent<NewsroomNews>(`newsroom/news?page=${page}&search=${encodeURIComponent(search)}`);
+        if (response.data.length < 1){
+            setIsLoading(true)
+        }
         setNewsroomNewsData(response)
     }
 
@@ -59,7 +63,7 @@ const NewsroomScreen = ({ newsroomData }: IPropsNewsroomData) => {
         <>
             <AboutBanner heading={newsroomData?.data.title} description={newsroomData?.data.description} desktopImg={newsroomData?.data.desktopBannerImage} mobileImg={newsroomData?.data.mobileBannerImage} status={newsroomData?.data.status} />
             <AboutPagePagination items={breadcrumbData} />
-            <NewsroomTabSection newsroomNewsData={newsroomNewsData} currentPage={currentPage} handlePrevious={handlePrevious} handleNext={handleNext} handlePageChange={handlePageChange} setSearchQuery={setSearchQuery} handleSearch={handleSearch} />
+            <NewsroomTabSection newsroomNewsData={newsroomNewsData} currentPage={currentPage} handlePrevious={handlePrevious} handleNext={handleNext} handlePageChange={handlePageChange} setSearchQuery={setSearchQuery} isLoading={isLoading} handleSearch={handleSearch} />
 
             {newsroomData?.data.status === 1 && (
                 <section className="lg:mb-20 xs:mb-10 container_ NewsroomTabSecSocialSec">
