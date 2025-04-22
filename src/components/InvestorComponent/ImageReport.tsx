@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
-import Slider from "react-slick";
+import React, { useState, useEffect } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { InvestorInsights } from "@/services/types/investorPageType";
@@ -11,10 +10,6 @@ interface IPropsReport {
 
 const ImageReport = ({ reportData }: IPropsReport) => {
     const [isMobile, setIsMobile] = useState(false);
-
-    const sliderRef = useRef<Slider>(null);
-
-    // console.log(reportData, "-----------reportData");
 
     function PrevArrow({ onClick }: { onClick: () => void }) {
         return (
@@ -59,21 +54,6 @@ const ImageReport = ({ reportData }: IPropsReport) => {
             </div>
         )
     };
-
-    const settings = {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: true,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: true,
-        centerMode: false,
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-    };
-
 
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth <= 768);

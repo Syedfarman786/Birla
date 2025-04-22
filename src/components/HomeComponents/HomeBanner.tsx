@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import Slider from "react-slick"; // Import react-slick
+import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Banner } from "@/services/types/homePageTypes";
@@ -28,7 +28,6 @@ const HomeBanner = ({ homeBannerData, type }: IPropsHomeBanner) => {
   }, [])
 
   const settings = {
-    // autoplay: true,
     autoplaySpeed: 2500,
     arrows: false,
     dots: false,
@@ -63,22 +62,8 @@ const HomeBanner = ({ homeBannerData, type }: IPropsHomeBanner) => {
             </div>
           )
         })}
-        {/* Slide 2 */}
-        {/* <div className="home-banner-slide">
-          <img src="/img/home-banner.png" alt="" />
-          <div className="banner-slide-content container_">
-            <p>Innovative solutions to build spaces for a</p>
-            <h1>better tomorrow</h1>
-            <div className="home-banner-btn-main">
-              <a href="#" className="main-btn">
-                Read more
-              </a>
-            </div>
-          </div>
-        </div> */}
       </Slider>
 
-      {/* Navigation Icons */}
       <div className="home-banner-slider-navs">
         <div className="slider-left-btn" onClick={() => sliderRef.current?.slickPrev()}>
           <svg
@@ -121,4 +106,3 @@ const HomeBanner = ({ homeBannerData, type }: IPropsHomeBanner) => {
 };
 
 export default HomeBanner;
-

@@ -1,6 +1,6 @@
 import { PageService } from '@/services/api/endpoints/pageService';
 import { BlogDetailData } from '@/services/types/blogDetailPageType';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+// import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useState } from 'react';
 
 interface IPropsBlogDetail {
@@ -18,8 +18,6 @@ const BlogDetail = ({ blogDetail }: IPropsBlogDetail) => {
     const [email, setEmail] = useState<string>("");
     const [loading, setLoading] = useState(false);
     const [subscribeResponse, setSubscribeResponse] = useState<string | null>(null)
-
-    // console.log(blogDetail, "--------blogDetail");
 
     const onSubscribeSubmit = async () => {
         setLoading(true);

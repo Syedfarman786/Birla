@@ -1,5 +1,4 @@
 import { PageService } from "@/services/api/endpoints/pageService";
-import "../../../../components/CommitteeInvestorDetailComponent/style.css";
 import { CommitteeDetail } from "@/services/types/committeeDetailPageType";
 import CommitteInvestorDetailScreen from "@/components/CommitteeInvestorDetailComponent/CommitteInvestorDetailScreen";
 import NotFound from "@/app/[...not-found]/page";
@@ -7,7 +6,6 @@ import NotFound from "@/app/[...not-found]/page";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string, committeInvestorDetail: string }> }) {
   try {
     const resolvedParams = await params; // Await params to resolve it
-    // console.log("Resolved Params:", resolvedParams); // Debugging
 
     if (!resolvedParams?.slug || !resolvedParams.committeInvestorDetail) {
       throw new Error("Category param is missing");
@@ -16,7 +14,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const directorSlug = resolvedParams.slug;
     const committeDetailSlug = resolvedParams.committeInvestorDetail;
 
-    // console.log("Category Slug:", resolvedParams); // Debugging
     const homePageData = await PageService.getPageContent<CommitteeDetail>(`/investor/${directorSlug}/${committeDetailSlug}`);
     const canonicalUrl = `https://birlanu.com/investor/${directorSlug}/${committeDetailSlug}`;
     return {
@@ -40,7 +37,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       alternates: {
         canonical: canonicalUrl,
       },
-      // ... other metadata fields
     };
   } catch (error) {
     return {
@@ -63,61 +59,13 @@ export default async function CommitteInvestorDetailPage({ params }: { params: P
     const committeDetailSlug = resolvedParams.committeInvestorDetail;
     const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${directorSlug}/${committeDetailSlug}`);
 
-    // console.log(response, "--------response");
-
     if (!response) {
       return NotFound();
     }
 
-    //return <SolutionScreen data={response.data} />;
     return <CommitteInvestorDetailScreen detailData={response} />
   } catch (error) {
     console.error("Category fetch error:", error);
     return NotFound();
   }
 }
-
-// const CommitteInvestorDetailPage = () => {
-//     const params = useParams();
-//     const router = useRouter();
-//     const subCommittee = params.committeInvestorDetail as string;
-//     const committee = params.slug as string;
-//     // console.log(params, "--------params")
-//     const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
-
-//     const [subCommitteeData, setSubCommitteeData] = useState<CommitteeDetail | null>(null)
-
-//     const getInvestorDetailData = async() => {
-//         const response = await PageService.getPageContent<CommitteeDetail>(`/investor/${committee}/${subCommittee}`)
-//         // console.log(response, "-------response");
-//         setSubCommitteeData(response)
-
-//         if (response.status == 400) {
-//             router.push(`/investor/${committee}`);
-//         }
-//     }
-
-//     useEffect(() => {
-//         getInvestorDetailData();
-//     }, [])
-
-//     const breadcrumbData = [
-//         { label: "Home", href: "/" },
-//         { label: "Investor", href: `${WEB_BASE_URL}/investor` },
-//         { label: "Board Of Director", href: `${WEB_BASE_URL}/investor/board-of-directors` },
-//         { label: subCommitteeData?.data.name },
-//     ];
-
-//     return (
-//         <>
-//             <CommitteBanner heading={subCommitteeData?.data.name} />
-//             <AboutPagePagination items={subCommitteeData?.data.slug === "avanti-birla" ? [] : breadcrumbData} />
-//             <BoardOfDetail informationDetail={subCommitteeData?.data} />
-//             {/* <Link href="#" className="fixes-label">
-//                 Reach us
-//             </Link> */}
-//         </>
-//     );
-// }
-
-// export default CommitteInvestorDetailPage;

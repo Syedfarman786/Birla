@@ -7,8 +7,6 @@ interface IPropsEducation {
 
 const EducationSec = ({ educationData }: IPropsEducation) => {
 
-    // console.log(educationData, "----------educationData");
-
     if(!educationData?.status) return null;
 
     return (

@@ -2,9 +2,7 @@ import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css"
-import { CategoryProducs, CategorySubCategories, Data } from "@/services/types/categoryPageType";
-import Link from "next/link";
-import PopUp from "../HomeComponents/PopUp";
+import { Data } from "@/services/types/categoryPageType";
 import PopupForm from "./PopUpForm";
 
 function PrevArrow({ onClick }: { onClick: () => void }) {
@@ -48,8 +46,6 @@ interface IPropsSubCategory {
 }
 
 const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
-
-    // console.log(productsData, "----------subcategory");
 
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
@@ -114,7 +110,6 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                 <div>
                                                     <h3>{item.title}</h3>
                                                     <p className="line-clamp-4">{item.shortDescription}</p>
-                                                    {/* <Link href="#" className="main-btn">Know more</Link> */}
                                                 </div>
                                             </div>
                                         )
@@ -122,8 +117,6 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                 </Slider>
                             ) : (
                                 <>
-
-
                                     {productsData?.products && productsData?.products.length > 3 ? (
                                         <Slider {...settings}>
                                             {productsData?.products.map((item, index) => {
@@ -134,27 +127,12 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                                         <div>
                                                             <h3>{item.title}</h3>
                                                             <p className="line-clamp-4">{item.shortDescription}</p>
-                                                            {/* <Link href="#" className="main-btn">Know more</Link> */}
                                                         </div>
                                                     </div>
                                                 )
                                             })}
                                         </Slider>
                                     ) : (
-                                        // <div className="grid grid-cols-3 xs:grid xs:grid-cols-1 gap-5">
-                                        //     {productsData?.products.map((item, index) => {
-                                        //         return (
-                                        //             <div className="our-solution-card" key={index}>
-                                        //                 <img src={item.thumbnail} />
-                                        //                 <div>
-                                        //                     <h3>{item.title}</h3>
-                                        //                     <p className="line-clamp-4">{item.shortDescription}</p>
-                                        //                     {/* <Link href="#" className="main-btn">Know more</Link> */}
-                                        //                 </div>
-                                        //             </div>
-                                        //         )
-                                        //     })}
-                                        // </div>
                                         <div className="flex flex-wrap justify-center gap-5 lg:gap-20">
                                             {productsData?.products.map((item, index) => {
                                                 return (
@@ -171,66 +149,6 @@ const SubCategoryList = ({ productsData }: IPropsSubCategory) => {
                                     )}
                                 </>
                             )}
-
-                            {/* <Slider {...settings}>
-
-                                {productsData?.map((item, index) => {
-                                    return (
-                                        <div className="our-solution-card">
-                                            <img src={item.thumbnail} />
-                                            <div>
-                                                <h3>{item.title}</h3>
-                                                <p>{item.shortDescription}</p>
-                                                <a href="#" className="main-btn">Enquire now</a>
-                                            </div>
-                                        </div>
-                                    )
-                                })} */}
-                            {/* <div className="our-solution-card">
-                                    <img src="img/charminar1.png" />
-                                    <div>
-                                        <h3>Charminar Fibre cement sheets</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card">
-                                    <img src="img/charminar3.png" />
-                                    <div>
-                                        <h3>Coloured Charminar Fibre
-                                            cement sheets</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card">
-                                    <img src="img/charminar2.png" />
-                                    <div>
-                                        <h3>Fortune Non-asbestos roofing
-                                            sheets</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card">
-                                    <img src="img/charminar3.png" />
-                                    <div>
-                                        <h3>Coloured Charminar Fibre
-                                            cement sheets</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card">
-                                    <img src="img/charminar2.png" />
-                                    <div>
-                                        <h3>Fortune Non-asbestos roofing
-                                            sheets</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div> */}
-                            {/* </Slider> */}
                         </div>
                     </div>
                 </div>

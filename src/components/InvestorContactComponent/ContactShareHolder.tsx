@@ -5,7 +5,6 @@ interface IPropsShareHolder {
 }
 
 const ContactShareHolder = ({ shareHolderData }: IPropsShareHolder) => {
-  // console.log(shareHolderData, "-----------shareHolderData");
 
   if (!shareHolderData?.status) return null;
 

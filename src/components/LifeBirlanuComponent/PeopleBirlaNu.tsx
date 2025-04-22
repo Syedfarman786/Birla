@@ -20,17 +20,10 @@ interface IPropsLifePeople {
 
 const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
 
-    // console.log(lifePeople, "----------lifePeople")
-
     const [activeTab, setActivetab] = useState(0);
     const [selectedTab, setSelectedTab] = useState(tabs[0]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isMobile, setIsMobile] = useState<boolean>(false);
-    const mainSliderRef = useRef<Slider>(null);
-    const thumbnailSliderRef = useRef<Slider>(null);
-    const [mainSlider, setMainSlider] = useState<Slider>();
-    const [thumbnailSlider, setThumbnailSlider] = useState<Slider>();
-    const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<Slider>(null);
 
     const toggleDropdown = () => {
@@ -100,91 +93,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
         nextArrow: <NextArrow onClick={() => { }} />
     };
 
-    // const settings1 = {
-    //     slidesToShow: 5,
-    //     slidesToScroll: 1,
-    //     arrows: true,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: true,
-    //     centerMode: true,
-    //     centerPadding: '0px',
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />,
-    //     responsive: [
-    //         {
-    //             breakpoint: 991,
-    //             settings: {
-    //                 slidesToShow: 3,
-    //                 slidesToScroll: 1,
-    //             },
-    //         },
-    //         {
-    //             breakpoint: 768,
-    //             settings: {
-    //                 slidesToShow: 1,
-    //                 slidesToScroll: 1,
-    //             }
-    //         }
-    //     ],
-    // };
-
-    // const MainSlidersettings = {
-    //     slidesToShow: 1,
-    //     slidesToScroll: 1,
-    //     arrows: true,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: false,
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />,
-    //     asNavFor: thumbnailSlider,
-    // };
-
-    // const thumbnailSlidersettings = {
-    //     slidesToShow: 5,
-    //     slidesToScroll: 1,
-    //     arrows: false,
-    //     dots: false,
-    //     speed: 300,
-    //     infinite: true,
-    //     autoplaySpeed: 5000,
-    //     autoplay: false,
-    //     centerMode: true,
-    //     centerPadding: '0px',
-    //     prevArrow: <PrevArrow onClick={() => { }} />,
-    //     nextArrow: <NextArrow onClick={() => { }} />,
-    //     beforeChange: (current: number, next: number) => setActiveSlide(next),
-    //     asNavFor: mainSlider,
-    //     responsive: [
-    //         {
-    //             breakpoint: 991,
-    //             settings: {
-    //                 slidesToShow: 3,
-    //                 slidesToScroll: 1,
-    //             },
-    //         },
-    //         {
-    //             breakpoint: 768,
-    //             settings: {
-    //                 slidesToShow: 1,
-    //                 slidesToScroll: 1,
-    //             }
-    //         }
-    //     ],
-    // };
-
-    // useEffect(() => {
-    //     const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    //     handleResize();
-    //     window.addEventListener("resize", handleResize);
-    //     return () => window.removeEventListener("resize", handleResize);
-    // }, []);
-
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth <= 768);
         handleResize();
@@ -203,13 +111,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
         }
     }, []);
 
-    useEffect(() => {
-        if (mainSliderRef.current && thumbnailSliderRef.current) {
-            setMainSlider(mainSliderRef.current);
-            setThumbnailSlider(thumbnailSliderRef.current);
-        }
-    }, []);
-
     const itemsPerColumn = 3;
     const itemsMobilePerColumn = 2;
     const totalColumns = Math.ceil((lifePeople?.diversity.values.length || 0) / itemsPerColumn);
@@ -218,8 +119,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
 
     const totalColumnsMobileCulture = Math.ceil(totalItemsCulture / itemsMobilePerColumn);
     const totalColumnsMobileDiversity = Math.ceil(totalItemsDiversity / itemsMobilePerColumn);
-
-    // console.log(totalColumnsMobileDiversity, "totalColumnsMobileCulture");
 
     const status = parseInt(lifePeople?.status || "");
     if (!status) return null;
@@ -241,10 +140,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                     <Link href="javascript:void(0)" className="active tab-icon-for-slides" onClick={toggleDropdown}>
                         {selectedTab.label} <FontAwesomeIcon icon={isDropdownOpen ? faChevronUp : faChevronDown} />
                     </Link>
-                    {/* <div className="peopleSerachBar relative w-full for-mobile">
-                        <input type="text" placeholder="Serach here" className="bg-white p-3 text-[#333] w-full" />
-                        <span className="w-[40px] h-[100%] absolute bg-[#a59186] right-[0] top-[0] text-white flex justify-center items-center"><i class="fas fa-search"></i></span>
-                    </div> */}
                     {isDropdownOpen && (
                         <div className="tab-heading-slides">
                             <div className="tab-heading-slides-inner">
@@ -330,9 +225,7 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                     )
                                 })}
                             </Slider>
-
                         ) : (
-
                             <div>
                                 <p className="text-center text-lg">{lifePeople?.benefits.title}</p>
                                 {lifePeople?.benefits.values && lifePeople?.benefits.values.length > 0 ? (
@@ -429,7 +322,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                 ))}
                             </Slider>
                         ) : (
-
                             <div>
                                 <p className="text-center text-lg">{lifePeople?.diversity.title}</p>
                                 {lifePeople?.diversity.values && lifePeople.benefits.values.length > 0 ? (
@@ -439,7 +331,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                                 {lifePeople?.diversity.values
                                                     .slice(columnIndex * itemsPerColumn, (columnIndex + 1) * itemsPerColumn)
                                                     .map((item, index) => {
-                                                        // console.log(item);
                                                         return (
                                                             <div key={index} className="mb-16">
                                                                 <img src={item.image} className="w-[50px] h-[50px] object-contain" />
@@ -462,7 +353,6 @@ const PeopleBirlaNu = ({ lifePeople }: IPropsLifePeople) => {
                                         </div>
                                     </div>
                                 )}
-
                             </div>
                         )}
                     </div>

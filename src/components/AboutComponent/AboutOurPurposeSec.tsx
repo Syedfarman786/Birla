@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import "animate.css";
 import { Value } from "@/services/types/aboutPageTypes";
 
@@ -7,40 +7,6 @@ interface IpropsAboutPurposeSec{
 }
 
 const Innovation = ({aboutPurposeSec} : IpropsAboutPurposeSec) => {
-
-    // console.log(aboutPurposeSec,"-------------about")
-
-    // const [isVisible, setIsVisible] = useState(false);
-    // const ref = useRef(null);
-
-    // useEffect(() => {
-    //     const observer = new IntersectionObserver(
-    //         (entries) => {
-    //             entries.forEach((entry) => {
-    //                 // console.log("Is Intersecting:", entry.isIntersecting);
-    //                 if (entry.isIntersecting) {
-    //                     if (!isVisible) {
-    //                         setIsVisible(true);
-    //                     }
-
-    //                 }
-    //             });
-    //         },
-    //         {
-    //             threshold: 0.2,
-    //         }
-    //     );
-
-    //     if (ref.current) {
-    //         observer.observe(ref.current);
-    //     }
-
-    //     return () => {
-    //         if (ref.current) {
-    //             observer.unobserve(ref.current);
-    //         }
-    //     };
-    // }, []);
 
     if(!aboutPurposeSec?.status){
         return null;

@@ -1132,6 +1132,9 @@
     border-right: none;
     /* border-bottom: 1px solid #a59186; */
   }
+  .HomeMakeSec .company-tab-heading a:last-child {
+    border-left: none;
+  }
   .HomeMakeSec .company-content-slides {
     border: none;
     width: 100%;

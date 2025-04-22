@@ -8,7 +8,6 @@ interface IPropsPromiseData{
 
 const CharminarPromiseSec = ({promiseData} : IPropsPromiseData) =>{
 
-    // console.log(promiseData, "-------promiseData")
     const status = parseInt(promiseData?.status || "");
     if (!status || promiseData?.video === "") return null;
     return(

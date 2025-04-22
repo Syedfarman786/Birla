@@ -6,8 +6,6 @@ interface IPropsBlogAlsoLike {
 
 const BlogAlsoLike = ({ blogAlsoLike }: IPropsBlogAlsoLike) => {
 
-    // console.log(blogAlsoLike, "------------blogLike")
-
     return (
         <section className="blog-detail-also-like-sec">
             <div className="container_">

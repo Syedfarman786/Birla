@@ -6,8 +6,6 @@ interface IPropsShareSub {
 
 const ContactShareSubSection = ({ shareSubData }: IPropsShareSub) => {
 
-    // console.log(shareSubData, "----------shareSub")
-
     const status = parseInt(shareSubData?.status || "");
     if (!status) return null;
 

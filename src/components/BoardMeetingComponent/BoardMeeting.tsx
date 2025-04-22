@@ -1,6 +1,4 @@
-"use client";
 import React from "react";
-import Link from "next/link";
 import CommitteBanner from "@/components/CommitteeCompositionComponent/CommitteBanner";
 import AboutPagePagination from "@/components/AboutComponent/AboutPagePagination";
 import QuarterSec from "./QuarterSec";
@@ -17,7 +15,7 @@ const CommitteInvestorDetailPage = ({boardMeetingData} : IPropsBoardMeeting) => 
 
     const breadcrumbData = [
         { label: "Home", href: "/" },
-        { label: "Investor", href: `${WEB_BASE_URL}/investor` },
+        { label: "Investors", href: `${WEB_BASE_URL}/investor` },
         { label: boardMeetingData?.data.title, },
     ];
 
@@ -26,9 +24,6 @@ const CommitteInvestorDetailPage = ({boardMeetingData} : IPropsBoardMeeting) => 
             <CommitteBanner heading={boardMeetingData?.data.title} />
             <AboutPagePagination items={breadcrumbData} />
             <QuarterSec quarterData={boardMeetingData?.data.meetings} />
-            <Link href="#" className="fixes-label">
-                Reach us
-            </Link>
         </>
     );
 }

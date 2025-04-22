@@ -3,18 +3,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { SubHeader } from "@/services/types/settingsType";
 
-// interface CategoryData {
-//     subCategory: string;
-//     subCategoryList: string[];
-// }
-
 interface SubCategoryDropdownProps {
     categoryData: SubHeader;
     subCategoryToggle: () => void;
 }
 
 const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDropdownProps) => {
-    // console.log(categoryData.submenuList.flat().map((item) => console.log(item)), "-----------categoryData");
     return (
         <div className="dropdown-main-inner-sub dekstop-dropdown-icon">
             <div className="construction-chemical">
@@ -33,27 +27,8 @@ const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDr
                     )}
                 </div>
             </div>
-            {/* <div className="sub-category-link">
-                <ul>
-                    {categoryData.submenu1.length > 0 && (
-                        categoryData.submenu1.map((subItem, subIndex) => {
-                            console.log(subItem.name, "--------sunItem")
-                            return (
-                                <li key={subIndex}>
-                                    {subItem.link ? (
-                                        <Link href={subItem.link}>{subItem.name}</Link>
-                                    ) : (
-                                        <span>{subItem.name}</span>
-                                    )}
-                                </li>
-                            )
-                        })
-                    )}
-                </ul>
-            </div> */}
             <div className="data">
                 {categoryData.submenu1.length > 0 && (
-                    // categoryData.submenu1.map((item, index) => (
                     <div>
                         <Link href="#">
                             <h4>Sub Category</h4>
@@ -70,11 +45,9 @@ const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDr
                             </ul>
                         </div>
                     </div>
-                    // ))
                 )}
 
                 {categoryData.submenu2.length > 0 && (
-                    // categoryData.submenu1.map((item, index) => (
                     <div>
                         <Link href="#">
                             <h4>Sub Category</h4>
@@ -91,11 +64,9 @@ const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDr
                             </ul>
                         </div>
                     </div>
-                    // ))
                 )}
 
                 {categoryData.submenu3.length > 0 && (
-                    // categoryData.submenu1.map((item, index) => (
                     <div>
                         <Link href="#">
                             <h4>Sub Category</h4>
@@ -112,11 +83,9 @@ const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDr
                             </ul>
                         </div>
                     </div>
-                    // ))
                 )}
 
                 {categoryData.submenu4.length > 0 && (
-                    // categoryData.submenu1.map((item, index) => (
                     <div>
                         <Link href="#">
                             <h4>Sub Category</h4>
@@ -133,7 +102,6 @@ const SubCategoryDropdown = ({ categoryData, subCategoryToggle } : SubCategoryDr
                             </ul>
                         </div>
                     </div>
-                    // ))
                 )}
             </div>
         </div>

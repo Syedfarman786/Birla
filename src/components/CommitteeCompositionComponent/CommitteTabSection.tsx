@@ -1,3 +1,4 @@
+"use client"
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Slider from "react-slick";
@@ -18,23 +19,10 @@ interface IPropsCommitteePerson {
 }
 
 const CommitteTabSection = ({ committeePersonData }: IPropsCommitteePerson) => {
-    // console.log(committeePersonData, "=---------committee")
     const [activeTab, setActivetab] = useState(0);
     const [selectedTab, setSelectedTab] = useState(tabs[0]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isMobile, setIsMobile] = useState<boolean>(false);
-    const mainSliderRef = useRef<Slider>(null);
-    const thumbnailSliderRef = useRef<Slider>(null);
-    const [mainSlider, setMainSlider] = useState<Slider>();
-    const [thumbnailSlider, setThumbnailSlider] = useState<Slider>();
-    const [activeSlide, setActiveSlide] = useState(0);
-
-    useEffect(() => {
-        if (mainSliderRef.current && thumbnailSliderRef.current) {
-            setMainSlider(mainSliderRef.current);
-            setThumbnailSlider(thumbnailSliderRef.current);
-        }
-    }, []);
 
     const toggleDropdown = () => {
         setIsDropdownOpen(!isDropdownOpen);
@@ -115,86 +103,6 @@ const CommitteTabSection = ({ committeePersonData }: IPropsCommitteePerson) => {
         nextArrow: <NextArrow onClick={() => { }} />
     };
 
-    const settings1 = {
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        arrows: false,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: true,
-        centerMode: true,
-        centerPadding: '0px',
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-        responsive: [
-            {
-                breakpoint: 991,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                },
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                }
-            }
-        ],
-    };
-
-    const MainSlidersettings = {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: true,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: false,
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-        asNavFor: thumbnailSlider,
-    };
-
-    const thumbnailSlidersettings = {
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        arrows: false,
-        dots: false,
-        speed: 300,
-        infinite: true,
-        autoplaySpeed: 5000,
-        autoplay: false,
-        centerMode: true,
-        centerPadding: '0px',
-        prevArrow: <PrevArrow onClick={() => { }} />,
-        nextArrow: <NextArrow onClick={() => { }} />,
-        beforeChange: (current: number, next: number) => setActiveSlide(next),
-        asNavFor: mainSlider,
-        responsive: [
-            {
-                breakpoint: 991,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                },
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                }
-            }
-        ],
-    };
-
-
-
     return (
         <>
             <section className="componay-profile-sec company-sec-for-desktop AboutUsPageMainProfileSec mt-10">
@@ -202,7 +110,6 @@ const CommitteTabSection = ({ committeePersonData }: IPropsCommitteePerson) => {
                     <h3>Company Profile</h3>
                     <div className="company-tab-heading for-desktop">
                         {committeePersonData?.otherDepartment.map((item, index) => {
-                            // console.log(item)
                             return (
                                 <Link key={index} href="javascript:void(0)" className={`tab-icon-for-slides ${activeTab == index ? 'active' : ''}`} onClick={() => setActivetab(index)}>{item.title}</Link>
                             )
@@ -229,168 +136,6 @@ const CommitteTabSection = ({ committeePersonData }: IPropsCommitteePerson) => {
                 </div>
                 <div className="company-tab-content-sec">
                     <div className="company-content-slides container_" key={activeTab}>
-                        {/* <div className={`company-content-slides-main LeaderShip ${activeTab == 0 ? 'active' : ''}`} id="tab1">
-                            {isMobile ? (
-                                <Slider {...settings} className="company-content-img-slides company-business-slider">
-                                    {committeePersonData?.otherCommittees["audit-committee"].map((item, index) => {
-                                        return (
-                                            <div className="company-man-left" key={index}>
-                                                <img src={item.thumbnail} className="w-full" />
-                                                <div className="red-profile-sec">
-                                                    <p className="mt-2">{item.designation}</p>
-                                                    <h6>{item.name} | {item.position}</h6>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </Slider>
-                            ) : (
-                                <div className="grid grid-cols-5 gap-4">
-                                    {committeePersonData?.otherCommittees["audit-committee"].map((item, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <img src={item.thumbnail} alt="" />
-                                                <div className="CommitteProfileContent">
-                                                    <p className="font-semibold text-lg">{item.name}</p>
-                                                    <p>{item.position}</p>
-                                                    <p>{item.designation}</p>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                        <div className={`company-content-slides-main ${activeTab == 1 ? 'active' : ''}`} id="tab2">
-                            {isMobile ? (
-                                <Slider {...settings} className="company-content-img-slides company-business-slider">
-                                    {committeePersonData?.otherCommittees["stakeholders-relationship-committee"].map((item, index) => {
-                                        return (
-                                            <div className="company-man-left" key={index}>
-                                                <img src={item.thumbnail} className="w-full" />
-                                                <div className="red-profile-sec">
-                                                    <p className="mt-2">{item.designation}</p>
-                                                    <h6>{item.name} | {item.position}</h6>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </Slider>
-                            ) : (
-                                <div className="grid grid-cols-5 gap-4">
-                                    {committeePersonData?.otherCommittees["stakeholders-relationship-committee"].map((item, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <img src={item.thumbnail} alt="" />
-                                                <div className="CommitteProfileContent">
-                                                    <p className="font-semibold text-lg">{item.name}</p>
-                                                    <p>{item.position}</p>
-                                                    <p>{item.designation}</p>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                        <div className={`company-content-slides-main ${activeTab == 2 ? 'active' : ''}`} id="tab3">
-                            {isMobile ? (
-                                <Slider {...settings} className="company-content-img-slides company-business-slider">
-                                    {committeePersonData?.otherCommittees["nomination-remuneration-cum-compensation-committee"].map((item, index) => {
-                                        return (
-                                            <div className="company-man-left" key={index}>
-                                                <img src={item.thumbnail} className="w-full" />
-                                                <div className="red-profile-sec">
-                                                    <p className="mt-2">{item.designation}</p>
-                                                    <h6>{item.name} | {item.position}</h6>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </Slider>
-                            ) : (
-                                <div className="grid grid-cols-5 gap-4">
-                                    {committeePersonData?.otherCommittees["nomination-remuneration-cum-compensation-committee"].map((item, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <img src={item.thumbnail} alt="" />
-                                                <div className="CommitteProfileContent">
-                                                    <p className="font-semibold text-lg">{item.name}</p>
-                                                    <p>{item.position}</p>
-                                                    <p>{item.designation}</p>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                        <div className={`company-content-slides-main ${activeTab == 3 ? 'active' : ''}`} id="tab4">
-                            {isMobile ? (
-                                <Slider {...settings} className="company-content-img-slides company-business-slider">
-
-                                    {committeePersonData?.otherCommittees["corporate-social-responsibility-committee"].map((item, index) => {
-                                        return (
-                                            <div className="company-man-left" key={index}>
-                                                <img src={item.thumbnail} className="w-full" />
-                                                <div className="red-profile-sec">
-                                                    <p className="mt-2">{item.designation}</p>
-                                                    <h6>{item.name} | {item.position}</h6>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </Slider>
-                            ) : (
-                                <div className="grid grid-cols-5 gap-4">
-                                    {committeePersonData?.otherCommittees["corporate-social-responsibility-committee"].map((item, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <img src={item.thumbnail} alt="" />
-                                                <div className="CommitteProfileContent">
-                                                    <p className="font-semibold text-lg">{item.name}</p>
-                                                    <p>{item.position}</p>
-                                                    <p>{item.designation}</p>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                        <div className={`company-content-slides-main ${activeTab == 4 ? 'active' : ''}`} id="tab5">
-                            {isMobile ? (
-                                <Slider {...settings} className="company-content-img-slides company-business-slider">
-                                    {committeePersonData?.otherCommittees["risk-management-committee"].map((item, index) => {
-                                        return (
-                                            <div className="company-man-left" key={index}>
-                                                <img src={item.thumbnail} className="w-full" />
-                                                <div className="red-profile-sec">
-                                                    <p className="mt-2">{item.designation}</p>
-                                                    <h6>{item.name} | {item.position}</h6>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </Slider>
-                            ) : (
-                                <div className="grid grid-cols-5 gap-4">
-                                    {committeePersonData?.otherCommittees["risk-management-committee"].map((item, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <img src={item.thumbnail} alt="" />
-                                                <div className="CommitteProfileContent">
-                                                    <p className="font-semibold text-lg">{item.name}</p>
-                                                    <p>{item.position}</p>
-                                                    <p>{item.designation}</p>
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            )}
-                        </div> */}
-
                         {Object.keys(committeePersonData?.otherCommittees || {}).map((committeeKey, index) => (
                             <div
                                 className={`company-content-slides-main ${activeTab === index ? 'active' : ''}`}
