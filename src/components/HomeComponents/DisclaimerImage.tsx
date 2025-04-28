@@ -14,16 +14,16 @@ const ImageDisclaimer = () => {
     }, []);
     return (
         <div className="w-full flex flex-col">
-            <div className="w-full relative xs:h-[235px] md:h-[250px] lg:h-[350px]">
+            <div className="w-full relative">
                 {isMobile ? (
                     <img
-                        src='img/disclaimer-mobile.jpg'
+                        src='img/disclaimer-new-mobile.jpg'
                         alt="altText"
                         className="object-cover object-center h-full w-full"
                     />
                 ) : (
                     <img
-                        src='img/disclaimer-web.jpg'
+                        src='img/disclaimer-new-web.jpg'
                         alt="altText"
                         className="object-cover object-center"
                     />
