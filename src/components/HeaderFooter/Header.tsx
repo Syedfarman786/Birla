@@ -388,7 +388,7 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
           <div className="header-logo-section">
             <Link href="/" className="header_logo" onClick={() => setState(prev => ({ ...prev, showHeader: false }))} aria-label="Home">
               <Logo 
-                src="/img/home-logo-left.png" 
+                src={"/img/home-logo-left.png"} 
                 alt="Home Logo Left" 
                 width={50}
                 height={50}
@@ -404,7 +404,7 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
               aria-label="CK Birla Group"
             >
               <Logo 
-                src="/img/home-logo-right.png" 
+                src={websiteLogo2 || "/img/home-logo-right.png"} 
                 alt="Home Logo Left" 
                 width={50}
                 height={50}

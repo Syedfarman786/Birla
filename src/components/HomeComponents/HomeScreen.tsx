@@ -8,6 +8,7 @@ import HomeMakeSec from "./HomeMakeSec";
 import HomeProjectSec from "./HomeProjectSec";
 import { HomePageData } from "@/services/types/homePageTypes";
 import "./style.css";
+import ImageDisclaimer from "./DisclaimerImage";
 
 interface IPropsHomeData {
     homeData: HomePageData | null;
@@ -16,6 +17,7 @@ interface IPropsHomeData {
 const HomeScreen = ({ homeData }: IPropsHomeData) => {
     return (
         <>
+            <ImageDisclaimer />
             <HomeBanner homeBannerData={homeData?.banner} />
             <InfoGrid homeInfoGrid={homeData?.features} />
             <HomeOurSolution homeProductsData={homeData?.products} />
