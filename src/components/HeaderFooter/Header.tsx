@@ -370,7 +370,7 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
           </div>
 
           <Link 
-            href="https://www.ckbirlagroup.com/" 
+            href="https://www.ckabirlagroup.com/" 
             target="_blank" 
             rel="noopener noreferrer"
             className="header-right-logo header-logo-for-desktop"
