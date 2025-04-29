@@ -11,13 +11,13 @@ const PrivacyPolicyPage = () => {
         <>
             <AboutPagePagination items={breadcrumbData} />
             <div className="mx-auto py-10 px-6 container_">
-                <h2 className="text-[--red-color] text-center font-bold mb-8">BIRLANU- Data Protection Statement</h2>
+                <h2 className="text-[--red-color] text-center font-bold mb-8">BirlaNu- Data Protection Statement</h2>
 
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">1. INTRODUCTION</h2>
                     <p className="text-[17px]">BirlaNu is a company incorporated under the law of India, having its registered office at 7th floor, SLN Terminus, Gachibowli Kondapur Road, Hyderabad – 500032, India, hereinafter referred to as “We” or “Us” or “Company” or “Data Controller” or “BirlaNu”
-In accordance with all applicable laws, we have created this Privacy Policy [Hereinafter referred to as “Privacy Policy” or “Policy” or “Privacy Statement”] in order to demonstrate our privacy commitment to our users.
-We hereby request individuals who qualify as data subjects under the EU General Data Protection Regulation to read this statement, together with any privacy statement we may provide on specific occasions when we are collecting or processing information about them, so that they are aware about the usage of the Information.</p>
+                    In accordance with all applicable laws, we have created this Privacy Policy [Hereinafter referred to as “Privacy Policy” or “Policy” or “Privacy Statement”] in order to demonstrate our privacy commitment to our users.
+                    We hereby request individuals who qualify as data subjects under the EU General Data Protection Regulation to read this statement, together with any privacy statement we may provide on specific occasions when we are collecting or processing information about them, so that they are aware about the usage of the Information.</p>
                 </section>
 
                 <section className="mb-10">
