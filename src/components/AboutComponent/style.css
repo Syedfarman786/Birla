@@ -15,9 +15,6 @@
   fill: #fff;
   stroke: #fff;
 }
-.home-banner-main {
-  height: 86vh;
-}
 .home-banner-slide {
   position: relative;
   height: 100%;
@@ -366,24 +363,24 @@
   font-size: var(--font-19px);
   margin-bottom:20px;
 }
-.about-page-center-mode-slider-sec .our-solution-card {
+/* .about-page-center-mode-slider-sec .our-solution-card {
   background: unset;
   box-shadow: unset;
   padding:20px;
   background: #f9f9f9;
-}
+} */
 /* .AboutWhoWeAreSec .our-solution-card{
   box-shadow:-6px 67px 10px -66px #848484;
 } */
 .about-page-center-mode-slider-sec .our-solution-card h6 {
   text-align: center;
 }
-.about-page-center-mode-slider-sec .our-solution-card p {
+/* .about-page-center-mode-slider-sec .our-solution-card p {
   text-align: center;
   margin-top: 9%;
   font-size: var(--font-28px);
   color: #333333;
-}
+} */
 .our-solution-sec .slick-slide img{
   width: 100%;
   height: 100%;

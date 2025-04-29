@@ -17,13 +17,13 @@ const ImageDisclaimer = () => {
             <div className="w-full relative">
                 {isMobile ? (
                     <img
-                        src='img/disclaimer-new-mobile.jpg'
+                        src='img/dis-mob.jpg'
                         alt="altText"
                         className="object-cover object-center h-full w-full"
                     />
                 ) : (
                     <img
-                        src='img/disclaimer-new-web.jpg'
+                        src='img/dis-web.jpg'
                         alt="altText"
                         className="object-cover object-center"
                     />
