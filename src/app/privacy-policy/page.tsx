@@ -11,46 +11,30 @@ const PrivacyPolicyPage = () => {
         <>
             <AboutPagePagination items={breadcrumbData} />
             <div className="mx-auto py-10 px-6 container_">
-                <h2 className="text-[--red-color] text-center font-bold mb-8">HIL LIMITED- Data Protection Statement </h2>
+                <h2 className="text-[--red-color] text-center font-bold mb-8">BIRLANU- Data Protection Statement</h2>
 
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">1. INTRODUCTION</h2>
-                    <p className="text-[17px]">HIL  Limited  is a company incorporated under the law of India, having its registered
-                        office at 7th floor, SLN Terminus, Gachibowli Kondapur Road, Hyderabad – 500032,
-                        India, hereinafter referred to as “We” or “Us” or “Company” or “Data Controller” or
-                        “HIL” <br />
-                        In accordance with all applicable laws, we have created this Privacy Policy [Hereinafter
-                        referred to as “Privacy Policy” or “Policy” or “Privacy Statement”] in order to
-                        demonstrate our privacy commitment to our users. <br />
-
-                        We hereby request individuals who qualify as data subjects under the EU General Data
-                        Protection Regulation to read this statement, together with any privacy statement we may
-                        provide on specific occasions when we are collecting or processing information about
-                        them, so that they are aware about the usage of the Information.</p>
+                    <p className="text-[17px]">BirlaNu is a company incorporated under the law of India, having its registered office at 7th floor, SLN Terminus, Gachibowli Kondapur Road, Hyderabad – 500032, India, hereinafter referred to as “We” or “Us” or “Company” or “Data Controller” or “BirlaNu”
+In accordance with all applicable laws, we have created this Privacy Policy [Hereinafter referred to as “Privacy Policy” or “Policy” or “Privacy Statement”] in order to demonstrate our privacy commitment to our users.
+We hereby request individuals who qualify as data subjects under the EU General Data Protection Regulation to read this statement, together with any privacy statement we may provide on specific occasions when we are collecting or processing information about them, so that they are aware about the usage of the Information.</p>
                 </section>
 
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">2. GOVERNING LAW</h2>
-                    <p className="text-[17px]">This policy contains specific provisions in accordance with the applicable privacy laws
-                        including but not limited to General Data Protection Regulation (“GDPR”) of European
-                        Union (“EU”).  .</p>
+                    <p className="text-[17px]">This policy contains specific provisions in accordance with the applicable privacy laws including but not limited to General Data Protection Regulation (“GDPR”) of European Union (“EU”).</p>
                 </section>
 
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">3. APPLICABILITY</h2>
-                    <p className="text-[17px]">This Policy applies to all vendors, visitors, customers, and other individuals who provide
-                        their personal data to the Company and all such individuals are hereinafter referred to as
-                        “Data Subject”. <br />
+                    <p className="text-[17px]">This Policy applies to all vendors, visitors, customers, and other individuals who provide their personal data to the Company and all such individuals are hereinafter referred to as “Data Subject”. <br />
 
-                        A Data Subject is a natural person to whom the personal data relate and who can be
-                        identified or is identifiable by the personal data. </p>
+                    A Data Subject is a natural person to whom the personal data relate and who can be identified or is identifiable by the personal data. </p>
                 </section>
 
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">4. OBJECTIVE</h2>
-                    <p className="text-[17px]">This Privacy Policy, as mentioned above, is intended to inform you on how we gather,
-                        define, and use Personal Data that you provides to the Company when using our websites
-                        and social media platforms or when relying on our services.  <br />
+                    <p className="text-[17px]">This Privacy Policy, as mentioned above, is intended to inform you on how we gather, define, and use Personal Data that you provides to the Company when using our websites and social media platforms or when relying on our services.  <br />
                         This Privacy Policy will primarily help you understand: <br />
                         (a) The nature of information we collect from you <br />
                         (b) The sources from where your information is collected (In cases where personal
@@ -116,7 +100,7 @@ const PrivacyPolicyPage = () => {
                         The types of data collected will include IP addresses, cookie identifiers, website
                         activity and in the cases where customer fills out a form, it will include all field
                         information filled out by the customer. <br />
-                        For more details, please contact us- dataprivacy@hil.in
+                        For more details, please contact us- dataprivacy@birlanu.com
 
                     </p>
                 </section>
@@ -125,14 +109,12 @@ const PrivacyPolicyPage = () => {
                     <p className="text-[17px]">We collect information about you through the following means: <br />
                         a. Cookies <br />
                         b. Data provided by visitors on website <br />
-                        c. Social media handles viz. https://www.facebook.com/HILLtdIndia,
-                        https://twitter.com/HILLimited, https://www.youtube.com/user/HILLimited,
-                        https://www.linkedin.com/company/hyderabad-industries-ltd?trk=top_nav_home</p>
+                        c. Social media handles viz. https://www.facebook.com/birlanubuildyourworld/, https://www.instagram.com/birlanu_buildyourworld/, https://x.com/birlanu, https://www.youtube.com/@birlanu_buildyourworld, https://www.linkedin.com/company/birlanu</p>
                 </section>
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">7. WHY WE COLLECT YOUR DATA – COLLECTION, USE AND
                         DISCLOSURE LIMITATION</h2>
-                    <p className="text-[17px]">We collect personal data provided to us for the following purposes- - Application for a job at HIL : <br />
+                    <p className="text-[17px]">We collect personal data provided to us for the following purposes- - Application for a job at BirlaNu : <br />
                         Identification and administrative data such as the applicant’s identity, date and place
                         of birth, gender, address of residence, personal phone number and email address,
                         history of past professional experiences and, as the case may be national identity cards,
@@ -142,7 +124,7 @@ const PrivacyPolicyPage = () => {
                         - Performance of a Contract: <br />
                         We may collect personal data such as name, age, parent’s name, residential and
                         commercial address, contact number, email ID, country of operation and signatures to
-                        perform and execute a contract HIL enters with its customers, employees, vendors and
+                        perform and execute a contract BirlaNu enters with its customers, employees, vendors and
                         affiliates. <br /> - Legitimate Business Interests: <br />
                         We may collect personal data to provide goods and services to our customers such as
                         roofing and cladding solutions, building materials, pipes and fittings, putty, wooden
@@ -157,10 +139,10 @@ const PrivacyPolicyPage = () => {
                         iv. To send email notifications that have been specifically requested for;  <br />
                         v. To send marketing communications relating to our business or the businesses of
                         carefully selected third parties, for which recipients have provided their consent. <br />
-                        However, HIL can be informed at any time if a recipient of such communications no
+                        However, BirlaNu can be informed at any time if a recipient of such communications no
                         longer requires such marketing communications <br />
                         vi .To deal with enquiries and complaints made <br />
-                        vii. To update HIL’s website, mobile application and other systems and for its security
+                        vii. To update BirlaNu’s website, mobile application and other systems and for its security
                         and fraud prevention  </p>
                 </section>
                 <section className="mb-10">
@@ -169,11 +151,11 @@ const PrivacyPolicyPage = () => {
                         reasonably consider that we need to use it for another reason and that reason is compatible
                         with the original purpose.  <br />
                         If we need to use your information for a different purpose, we will notify you and explain
-                        the basis of processing your information by HIL. </p>
+                        the basis of processing your information by BirlaNu. </p>
                 </section>
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">9. USE OF SERVICES BY MINORS</h2>
-                    <p className="text-[17px]">Currently, HIL does not process personal data related to minors for any change in the
+                    <p className="text-[17px]">Currently, BirlaNu does not process personal data related to minors for any change in the
                         current process shall be adequately communicated to you.</p>
                 </section>
                 <section className="mb-10">
@@ -221,7 +203,7 @@ const PrivacyPolicyPage = () => {
                         controller, in a structured, commonly used and machine readable format under
                         the right of data portability.  <br />
 
-                        These rights may be exercised by contacting (dataprivacy@hil.in).
+                        These rights may be exercised by contacting (dataprivacy@birlanu.com).
                     </p>
                 </section>
                 <section className="mb-10">
@@ -237,7 +219,7 @@ const PrivacyPolicyPage = () => {
                 <section className="mb-10">
                     <h2 className="text-2xl font-semibold mb-4">16. QUESTIONS, COMMENTS AND INFORMATION</h2>
                     <p className="text-[17px]">For any additional queries related to processing of personal data or reporting of an
-                        incident/breach etc. please send an email to: dataprivacy@hil.in
+                        incident/breach etc. please send an email to: dataprivacy@birlanu.com
                     </p>
                 </section>
             </div>

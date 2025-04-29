@@ -16,9 +16,10 @@
   padding-bottom: 4%;
 }
 .HomeProjectSec .our-solution-cards p {
-  font-size: var(--font-24px);
+  font-size: var(--font-28px);
   color: #333333;
   text-align: center;
+  margin-top: 6%;
 }
 .subCategoryListing .slider-left-btn{
   left: -8%;
@@ -428,10 +429,6 @@
   margin-top: 30px;
   background: #f9f9f9;
 } */
-.HomeProjectSec .our-solution-cards p {
-  margin-top: 6%;
-  font-size: var(--font-28px);
-}
 #home-our-solution-sec .our-solution-sec {
   padding: 4% 0 0;
 }
@@ -484,7 +481,9 @@
   text-align: left;
 }
 
-
+.subCategoryListing .slick-track{
+  display: flex;
+}
 
 /* start media */
 

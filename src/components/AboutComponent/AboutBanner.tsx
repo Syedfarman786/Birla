@@ -14,7 +14,7 @@ const AboutBanner = ({heading,description,desktopImg,mobileImg,status} : IPropsL
     return null;
   }
   return (
-    <section className="home-banner-main about-us-banner">
+    <section className="home-banner-main about-us-banner lg:!h-full">
       <div className="home-banner-inner">
         <div className="home-banner-slide">
           <img
