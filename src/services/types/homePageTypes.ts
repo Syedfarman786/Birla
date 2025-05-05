@@ -82,6 +82,12 @@ export interface Meta {
     metaRobots : string,
 }
 
+export interface AnnouncementBanner {
+    status : number,
+    desktopBanner : string,
+    mobileBanner : string,
+}
+
 export interface HomePageData {
     banner : Banner[],
     features : { features: Features[], status: number },
@@ -90,5 +96,6 @@ export interface HomePageData {
     projects : Projects[],
     csr : CSR
     newsroom : Newsroom,
+    announcementBanner : AnnouncementBanner,
     meta : Meta
 }

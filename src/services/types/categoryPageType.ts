@@ -113,5 +113,6 @@ export interface Data{
 export interface CategoryData {
     data : Data,
     message : string,
-    status : number
+    status : number,
+    template : string,
 }
