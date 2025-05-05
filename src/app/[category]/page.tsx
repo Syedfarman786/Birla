@@ -4,6 +4,8 @@ import { PageService } from "@/services/api/endpoints/pageService";
 import { CategoryData, Data } from "@/services/types/categoryPageType";
 import NotFound from "../[...not-found]/page";
 import SolutionScreen from "@/components/CategoryComponent/SolutionScreen";
+import { PrivacyData } from "@/services/types/privacyDataTypes";
+import DynamicPageData from "@/components/CategoryComponent/DynamicPageData";
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   try {
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     }
 
     const categorySlug = resolvedParams.category; // Now category is resolved
-    const homePageData = await PageService.getPageContent<CategoryData>(`category/${categorySlug}`);
+    const homePageData = await PageService.getPageContent<CategoryData | PrivacyData>(`category/${categorySlug}`);
     const canonicalUrl = `https://birlanu.com/${categorySlug}`;
 
     return {
@@ -52,13 +54,14 @@ export default async function SolutionPage({ params }: { params: Promise<{ categ
     const resolvedParams = await params;
     const categorySlug = resolvedParams.category;
     
-    const response = await PageService.getPageContent<CategoryData>(`category/${categorySlug}`);
+    const response = await PageService.getPageContent<CategoryData | PrivacyData>(`category/${categorySlug}`);
 
     if (!response || !response.data || Object.keys(response.data).length === 0) {
       return NotFound();
     }
 
-    return <SolutionScreen categoryData={response} />
+    // return <SolutionScreen data={response} />
+    return <DynamicPageData data={response} />
   } catch (error) {
     console.error("Category fetch error:", error);
     return NotFound();
