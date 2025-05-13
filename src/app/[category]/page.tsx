@@ -56,6 +56,8 @@ export default async function SolutionPage({ params }: { params: Promise<{ categ
     
     const response = await PageService.getPageContent<CategoryData | PrivacyData>(`category/${categorySlug}`);
 
+    console.log(response)
+
     if (!response || !response.data || Object.keys(response.data).length === 0) {
       return NotFound();
     }

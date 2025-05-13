@@ -7,7 +7,6 @@ import Benefits from "../../components/ProductComponent/Benefits";
 import RelatedProductSec from "../../components/ProductComponent/RelatedProductSec";
 import ProductDetailPageProfileSec from "../../components/ProductComponent/ProductDetailPageProfileSec";
 import Link from "next/link";
-import "../../components/ProductComponent/style.css";
 
 const ProductPage = () => {
 
@@ -20,10 +19,10 @@ const ProductPage = () => {
     return (
         <>
             <AboutPagePagination items={breadcrumbData} />
-            <ProductDetailSlider />
-            <Features />
-            <Benefits />
-            <ProductDetailPageProfileSec />
+            {/* <ProductDetailSlider /> */}
+            {/* <Features /> */}
+            {/* <Benefits />
+            <ProductDetailPageProfileSec /> */}
             <RelatedProductSec />
             {/* <Link href="#" className="fixes-label">
                 Reach us

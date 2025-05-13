@@ -224,6 +224,8 @@
   text-align: center;
   box-shadow: none;
   padding: 6%;
+  background: none;
+  margin-top: 10px;
 }
 .product-detail-company-tab-sec .our-solution-card img {
   margin: 0 auto 0;
@@ -365,6 +367,17 @@
 .related-product-sec .slick-track{
   display: flex;
 }
+#additional-content h3{
+  text-align: left;
+  color: #363636;
+  font-family: var(--AvenirLTStd-Heavy) ;
+  font-size: var(--font-21px) ;
+}
+#additional-content p{
+  color: #6d6d6d;
+  font-size: var(--font-19px);
+  padding-bottom: 2%;
+}
 
 /* start media */
 @media (max-width:1199px){
@@ -416,8 +429,8 @@
     margin: 9% 0 0;
   }
   .ProductDetailBenefitSec img {
-    width: 45px;
-    height: 45px;
+    width: 150px;
+    height: 150px;
     margin-bottom: 0;
   }
 
