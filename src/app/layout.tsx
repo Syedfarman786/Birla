@@ -94,10 +94,10 @@ import PopUp from "@/components/HomeComponents/PopUp";
 // import ClientLayout from './ClientLayout'; // assuming same folder
 // import { Metadata } from 'next';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const isStaging = process.env.NEXT_PUBLIC_ENV === 'staging';
+  const isStaging = process.env.NEXT_PUBLIC_ENV === "staging";
 
   try {
     const settings = await PageService.getPageContent<Settings>("/setting");
@@ -161,7 +161,7 @@ export default async function RootLayout({
             src="https://www.googletagmanager.com/ns.html?id=GTM-N734SN73"
             height="0"
             width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
+            style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
 
@@ -171,7 +171,10 @@ export default async function RootLayout({
           websiteLogo2={settingsData?.data.websiteLogo2}
           header={settingsData?.data.header}
         />
-        <Link href={settingsData?.data.reachUsButtonLink || ""} className="fixes-label">
+        <Link
+          href={settingsData?.data.reachUsButtonLink || ""}
+          className="fixes-label"
+        >
           {settingsData?.data.reachUsButtonName}
         </Link>
         <PopUp settingsData={settingsData} />

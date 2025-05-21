@@ -9,9 +9,9 @@ import MobileCategoryDropdown from "./MobileCategoryDropdown";
 import MobileSubCategoryDropdown from "./MobileSubCategoryDropdown";
 
 interface IPropsHeader {
-  websiteLogo?: string,
-  websiteLogo2?: string,
-  header?: HeaderSection[]
+  websiteLogo?: string;
+  websiteLogo2?: string;
+  header?: HeaderSection[];
 }
 
 // const Header = ({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
@@ -226,16 +226,16 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
     showMobileCategory: false,
     activeCategory: "",
     selectedSubCategory: null as SubHeader | null,
-    selectedMobileSubCategory: null as SubHeader | null
+    selectedMobileSubCategory: null as SubHeader | null,
   });
 
   const pathname = usePathname();
 
   // Memoized scroll handler
   const handleScroll = useCallback(() => {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
-      isSticky: window.scrollY > 100
+      isSticky: window.scrollY > 100,
     }));
   }, []);
 
@@ -246,66 +246,77 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
 
   // State updaters
   const toggleHeader = useCallback(() => {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
       showHeader: !prev.showHeader,
-      showMobileCategory: false
+      showMobileCategory: false,
     }));
   }, []);
 
   const subCategoryToggle = useCallback((category?: SubHeader) => {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
       showSubCategory: !!category,
-      selectedSubCategory: category || null
+      selectedSubCategory: category || null,
     }));
   }, []);
 
   const mobileSubCategoryToggle = useCallback((category?: SubHeader) => {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
       showMobielSubCategory: !!category,
-      selectedMobileSubCategory: category || null
+      selectedMobileSubCategory: category || null,
     }));
   }, []);
 
   const handleCategoryClick = useCallback((menuName: string) => {
-    setState(prev => {
-      const isProductsOrResources = menuName === "Products" || menuName === "Resources";
+    setState((prev) => {
+      const isProductsOrResources =
+        menuName === "Products" || menuName === "Resources";
       return {
         ...prev,
         showMobileCategory: isProductsOrResources,
         activeCategory: isProductsOrResources ? menuName : "",
-        showHeader: !isProductsOrResources ? !prev.showHeader : prev.showHeader
+        showHeader: !isProductsOrResources ? !prev.showHeader : prev.showHeader,
       };
     });
   }, []);
 
   // Memoized logo components
-  const Logo = memo(({ src, alt, className = "", width = 100, height = 50 }: {
-    src: string;
-    alt: string;
-    className?: string;
-    width?: number;
-    height?: number;
-  }) => (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      className={className}
-      loading="lazy"
-    />
-  ));
+  const Logo = memo(
+    ({
+      src,
+      alt,
+      className = "",
+      width = 100,
+      height = 50,
+    }: {
+      src: string;
+      alt: string;
+      className?: string;
+      width?: number;
+      height?: number;
+    }) => (
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+        loading="lazy"
+      />
+    )
+  );
 
   // Derived values
-  const activeMenuData = header?.find(menu => menu.name === state.activeCategory);
-  const hasChildren = header?.some(menu => menu.children?.length > 0);
+  const activeMenuData = header?.find(
+    (menu) => menu.name === state.activeCategory
+  );
+  const hasChildren = header?.some((menu) => menu.children?.length > 0);
 
   return (
-    <header 
-      id="stickyHeader" 
+    <header
+      id="stickyHeader"
       className={`${state.isSticky ? "stickyHead" : ""} shadow-lg`}
     >
       <div className="container_">
@@ -315,49 +326,62 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
             <div className="show-dekstop-dropdown">
               <div className="header-logo-section">
                 <Link href="/" className="header_logo" aria-label="Home">
-                  <Logo 
-                    src={websiteLogo || "/img/home-logo-left.png"} 
-                    alt="Home Logo Left" 
+                  <Logo
+                    src={websiteLogo || "/img/home-logo-left.png"}
+                    alt="Home Logo Left"
                   />
                 </Link>
-                <Link 
-                  href="/" 
+                <Link
+                  href="/"
                   className="header-right-logo header-logo-for-mobile"
                   aria-label="Home"
                 >
-                  <Logo 
-                    src={websiteLogo || "/img/home-logo-left.png"} 
-                    alt="Home Logo Right" 
+                  <Logo
+                    src={websiteLogo || "/img/home-logo-left.png"}
+                    alt="Home Logo Right"
                   />
                 </Link>
               </div>
-              
+
               <nav className="header_nav ml-auto" aria-label="Main navigation">
                 <ul>
                   {header?.map((menu) => (
-                    <li 
-                      key={menu.id} 
+                    <li
+                      key={menu.id}
                       className={menu.children ? "for-dropdown-hover" : ""}
                     >
                       <Link
-                        className={`${pathname === `/${menu.link}` ? "!text-[--red-color]" : "text-black text-xl"}`}
+                        className={`${
+                          pathname === `/${menu.link}`
+                            ? "!text-[--red-color]"
+                            : "text-black text-xl"
+                        }`}
                         href={menu.clickable ? `/${menu.link}` : "#"}
-                        aria-current={pathname === `/${menu.link}` ? "page" : undefined}
+                        aria-current={
+                          pathname === `/${menu.link}` ? "page" : undefined
+                        }
                       >
                         {menu.name}
                       </Link>
 
                       {menu.children && (
-                        <div className={`dropdown-main ${state.showSubCategory ? "sub-dropdown" : "dropdown-for-desktop"} shadow-[rgba(0,0,0,0.24)_0px_3px_8px]`}>
-                          {state.showSubCategory && state.selectedSubCategory ? (
-                            <SubCategoryDropdown 
-                              categoryData={state.selectedSubCategory} 
-                              subCategoryToggle={subCategoryToggle} 
+                        <div
+                          className={`dropdown-main ${
+                            state.showSubCategory
+                              ? "sub-dropdown"
+                              : "dropdown-for-desktop"
+                          } shadow-[rgba(0,0,0,0.24)_0px_3px_8px]`}
+                        >
+                          {state.showSubCategory &&
+                          state.selectedSubCategory ? (
+                            <SubCategoryDropdown
+                              categoryData={state.selectedSubCategory}
+                              subCategoryToggle={subCategoryToggle}
                             />
                           ) : (
-                            <DropdownMain 
-                              subCategory={menu.children} 
-                              subCategoryToggle={subCategoryToggle} 
+                            <DropdownMain
+                              subCategory={menu.children}
+                              subCategoryToggle={subCategoryToggle}
                             />
                           )}
                         </div>
@@ -369,16 +393,16 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
             </div>
           </div>
 
-          <Link 
-            href="https://www.ckabirlagroup.com/" 
-            target="_blank" 
+          <Link
+            href="https://www.ckabirlagroup.com/"
+            target="_blank"
             rel="noopener noreferrer"
             className="header-right-logo header-logo-for-desktop"
             aria-label="CK Birla Group"
           >
-            <Logo 
-              src={websiteLogo2 || "/img/home-logo-left-2.png"} 
-              alt="Home Logo Right" 
+            <Logo
+              src={websiteLogo2 || "/img/home-logo-left-2.png"}
+              alt="Home Logo Right"
             />
           </Link>
         </div>
@@ -386,33 +410,45 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
         {/* Mobile Header */}
         <div className="header_inner header-inner-for-mobile">
           <div className="header-logo-section">
-            <Link href="/" className="header_logo" onClick={() => setState(prev => ({ ...prev, showHeader: false }))} aria-label="Home">
-              <Logo 
-                src={"/img/home-logo-left.png"} 
-                alt="Home Logo Left" 
+            <Link
+              href="/"
+              className="header_logo"
+              onClick={() =>
+                setState((prev) => ({ ...prev, showHeader: false }))
+              }
+              aria-label="Home"
+            >
+              <Logo
+                src={websiteLogo || "/img/home-logo-left.png"}
+                alt="Home Logo Left"
                 width={50}
                 height={50}
               />
             </Link>
             <div className="bg-gray-300 w-[2px] h-[40px]" />
-            <Link 
-              href="https://www.ckabirlagroup.com/" 
-              target="_blank" 
+            <Link
+              href="https://www.ckabirlagroup.com/"
+              target="_blank"
               rel="noopener noreferrer"
-              className="header_logo" 
-              onClick={() => setState(prev => ({ ...prev, showHeader: false }))}
+              className="header_logo"
+              onClick={() =>
+                setState((prev) => ({ ...prev, showHeader: false }))
+              }
               aria-label="CK Birla Group"
             >
-              <Logo 
-                src={websiteLogo2 || "/img/home-logo-right.png"} 
-                alt="Home Logo Left" 
+              <Logo
+                src={websiteLogo2 || "/img/home-logo-right.png"}
+                alt="Home Logo Left"
                 width={50}
                 height={50}
               />
             </Link>
           </div>
-          
-          <nav className={`header_nav ${state.showHeader ? "show" : ""}`} aria-label="Mobile navigation">
+
+          <nav
+            className={`header_nav ${state.showHeader ? "show" : ""}`}
+            aria-label="Mobile navigation"
+          >
             {state.showMobielSubCategory ? (
               <MobileSubCategoryDropdown
                 selectedMobileSubCategory={state.selectedMobileSubCategory}
@@ -426,7 +462,12 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                       subCategory={activeMenuData?.children}
                       mobileSubCategoryToggle={mobileSubCategoryToggle}
                       toggleHeader={toggleHeader}
-                      setShowMobileCategory={(val) => setState(prev => ({ ...prev, showMobileCategory: val }))}
+                      setShowMobileCategory={(val) =>
+                        setState((prev) => ({
+                          ...prev,
+                          showMobileCategory: val,
+                        }))
+                      }
                       showMobileCategory={state.showMobileCategory}
                       title={activeMenuData?.name}
                     />
@@ -438,7 +479,9 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
                         <Link
                           href={menu.clickable ? `/${menu.link}` : ""}
                           onClick={() => handleCategoryClick(menu.name)}
-                          aria-current={pathname === `/${menu.link}` ? "page" : undefined}
+                          aria-current={
+                            pathname === `/${menu.link}` ? "page" : undefined
+                          }
                         >
                           {menu.name}
                         </Link>
@@ -449,7 +492,7 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
               </>
             )}
           </nav>
-          
+
           <button
             className={`ham ${state.showHeader ? "open" : ""}`}
             onClick={toggleHeader}
@@ -466,5 +509,5 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   );
 });
 
-Header.displayName = 'Header';
+Header.displayName = "Header";
 export default Header;

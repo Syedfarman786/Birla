@@ -562,7 +562,7 @@ footer h5 {
 @media (min-width: 991.99px) {
   .header-inner-for-desktop {
     -moz-column-gap: 45px;
-    column-gap: 45px;
+    /* column-gap: 45px; */
   }
   .header-inner-for-desktop,
   .show-dekstop-dropdown {
@@ -571,7 +571,8 @@ footer h5 {
     align-items: center;
   }
   .show-dekstop-dropdown-main {
-    width: 100%;
+    /* width: 100%; */
+    width: 87%;
     position: relative;
   }
   /*header and dropdown css*/
@@ -590,7 +591,7 @@ footer h5 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    column-gap: 40px;
+    /* column-gap: 40px; */
   }
   .show-dekstop-dropdown {
     display: flex;
@@ -598,10 +599,12 @@ footer h5 {
     justify-content: space-between;
   }
   .show-dekstop-dropdown-main {
-    width: 100%;
+    /* width: 100%; */
+    width: 87%;
     position: relative;
   }
-  .header_logo {
+  .header_logo,
+  .header-right-logo {
     width: 130px;
   }
   .dropdown-main {
@@ -619,7 +622,6 @@ footer h5 {
   .header_nav > ul {
     column-gap: 0;
   }
-  
 }
 
 @media (min-width: 1600px) {
@@ -627,7 +629,8 @@ footer h5 {
     width: 46px;
     height: 46px;
   }
-  .header_logo {
+  .header_logo,
+  .header-right-logo {
     width: 143px;
   }
   .header_nav > ul > li {
@@ -654,6 +657,9 @@ footer h5 {
   .header_nav > ul > li > a {
     padding: 30px 30px;
   }
+  .show-dekstop-dropdown-main {
+    width: 83%;
+  }
 }
 
 @media (max-width: 1399px) {
@@ -661,7 +667,7 @@ footer h5 {
     left: -170%;
   }
   .header-right-logo {
-    width: 165px;
+    width: 130px;
   }
   .header_nav > ul {
     /* column-gap: 25px; */
@@ -679,7 +685,7 @@ footer h5 {
 @media (max-width: 1199px) {
   /* header css*/
   .header-right-logo {
-    width: 140px;
+    width: 130px;
   }
   .header_nav > ul {
     column-gap: 17px;
@@ -748,7 +754,7 @@ footer h5 {
   .header-logo-section {
     display: flex;
     align-items: center;
-    column-gap: 6%;
+    column-gap: 24px;
   }
   .header_nav ul li svg {
     position: unset;
@@ -865,12 +871,12 @@ footer h5 {
   .header_nav > ul > li > a {
     padding: 5px 0;
   }
-  .mobile-category-dropdown{
+  .mobile-category-dropdown {
     background: #fff;
     height: 100vh;
   }
   .header_logo {
-    /* width: 125px; */
+    width: 100px;
     margin: 15px 0 15px;
   }
   .ham {
@@ -960,8 +966,13 @@ footer h5 {
   .fixes-label {
     padding: 18px 6px;
   }
-  .header_logo img{
+  .header_logo img,
+  .header-right-logo img {
     width: 85%;
+    margin: auto;
+  }
+  .header-logo-section {
+    column-gap: 12px;
   }
 }
 
