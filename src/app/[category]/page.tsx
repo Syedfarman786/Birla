@@ -7,7 +7,11 @@ import SolutionScreen from "@/components/CategoryComponent/SolutionScreen";
 import { PrivacyData } from "@/services/types/privacyDataTypes";
 import DynamicPageData from "@/components/CategoryComponent/DynamicPageData";
 
-export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
   try {
     const resolvedParams = await params;
 
@@ -16,23 +20,42 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     }
 
     const categorySlug = resolvedParams.category; // Now category is resolved
-    const homePageData = await PageService.getPageContent<CategoryData | PrivacyData>(`category/${categorySlug}`);
+    const homePageData = await PageService.getPageContent<
+      CategoryData | PrivacyData
+    >(`category/${categorySlug}`);
     const canonicalUrl = `https://birlanu.com/${categorySlug}`;
 
     return {
       title: homePageData?.data?.meta?.metaTitle || "BirlaNu",
-      description: homePageData?.data?.meta?.metaDescription || "Default description",
+      description:
+        homePageData?.data?.meta?.metaDescription || "Default description",
       // robots: homePageData?.data?.meta?.metaRobots || "index, follow",
       openGraph: {
-        title: homePageData?.data?.meta?.ogTitle || homePageData?.data?.meta?.metaTitle || "Default OG Title",
-        description: homePageData?.data?.meta?.ogDescription || homePageData?.data?.meta?.metaDescription || "Default OG Description",
+        title:
+          homePageData?.data?.meta?.ogTitle ||
+          homePageData?.data?.meta?.metaTitle ||
+          "Default OG Title",
+        description:
+          homePageData?.data?.meta?.ogDescription ||
+          homePageData?.data?.meta?.metaDescription ||
+          "Default OG Description",
         url: homePageData?.data?.meta?.ogUrl || "https://example.com",
-        images: [{ url: homePageData?.data?.meta?.ogImage || "/default-og-image.jpg" }],
+        images: [
+          { url: homePageData?.data?.meta?.ogImage || "/default-og-image.jpg" },
+        ],
       },
       twitter: {
-        title: homePageData?.data?.meta?.twitterTitle || homePageData?.data?.meta?.metaTitle || "Default Twitter Title",
-        description: homePageData?.data?.meta?.twitterDescription || homePageData?.data?.meta?.metaDescription || "Default Twitter Description",
-        images: homePageData?.data?.meta?.twitterImage || "/default-twitter-image.jpg",
+        title:
+          homePageData?.data?.meta?.twitterTitle ||
+          homePageData?.data?.meta?.metaTitle ||
+          "Default Twitter Title",
+        description:
+          homePageData?.data?.meta?.twitterDescription ||
+          homePageData?.data?.meta?.metaDescription ||
+          "Default Twitter Description",
+        images:
+          homePageData?.data?.meta?.twitterImage ||
+          "/default-twitter-image.jpg",
         card: homePageData?.data?.meta?.twitterCard || "summary",
       },
       alternates: {
@@ -48,22 +71,31 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   }
 }
 
-export default async function SolutionPage({ params }: { params: Promise<{ category: string }> }) {
-
+export default async function SolutionPage({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
   try {
     const resolvedParams = await params;
     const categorySlug = resolvedParams.category;
-    
-    const response = await PageService.getPageContent<CategoryData | PrivacyData>(`category/${categorySlug}`);
 
-    if (!response || !response.data || Object.keys(response.data).length === 0) {
+    const response = await PageService.getPageContent<
+      CategoryData | PrivacyData
+    >(`category/${categorySlug}`);
+
+    if (
+      !response ||
+      !response.data ||
+      Object.keys(response.data).length === 0
+    ) {
       return NotFound();
     }
 
     // return <SolutionScreen data={response} />
-    return <DynamicPageData data={response} />
+    return <DynamicPageData data={response} />;
   } catch (error) {
     console.error("Category fetch error:", error);
     return NotFound();
-  }
+  }
 }
