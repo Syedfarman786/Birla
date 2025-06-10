@@ -1,12 +1,25 @@
+import { ProductFeatures } from "@/services/types/productDetailType";
 import React from "react";
 
-const Features = () => {
+interface IPropsProductFeature {
+    feature: ProductFeatures;
+}
+
+const Features = ({ feature }: IPropsProductFeature) => {
     return (
         <section className="state-sec-main ProductDetailFeatures">
             <div className="container_">
-                <h2 className="text-center mb-[24px] uppercase">Features</h2>
+                <h2 className="text-center mb-[24px] uppercase">{feature.heading}</h2>
                 <div className="flex justify-between text-center features-card-sec">
-                    <div>
+                    {feature.features.map((item : any, index) => {
+                        return (
+                            <div key={index}>
+                                <img src={item.image} alt="" className="m-auto" />
+                                <p>{item.title}</p>
+                            </div>
+                        )
+                    })}
+                    {/* <div>
                         <img src="/img/feature-icon1.png" alt="" className="m-auto" />
                         <p>Heat resistant</p>
                     </div>
@@ -29,7 +42,7 @@ const Features = () => {
                     <div>
                         <img src="/img/feature-icon6.png" alt="" className="m-auto" />
                         <p>UV Protection</p>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </section>

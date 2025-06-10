@@ -3,7 +3,20 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const ProductDetailSlider = () => {
+
+interface IPropsProductIntroSection {
+    title: string;
+    description: string;
+    shortDescription: string;
+    label: string;
+    thickness: string;
+    sku: string;
+    standardSpecification: string;
+    areaOfUsage: string;
+    images: string[];
+}
+
+const ProductDetailSlider = ({title, description, shortDescription, label, thickness, sku, standardSpecification, areaOfUsage, images} : IPropsProductIntroSection) => {
     // Create a ref for the slider
     const mainSliderRef = useRef<Slider>(null);
     const thumbnailSliderRef = useRef<Slider>(null);
@@ -99,38 +112,49 @@ const ProductDetailSlider = () => {
                   {/* main slider */}
                   <div className="productSliderMain">
                       <Slider ref={mainSliderRef} {...mainSliderSettings}>
-                          <div><img src="/img/cement-sheet1.png" alt="" /></div>
+                          {/* <div><img src="/img/cement-sheet1.png" alt="" /></div>
                           <div><img src="/img/cement-sheet2.png" alt="" /></div>
-                          <div><img src="/img/cement-sheet3.png" alt="" /></div>
+                          <div><img src="/img/cement-sheet3.png" alt="" /></div> */}
+                          {images.map((item,index) => {
+                            return (
+                              <div key={index}><img src={item} /></div>
+                            )
+                          })}
                       </Slider>
                   </div>
                   {/* thumbnail slider */}
                   <div className="productSliderThumbnail">
                       <Slider ref={thumbnailSliderRef} {...thumbnailSliderSettings}>
-                          <div className="thumb"><img src="/img/cement-sheet1.png" alt="" /></div>
+                          {/* <div className="thumb"><img src="/img/cement-sheet1.png" alt="" /></div>
                           <div className="thumb"><img src="/img/cement-sheet2.png" alt="" /></div>
-                          <div className="thumb"><img src="/img/cement-sheet3.png" alt="" /></div>
+                          <div className="thumb"><img src="/img/cement-sheet3.png" alt="" /></div> */}
+                          {images.map((item,index) => {
+                            return (
+                              <div key={index}><img src={item} /></div>
+                            )
+                          })}
                       </Slider>
                   </div>
               </div>
               <div className="productDetailsMain">
-                  <h1>Charminar Fibre Cement Sheets</h1>
-                  <h5>No. 1 Roofing Sheet</h5>
+                  <div dangerouslySetInnerHTML={{__html : shortDescription || ""}} />
+                  {/* <h1>{title}</h1> */}
+                  {/* <h5>{shortDescription}</h5> */}
+                  {/* <p>{description}</p> */}
                   <div className="btn active enquire-btn-for-mobile">Enquire now</div>
-                  <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic, typesetting, remaining essentially unchanged.</p>
-                  <h5 className="top-dotted-border">Sizes available/SKU's available</h5>
+                  <h5 className="top-dotted-border">{label}</h5>
                   <div className="points">
                       <h3>Thickness</h3>
-                      <p>6 mm</p>
+                      <p>{thickness}</p>
                   </div>
                   <div className="points">
                       <h3>SKU</h3>
-                      <p>1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.6, 4.25 (Meter)</p>
+                      <p>{sku}</p>
                   </div>
                   <h5 className="top-dotted-border">Standards and Specifications</h5>
-                  <p>IS 459:1992</p>
+                  <p>{standardSpecification}</p>
                   <h5 className="top-dotted-border">Areas of usage/application</h5>
-                  <p>Home, factory, Bus stop, Warehouse, Grain godown, shops, Parking, Poultry Farm, Animal Husbandry, Etc.</p>
+                  <p>{areaOfUsage}</p>
                   <div className="ProductDetailBtn">
                     <div className="btn active enquire-btn-for-desktop">Enquire now</div>
                     <div className="btn"><svg xmlns="http://www.w3.org/2000/svg" width="22.543" height="24.146" viewBox="0 0 22.543 24.146">

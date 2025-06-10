@@ -35,10 +35,10 @@ const ProductMainScreen = ({ productData }: IPropsCategoryData) => {
   return (
     <>
       <AboutPagePagination items={breadcrumbData} />
-      <ProductDetailSlider />
+      {/* <ProductDetailSlider />
       <Features />
       <Benefits />
-      <ProductDetailPageProfileSec />
+      <ProductDetailPageProfileSec /> */}
       <RelatedProductSec />
 
       {/* <AboutBanner
