@@ -5,25 +5,25 @@ import BoardOfDirector from "./BoardOfDirector";
 import { BoardDirector } from "@/services/types/boardDirectorType";
 
 interface IPropsCommittee {
-    directorData?: BoardDirector
+  directorData?: BoardDirector;
 }
 
 const DirectorBoardPage = ({ directorData }: IPropsCommittee) => {
-    const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
+  const WEB_BASE_URL = process.env.NEXT_PUBLIC_WEB_BASE_URL;
 
-    const breadcrumbData = [
-        { label: "Home", href : "/" },
-        { label: "Investors" , href : `${WEB_BASE_URL}/investor`},
-        { label: "Board Of Director" },
-    ];
+  const breadcrumbData = [
+    { label: "Home", href: "/" },
+    { label: "Investors", href: `${WEB_BASE_URL}/investor` },
+    { label: "Board Of Directors" },
+  ];
 
-    return (
-        <>
-            <CommitteBanner heading={"Board of Directors"} />
-            <AboutPagePagination items={breadcrumbData} />
-            <BoardOfDirector boardData={directorData?.data} />
-        </>
-    );
-}
+  return (
+    <>
+      <CommitteBanner heading={"Board of Directors"} />
+      <AboutPagePagination items={breadcrumbData} />
+      <BoardOfDirector boardData={directorData?.data} />
+    </>
+  );
+};
 
 export default DirectorBoardPage;

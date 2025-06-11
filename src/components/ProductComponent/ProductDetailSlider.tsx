@@ -156,14 +156,57 @@ const ProductDetailSlider = ({
           </div>
           <div className="productDetailsMain">
             <h1>{title}</h1>
-            <h5 style={{ fontSize: "22px", marginTop: "11px" }}>{label}</h5>
+            <h5
+              style={{
+                fontSize: "22px",
+                marginTop: "11px",
+                color: "#805e4b",
+              }}
+            >
+              {label}
+            </h5>
             <div
               dangerouslySetInnerHTML={{ __html: shortDescription || "" }}
-              className="text-[#6d6d6d] text-[17px] lg:w-[80%] w-full"
+              className="text-[#6d6d6d] text-[17px] lg:w-[80%] w-full forBorder"
+              style={{
+                borderBottom: "1px dashed #ccc",
+                paddingBottom: "25px",
+                marginBottom: "25px",
+              }}
             />
 
             {/* <h5>{shortDescription}</h5> */}
             {/* <p>{description}</p> */}
+
+            <div>
+              {sizeDetails && (
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: sizeDetails || "",
+                  }}
+                  className="text-[#6d6d6d] text-[17px] lg:w-[80%] w-full forBorder"
+                />
+              )}
+
+              {standardSpecificationDetails && (
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: standardSpecificationDetails || "",
+                  }}
+                  className="text-[#6d6d6d] text-[17px] lg:w-[80%] w-full forBorder"
+                />
+              )}
+
+              {areaOfUsageDetails && (
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: areaOfUsageDetails || "",
+                  }}
+                  className="text-[#6d6d6d] text-[17px] lg:w-[80%] w-full forBorder"
+                />
+              )}
+            </div>
+
             <div className="btn active enquire-btn-for-mobile">Enquire now</div>
 
             {/* <div dangerouslySetInnerHTML={{ __html: sizeDetails || "" }} />
@@ -177,7 +220,7 @@ const ProductDetailSlider = ({
             /> */}
 
             {/* <h5 className="top-dotted-border">{label}</h5> */}
-            <h5 style={{ fontSize: "22px" }} className="top-dotted-border">
+            {/* <h5 style={{ fontSize: "22px" }} className="top-dotted-border">
               Sizes available/SKU's available
             </h5>
             <div className="points">
@@ -201,7 +244,7 @@ const ProductDetailSlider = ({
             >
               Areas of usage/application
             </h5>
-            <p>{areaOfUsage || "Home, factory, Bus stop, Warehouse, Gain"}</p>
+            <p>{areaOfUsage || "Home, factory, Bus stop, Warehouse, Gain"}</p> */}
 
             <div className="ProductDetailBtn">
               <div className="btn active enquire-btn-for-desktop">
