@@ -83,7 +83,7 @@ export interface Meta {
 }
 
 export interface AnnouncementBanner {
-  status: number;
+  status: number | string;
   desktopBanner: string;
   mobileBanner: string;
 }

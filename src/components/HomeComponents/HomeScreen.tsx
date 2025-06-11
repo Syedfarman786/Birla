@@ -17,7 +17,9 @@ interface IPropsHomeData {
 const HomeScreen = ({ homeData }: IPropsHomeData) => {
   return (
     <>
-      <ImageDisclaimer homeDisclaimerData={homeData?.announcementBanner} />
+      {homeData?.announcementBanner?.status == "1" && (
+        <ImageDisclaimer homeDisclaimerData={homeData?.announcementBanner} />
+      )}
       <HomeBanner homeBannerData={homeData?.banner} />
       <InfoGrid homeInfoGrid={homeData?.features} />
       <HomeOurSolution homeProductsData={homeData?.products} />
