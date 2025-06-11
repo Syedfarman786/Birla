@@ -13,6 +13,9 @@ interface IPropsProductIntroSection {
   standardSpecification: string;
   areaOfUsage: string;
   images: string[];
+  sizeDetails: string | null;
+  standardSpecificationDetails: string | null;
+  areaOfUsageDetails: string | null;
 }
 
 const ProductDetailSlider = ({
@@ -25,6 +28,9 @@ const ProductDetailSlider = ({
   standardSpecification,
   areaOfUsage,
   images,
+  sizeDetails,
+  standardSpecificationDetails,
+  areaOfUsageDetails,
 }: IPropsProductIntroSection) => {
   // Create a ref for the slider
   const mainSliderRef = useRef<Slider>(null);
@@ -149,24 +155,54 @@ const ProductDetailSlider = ({
             </div>
           </div>
           <div className="productDetailsMain">
-            <div dangerouslySetInnerHTML={{ __html: shortDescription || "" }} />
-            {/* <h1>{title}</h1> */}
+            <h1>{title}</h1>
+            <h5 style={{ fontSize: "22px", marginTop: "11px" }}>{label}</h5>
+            <div
+              dangerouslySetInnerHTML={{ __html: shortDescription || "" }}
+              className="text-[#6d6d6d] text-[17px] lg:w-[80%] w-full"
+            />
+
             {/* <h5>{shortDescription}</h5> */}
             {/* <p>{description}</p> */}
             <div className="btn active enquire-btn-for-mobile">Enquire now</div>
-            <h5 className="top-dotted-border">{label}</h5>
+
+            {/* <div dangerouslySetInnerHTML={{ __html: sizeDetails || "" }} />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: standardSpecificationDetails || "",
+              }}
+            />
+            <div
+              dangerouslySetInnerHTML={{ __html: areaOfUsageDetails || "" }}
+            /> */}
+
+            {/* <h5 className="top-dotted-border">{label}</h5> */}
+            <h5 style={{ fontSize: "22px" }} className="top-dotted-border">
+              Sizes available/SKU's available
+            </h5>
             <div className="points">
-              <h3>Thickness</h3>
-              <p>{thickness}</p>
+              <h3 style={{ fontSize: "21px" }}>Thickness</h3>
+              <p style={{ fontSize: "21px" }}>{thickness || "6 mm"}</p>
             </div>
             <div className="points">
               <h3>SKU</h3>
-              <p>{sku}</p>
+              <p>{sku || "1.5, 1.75, 2, 2.5"}</p>
             </div>
-            <h5 className="top-dotted-border">Standards and Specifications</h5>
-            <p>{standardSpecification}</p>
-            <h5 className="top-dotted-border">Areas of usage/application</h5>
-            <p>{areaOfUsage}</p>
+            <h5
+              className="top-dotted-border"
+              style={{ fontSize: "22px!important" }}
+            >
+              Standards and Specifications
+            </h5>
+            <p>{standardSpecification || "IS 459:1992"}</p>
+            <h5
+              className="top-dotted-border"
+              style={{ fontSize: "22px!important" }}
+            >
+              Areas of usage/application
+            </h5>
+            <p>{areaOfUsage || "Home, factory, Bus stop, Warehouse, Gain"}</p>
+
             <div className="ProductDetailBtn">
               <div className="btn active enquire-btn-for-desktop">
                 Enquire now

@@ -31,6 +31,11 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
         standardSpecification={productData.data.standardSpecification}
         areaOfUsage={productData.data.areaOfUsage}
         images={productData.data.images}
+        sizeDetails={productData.data.sizeDetails}
+        standardSpecificationDetails={
+          productData.data.standardSpecificationDetails
+        }
+        areaOfUsageDetails={productData.data.areaOfUsageDetails}
       />
       <Features feature={productData.data.features} />
       <Benefits benefits={productData.data.benefits} />
