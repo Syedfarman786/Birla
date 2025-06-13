@@ -2,8 +2,10 @@ import React, { useRef, useEffect, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import Link from "next/link";
 
 interface IPropsProductIntroSection {
+  thumbnail: string;
   title: string;
   description: string;
   shortDescription: string;
@@ -16,9 +18,12 @@ interface IPropsProductIntroSection {
   sizeDetails: string | null;
   standardSpecificationDetails: string | null;
   areaOfUsageDetails: string | null;
+  brochure?: string | null;
+  technicalDataSheet?: string | null;
 }
 
 const ProductDetailSlider = ({
+  thumbnail,
   title,
   description,
   shortDescription,
@@ -31,6 +36,8 @@ const ProductDetailSlider = ({
   sizeDetails,
   standardSpecificationDetails,
   areaOfUsageDetails,
+  brochure,
+  technicalDataSheet,
 }: IPropsProductIntroSection) => {
   // Create a ref for the slider
   const mainSliderRef = useRef<Slider>(null);
@@ -108,7 +115,7 @@ const ProductDetailSlider = ({
   const thumbnailSliderSettings = {
     slidesToShow: 4,
     slidesToScroll: 1,
-    autoplay: true,
+    autoplay: false,
     arrows: false,
     infinite: true,
     speed: 300,
@@ -125,33 +132,56 @@ const ProductDetailSlider = ({
           <div className="productSlidercontainer">
             {/* main slider */}
             <div className="productSliderMain">
-              <Slider ref={mainSliderRef} {...mainSliderSettings}>
-                {/* <div><img src="/img/cement-sheet1.png" alt="" /></div>
+              {images.length > 0 ? (
+                <Slider
+                  ref={mainSliderRef}
+                  {...mainSliderSettings}
+                  className="topSlider"
+                >
+                  {/* <div><img src="/img/cement-sheet1.png" alt="" /></div>
                           <div><img src="/img/cement-sheet2.png" alt="" /></div>
                           <div><img src="/img/cement-sheet3.png" alt="" /></div> */}
-                {images.map((item, index) => {
-                  return (
-                    <div key={index}>
-                      <img src={item} />
+                  {images.length > 0 ? (
+                    images.map((item, index) => (
+                      <div key={index}>
+                        <img src={item} />
+                      </div>
+                    ))
+                  ) : (
+                    <div key={0}>
+                      <img src={thumbnail} />
                     </div>
-                  );
-                })}
-              </Slider>
+                  )}
+                </Slider>
+              ) : (
+                <div className="productTopSec">
+                  <img src={thumbnail} alt="" className="productTopSecImg" />
+                </div>
+              )}
             </div>
             {/* thumbnail slider */}
             <div className="productSliderThumbnail">
-              <Slider ref={thumbnailSliderRef} {...thumbnailSliderSettings}>
-                {/* <div className="thumb"><img src="/img/cement-sheet1.png" alt="" /></div>
+              {images.length > 0 ? (
+                <Slider
+                  ref={thumbnailSliderRef}
+                  {...thumbnailSliderSettings}
+                  className="bottomSlider"
+                >
+                  {/* <div className="thumb"><img src="/img/cement-sheet1.png" alt="" /></div>
                           <div className="thumb"><img src="/img/cement-sheet2.png" alt="" /></div>
                           <div className="thumb"><img src="/img/cement-sheet3.png" alt="" /></div> */}
-                {images.map((item, index) => {
-                  return (
-                    <div key={index}>
-                      <img src={item} />
-                    </div>
-                  );
-                })}
-              </Slider>
+                  {images.length > 0 &&
+                    images.map((item, index) => (
+                      <div key={index}>
+                        <img src={item} alt={`Image ${index}`} />
+                      </div>
+                    ))}
+                </Slider>
+              ) : (
+                <div className="thumb ThubnailSliderImage productBottomSec">
+                  <img src={thumbnail} alt="" />
+                </div>
+              )}
             </div>
           </div>
           <div className="productDetailsMain">
@@ -250,48 +280,57 @@ const ProductDetailSlider = ({
               <div className="btn active enquire-btn-for-desktop">
                 Enquire now
               </div>
-              <div className="btn">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="22.543"
-                  height="24.146"
-                  viewBox="0 0 22.543 24.146"
-                >
-                  <g
-                    id="noun-download-7301728"
-                    transform="translate(-6.246 -3.137)"
-                  >
-                    <path
-                      id="Path_96"
-                      data-name="Path 96"
-                      d="M17.517,3.137a.806.806,0,0,0-.8.8V18.9l-6.68-6.675A.8.8,0,0,0,8.9,13.364l8.045,8.052h0a.8.8,0,0,0,1.141,0v0l8.052-8.05h0A.8.8,0,0,0,25,12.229L18.325,18.9V3.939a.806.806,0,0,0-.808-.8ZM7.053,16.821a.806.806,0,0,0-.805.805h0l0,7.245a2.424,2.424,0,0,0,2.413,2.412H26.377a2.422,2.422,0,0,0,2.412-2.412V17.626a.805.805,0,0,0-1.61,0v7.245a.786.786,0,0,1-.8.808H8.661a.786.786,0,0,1-.8-.808l0-7.245h0a.8.8,0,0,0-.805-.805Z"
-                      fill="#6d6d6d"
-                    />
-                  </g>
-                </svg>
-                Brochure
-              </div>
-              <div className="btn">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="22.543"
-                  height="24.146"
-                  viewBox="0 0 22.543 24.146"
-                >
-                  <g
-                    id="noun-download-7301728"
-                    transform="translate(-6.246 -3.137)"
-                  >
-                    <path
-                      id="Path_96"
-                      data-name="Path 96"
-                      d="M17.517,3.137a.806.806,0,0,0-.8.8V18.9l-6.68-6.675A.8.8,0,0,0,8.9,13.364l8.045,8.052h0a.8.8,0,0,0,1.141,0v0l8.052-8.05h0A.8.8,0,0,0,25,12.229L18.325,18.9V3.939a.806.806,0,0,0-.808-.8ZM7.053,16.821a.806.806,0,0,0-.805.805h0l0,7.245a2.424,2.424,0,0,0,2.413,2.412H26.377a2.422,2.422,0,0,0,2.412-2.412V17.626a.805.805,0,0,0-1.61,0v7.245a.786.786,0,0,1-.8.808H8.661a.786.786,0,0,1-.8-.808l0-7.245h0a.8.8,0,0,0-.805-.805Z"
-                      fill="#6d6d6d"
-                    />
-                  </g>
-                </svg>
-                Technical Data Sheet
-              </div>
+              {brochure && (
+                <Link href={brochure} target="_blank">
+                  <div className="btn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22.543"
+                      height="24.146"
+                      viewBox="0 0 22.543 24.146"
+                    >
+                      <g
+                        id="noun-download-7301728"
+                        transform="translate(-6.246 -3.137)"
+                      >
+                        <path
+                          id="Path_96"
+                          data-name="Path 96"
+                          d="M17.517,3.137a.806.806,0,0,0-.8.8V18.9l-6.68-6.675A.8.8,0,0,0,8.9,13.364l8.045,8.052h0a.8.8,0,0,0,1.141,0v0l8.052-8.05h0A.8.8,0,0,0,25,12.229L18.325,18.9V3.939a.806.806,0,0,0-.808-.8ZM7.053,16.821a.806.806,0,0,0-.805.805h0l0,7.245a2.424,2.424,0,0,0,2.413,2.412H26.377a2.422,2.422,0,0,0,2.412-2.412V17.626a.805.805,0,0,0-1.61,0v7.245a.786.786,0,0,1-.8.808H8.661a.786.786,0,0,1-.8-.808l0-7.245h0a.8.8,0,0,0-.805-.805Z"
+                          fill="#6d6d6d"
+                        />
+                      </g>
+                    </svg>
+                    Brochure
+                  </div>
+                </Link>
+              )}
+
+              {technicalDataSheet && (
+                <Link href={technicalDataSheet} target="_blank">
+                  <div className="btn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22.543"
+                      height="24.146"
+                      viewBox="0 0 22.543 24.146"
+                    >
+                      <g
+                        id="noun-download-7301728"
+                        transform="translate(-6.246 -3.137)"
+                      >
+                        <path
+                          id="Path_96"
+                          data-name="Path 96"
+                          d="M17.517,3.137a.806.806,0,0,0-.8.8V18.9l-6.68-6.675A.8.8,0,0,0,8.9,13.364l8.045,8.052h0a.8.8,0,0,0,1.141,0v0l8.052-8.05h0A.8.8,0,0,0,25,12.229L18.325,18.9V3.939a.806.806,0,0,0-.808-.8ZM7.053,16.821a.806.806,0,0,0-.805.805h0l0,7.245a2.424,2.424,0,0,0,2.413,2.412H26.377a2.422,2.422,0,0,0,2.412-2.412V17.626a.805.805,0,0,0-1.61,0v7.245a.786.786,0,0,1-.8.808H8.661a.786.786,0,0,1-.8-.808l0-7.245h0a.8.8,0,0,0-.805-.805Z"
+                          fill="#6d6d6d"
+                        />
+                      </g>
+                    </svg>
+                    Technical Data Sheet
+                  </div>
+                </Link>
+              )}
             </div>
           </div>
         </div>

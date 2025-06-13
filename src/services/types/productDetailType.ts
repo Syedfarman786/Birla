@@ -15,33 +15,44 @@ export interface Meta {
 }
 
 export interface ProductFeatures {
-  status: number;
+  status: number | string;
   heading: string;
   features: [];
 }
 
 export interface ProductBenefits {
-  status: number;
+  status: number | string;
   heading: string;
-  benefits: [];
+  benefits: { image: string; title: string }[];
 }
 
 export interface ProductCertificate {
-  status: number;
+  status: number | string;
   heading: string;
   certifications: [];
 }
 
 export interface ProductFaqs {
-  status: number;
+  status: number | string;
   heading: string;
   faqs: [];
 }
 
 export interface ProductVideo {
-  status: number;
+  status: number | string;
   heading: string;
-  videos: [];
+  videos: { video: string; title: string }[];
+}
+
+export interface RelatedProduct {
+  status: number | string;
+  heading: string | null;
+  products: {
+    title: string;
+    slug: string;
+    thumbnail: string;
+    shortDescription: string;
+  }[];
 }
 
 export interface ProductDetailDataItem {
@@ -65,8 +76,8 @@ export interface ProductDetailDataItem {
   areaOfUsageDetails: string | null;
 
   areaOfUsage: string;
-  brochure: string;
-  technicalDataSheet: string;
+  brochure: string | null;
+  technicalDataSheet: string | null;
   image1: string;
   image2: string;
   image3: string;
@@ -76,6 +87,7 @@ export interface ProductDetailDataItem {
   certifications: ProductCertificate;
   faqs: ProductFaqs;
   videos: ProductVideo;
+  relatedProduct: RelatedProduct;
   isActive: number;
   createdAt: string;
   updatedAt: string;

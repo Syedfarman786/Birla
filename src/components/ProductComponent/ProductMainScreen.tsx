@@ -39,7 +39,7 @@ const ProductMainScreen = ({ productData }: IPropsCategoryData) => {
       <Features />
       <Benefits />
       <ProductDetailPageProfileSec /> */}
-      <RelatedProductSec />
+      {/* <RelatedProductSec /> */}
 
       {/* <AboutBanner
         heading={productData?.data.title}

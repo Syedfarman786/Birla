@@ -6,6 +6,7 @@ import Features from "./Features";
 import ProductDetailPageProfileSec from "./ProductDetailPageProfileSec";
 import ProductDetailSlider from "./ProductDetailSlider";
 import RelatedProductSec from "./RelatedProductSec";
+import { useRouter } from "next/navigation";
 import "./style.css";
 
 interface IPropsProductData {
@@ -18,10 +19,13 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
     { label: productData?.data.title },
   ];
 
+  const router = useRouter();
+
   return (
     <>
       <AboutPagePagination items={breadcrumbData} />
       <ProductDetailSlider
+        thumbnail={productData.data.thumbnail}
         title={productData.data.title}
         description={productData.data.description}
         shortDescription={productData.data.shortDescription}
@@ -36,9 +40,18 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
           productData.data.standardSpecificationDetails
         }
         areaOfUsageDetails={productData.data.areaOfUsageDetails}
+        brochure={productData.data.brochure}
+        technicalDataSheet={productData.data.technicalDataSheet}
       />
-      <Features feature={productData.data.features} />
-      <Benefits benefits={productData.data.benefits} />
+
+      {productData?.data?.features?.status == "1" && (
+        <Features feature={productData.data.features} />
+      )}
+
+      {productData?.data?.benefits?.status == "1" && (
+        <Benefits benefits={productData.data.benefits} />
+      )}
+
       <ProductDetailPageProfileSec
         certifications={productData.data.certifications}
         specification={productData.data.technicalSpecification}
@@ -47,7 +60,21 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
         thumbnail={productData.data.thumbnail}
         information={productData.data.description}
       />
-      <RelatedProductSec />
+
+      {productData?.data?.relatedProduct?.status == "1" ? (
+        <RelatedProductSec relatedProduct={productData.data.relatedProduct} />
+      ) : (
+        <div className="mb-20"></div>
+      )}
+
+      <div className="mb-20">
+        <button
+          onClick={() => router.back()}
+          className="main-btn product-detail-main-btn"
+        >
+          Go Back
+        </button>
+      </div>
     </>
   );
 };

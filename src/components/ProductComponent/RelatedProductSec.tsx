@@ -1,9 +1,14 @@
 "use-client";
 import React from "react";
-import { useRouter } from "next/navigation";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import Link from "next/link";
+import { RelatedProduct } from "@/services/types/productDetailType";
+
+interface RelatedProductDetail {
+  relatedProduct: RelatedProduct;
+}
 
 function PrevArrow({ onClick }: { onClick: () => void }) {
   return (
@@ -50,7 +55,7 @@ function NextArrow({ onClick }: { onClick: () => void }) {
   );
 }
 
-const RelatedProductSec = () => {
+const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
   const settings = {
     slidesToShow: 3,
     slidestoScroll: 1,
@@ -78,65 +83,56 @@ const RelatedProductSec = () => {
     ],
   };
 
-  const router = useRouter();
-
   return (
     <section className="about-page-center-mode-slider-sec charminar-slider-sec related-product-sec">
       <div className="charminar-slider-sec-main">
         <div className="container_">
-          <h2 className="main-heading">Related Products</h2>
-          <div id="solution-slider-mode-slider3">
-            <Slider {...settings}>
-              <div className="our-solution-card">
-                <img src="img/charminar1.png" />
-                <div>
-                  <h3 className="lg:text-[26px] mt-5">Fibre Cement Sheets</h3>
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been...
-                  </p>
-                  <a href="#" className="main-btn">
-                    Enquire now
-                  </a>
+          <h2 className="main-heading">
+            {relatedProduct?.heading || "Related Products"}
+          </h2>
+          {relatedProduct.products?.length > 1 ? (
+            <div id="solution-slider-mode-slider3">
+              <Slider {...settings}>
+                {relatedProduct.products.map((item, index) => (
+                  <div key={index} className="our-solution-card">
+                    <img src={item.thumbnail} />
+                    <div>
+                      <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
+                      <p>{item.shortDescription}</p>
+                      {/* <a href="#" className="main-btn">
+                        Enquire now
+                      </a> */}
+                      <Link href={`/${item.slug}`} className="main-btn">
+                        Enquire now
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </Slider>
+            </div>
+          ) : (
+            <div id="solution-slider-mode-slider3">
+              {relatedProduct.products.map((item, index) => (
+                <div key={index} className="our-solution-card">
+                  <img src={item.thumbnail} />
+                  <div>
+                    <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
+                    <p>{item.shortDescription}</p>
+                    {/* <a href="#" className="main-btn">
+                        Enquire now
+                      </a> */}
+                    <Link href={`/${item.slug}`} className="main-btn">
+                      Enquire now
+                    </Link>
+                  </div>
                 </div>
-              </div>
-              <div className="our-solution-card">
-                <img src="img/charminar2.png" />
-                <div>
-                  <h3 className="lg:text-[26px] mt-5">Charminar Ultra Cool</h3>
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been...
-                  </p>
-                  <a href="#" className="main-btn">
-                    Enquire now
-                  </a>
-                </div>
-              </div>
-              <div className="our-solution-card">
-                <img src="img/charminar3.png" />
-                <div>
-                  <h3 className="lg:text-[26px] mt-5">Fortune</h3>
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been...
-                  </p>
-                  <a href="#" className="main-btn">
-                    Enquire now
-                  </a>
-                </div>
-              </div>
-            </Slider>
-          </div>
+              ))}
+            </div>
+          )}
+
           {/* <a href="#" className="main-btn product-detail-main-btn">
             Return to Previois Page
           </a> */}
-          <button
-            onClick={() => router.back()}
-            className="main-btn product-detail-main-btn"
-          >
-            Go Back
-          </button>
         </div>
       </div>
     </section>
