@@ -9,26 +9,25 @@ import ProductDetailPageProfileSec from "../../components/ProductComponent/Produ
 import Link from "next/link";
 
 const ProductPage = () => {
+  const breadcrumbData = [
+    { label: "Home" },
+    { label: "Roofing Solutions" },
+    { label: "Charminar Fibre Cement Sheets", href: "/roofing-solutions" }, // No link for the current page
+  ];
 
-    const breadcrumbData = [
-        { label: "Home" },
-        { label: "Roofing Solutions" },
-        { label: "Charminar Fibre Cement Sheets", href: "/roofing-solutions" }, // No link for the current page
-    ];
-
-    return (
-        <>
-            <AboutPagePagination items={breadcrumbData} />
-            {/* <ProductDetailSlider /> */}
-            {/* <Features /> */}
-            {/* <Benefits />
+  return (
+    <>
+      <AboutPagePagination items={breadcrumbData} />
+      {/* <ProductDetailSlider /> */}
+      {/* <Features /> */}
+      {/* <Benefits />
             <ProductDetailPageProfileSec /> */}
-            <RelatedProductSec />
-            {/* <Link href="#" className="fixes-label">
+      {/* <RelatedProductSec /> */}
+      {/* <Link href="#" className="fixes-label">
                 Reach us
             </Link> */}
-        </>
-    );
-}
+    </>
+  );
+};
 
 export default ProductPage;
