@@ -88,43 +88,63 @@ const Benefits = ({ benefits }: IPropsBenefitData) => {
   return (
     <section className="state-sec-main ProductDetailBenefitSec adjustMobileSlider">
       <div className="container_">
-        <h2 className="text-center mb-[24px] uppercase">{benefits?.heading}</h2>
+        <h2 className="text-center mb-[60px] uppercase">{benefits?.heading}</h2>
         {/* {isMobile ? ( */}
-        {benefits?.benefits.length > 1 ? (
+
+        {!isMobile ? (
+          <div className="benfitDesktopMain">
+            {benefits?.benefits.map((item: any, index) => (
+              <div
+                key={index}
+                className="w-[23.2%] items-center justify-center"
+              >
+                <div className="gap-x-6 dektopBenfitSlider">
+                  <img src={item.image} alt="" style={{ marginBottom: "0" }} />
+                  <p className="h-[72px]">{item.title}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
           <Slider ref={sliderRef} {...settings} className="w-full">
             {benefits?.benefits.map((item: any, index) => (
-              <div key={index} className="w-full items-center justify-center">
+              <div key={index} className="w-ful items-center justify-center">
                 <div className="gap-x-4 px-4">
                   <img src={item.image} alt="" style={{ width: "100%" }} />
                   <p>{item.title}</p>
                 </div>
               </div>
-              // <div className="w-full items-center justify-center">
-              //   <div className="gap-x-4 px-4">
-              //     <img src="/img/award-img1.png" alt="" style={{ width: "100%" }} />
-              //     <p>testing</p>
-              //   </div>
-              // </div>
-              // <div className="w-full items-center justify-center">
-              //   <div className="gap-x-4 px-4">
-              //     <img src="/img/award-img1.png" alt="" style={{ width: "100%" }} />
-              //     <p>testing</p>
-              //   </div>
-              // </div>
+            ))}
+          </Slider>
+        )}
+
+        {/* {benefits?.benefits.length > 1 ? (
+          <Slider ref={sliderRef} {...settings} className="w-full">
+            {benefits?.benefits.map((item: any, index) => (
+              <div key={index} className="w-ful items-center justify-center">
+                <div className="gap-x-4 px-4">
+                  <img src={item.image} alt="" style={{ width: "100%" }} />
+                  <p>{item.title}</p>
+                </div>
+              </div>
             ))}
           </Slider>
         ) : (
-          <div className="w-full items-center justify-center">
-            <div className="gap-x-4 px-4">
-              <img
-                src={benefits?.benefits?.[0]?.image}
-                alt=""
-                style={{ width: "100%" }}
-              />
-              <p>{benefits?.benefits?.[0]?.title}</p>
+          <div
+            className="w-full items-center justify-center"
+            style={{ display: "flex" }}
+          >
+            <div
+              className="gap-x-4 px-4 mobFlex"
+              style={{ display: "flex", alignItems: "center", gap: "30px" }}
+            >
+              <img src={benefits?.benefits?.[0]?.image} alt="" />
+              <p style={{ textAlign: "center" }}>
+                {benefits?.benefits?.[0]?.title}
+              </p>
             </div>
           </div>
-        )}
+        )} */}
 
         {/* ) : ( */}
         {/* <div className="state-sec-inner gap-y-10">

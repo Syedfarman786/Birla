@@ -1,3 +1,22 @@
+.benfitDesktopMain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* gap: 160px; */
+  flex-wrap: wrap;
+  column-gap: 40px;
+  row-gap: 80px;
+}
+.dektopBenfitSlider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dektopBenfitSlider p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .topSlider {
   height: 100%;
 }
@@ -72,7 +91,7 @@
   margin-bottom: 16px;
 }
 .state-sec-main p {
-  font-size: var(--font-20px);
+  font-size: var(--font-24px);
   font-family: var(--Avenir-Regular);
 }
 .state-sec-inner {
@@ -284,7 +303,16 @@
 /*feature sec*/
 .ProductDetailFeatures p {
   color: #805e4b;
-  font-size: var(--font-26px);
+  font-size: var(--font-24px);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 32px;
+}
+.ProductDetailFeatures .slider-left-btn {
+  left: -3%;
+}
+.ProductDetailFeatures .slider-right-btn {
+  right: -3%;
 }
 
 /* related product sec */
@@ -489,6 +517,18 @@
 }
 
 @media (max-width: 991px) {
+  .mobFlex img {
+    width: 70px !important;
+  }
+  .mobFlex p {
+    font-size: 14px !important;
+  }
+  .ProductDetailFeatures h2 {
+    margin-bottom: 20px !important;
+  }
+  .adjustMobileSlider h2 {
+    margin-bottom: 20px;
+  }
   .productDetailSlider .productDetailsMain h3 {
     font-size: 21px;
   }
@@ -527,15 +567,16 @@
     margin: 9% 0 0;
   }
   .ProductDetailBenefitSec img {
-    width: 166px !important;
+    width: 166px;
     height: 150px;
-    margin: 0 auto 20px;
+    margin: 0 auto 0px;
   }
 }
 
 @media (max-width: 767.99px) {
   .state-sec-main img {
     height: auto;
+    width: 100px;
   }
   .ProductDetailBenefitSec img {
     height: auto;
@@ -587,7 +628,7 @@
   .features-card-sec {
     flex-wrap: wrap;
     justify-content: center;
-    row-gap: 34px;
+    row-gap: 40px !important;
   }
   .features-card-sec div {
     width: 33.33%;
@@ -611,12 +652,13 @@
     top: 35%;
   }
   .state-sec-main.ProductDetailFeatures p {
-    font-size: 21px;
+    font-size: 18px;
   }
   .state-sec-main.ProductDetailBenefitSec p {
-    font-size: 21px;
+    font-size: 18px;
     text-align: center;
     height: 100%;
+    margin-top: 12px;
   }
   .ProductDetailBenefitSec .state-sec-inner > div {
     flex-direction: column;
@@ -648,7 +690,7 @@
   }
   .ProductDetailPage .product-detail-solution-card {
     background: #fff;
-    box-shadow: -5px 21px 5px -17px rgba(32, 33, 36, 0.28);
+    /* box-shadow: -5px 21px 5px -17px rgba(32, 33, 36, 0.28); */
   }
   .state-sec-main.ProductDetailFeatures {
     padding: 12% 0 0%;
@@ -671,6 +713,14 @@
     margin: 0;
   }
   .state-sec-main.ProductDetailBenefitSec {
-    padding: 6% 0 0;
+    padding: 6% 19% 0;
+  }
+  .state-sec-main.ProductDetailBenefitSec .slider-right-btn {
+    right: -36%;
+    top: 30%;
+  }
+  .state-sec-main.ProductDetailBenefitSec .slider-left-btn {
+    left: -36%;
+    top: 30%;
   }
 }

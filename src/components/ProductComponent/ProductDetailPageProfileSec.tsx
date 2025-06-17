@@ -236,9 +236,12 @@ const ProductDetailPageProfileSec = ({
 
   return (
     <>
-      <section className="componay-profile-sec company-sec-for-desktop product-detail-page-company-profile-sec ProductDetailPage">
+      <section
+        className="componay-profile-sec company-sec-for-desktop product-detail-page-company-profile-sec ProductDetailPage"
+        style={{ marginTop: "5%" }}
+      >
         <div className="container_">
-          <div className="company-tab-heading for-desktop">
+          <div className="company-tab-heading flex justify-center items-center for-desktop">
             {certifications?.status === "1" &&
               certifications?.certifications.length > 0 && (
                 <Link
