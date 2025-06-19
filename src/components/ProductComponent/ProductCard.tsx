@@ -119,7 +119,10 @@ const ProductCard = ({
                       <div>
                         <h3>{item.title}</h3>
                         {/* <p>{item.shortDescription}</p> */}
-                        <p>{trimToTwoLines(item.shortDescription)}</p>
+                        {item.shortDescription && (
+                          <p>{trimToTwoLines(item.shortDescription)}</p>
+                        )}
+
                         <Link href="#" className="main-btn">
                           Enquire now
                         </Link>
@@ -141,7 +144,9 @@ const ProductCard = ({
                       <div>
                         <h3>{item.title}</h3>
                         {/* <p>{item.shortDescription}</p> */}
-                        <p>{trimToTwoLines(item.shortDescription)}</p>
+                        {item.shortDescription && (
+                          <p>{trimToTwoLines(item.shortDescription)}</p>
+                        )}
                         {item.template === "product" && (
                           <Link href={`/${item.slug}`} className="main-btn">
                             Enquire now
