@@ -55,6 +55,12 @@ function NextArrow({ onClick }: { onClick: () => void }) {
   );
 }
 
+const trimToTwoLines = (text: string, maxCharsPerLine: number = 50) => {
+  const maxChars = maxCharsPerLine * 2;
+  if (text.length <= maxChars) return text;
+  return text.substring(0, maxChars).trim() + "...";
+};
+
 const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
   const settings = {
     slidesToShow: 3,
@@ -97,12 +103,17 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                   <div key={index} className="our-solution-card">
                     <img src={item.thumbnail} />
                     <div>
-                      <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
-                      <p>{item.shortDescription}</p>
+                      <h3 className="lg:text-[26px] mt-5 uppercase">
+                        {item.title}
+                      </h3>
+                      <p>{trimToTwoLines(item.shortDescription)}</p>
                       {/* <a href="#" className="main-btn">
                         Enquire now
                       </a> */}
-                      <Link href={`/${item.slug}`} className="main-btn">
+                      <Link
+                        href={`/${item.slug}`}
+                        className="main-btn bg-white"
+                      >
                         Enquire now
                       </Link>
                     </div>
@@ -111,13 +122,16 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
               </Slider>
             </div>
           ) : (
-            <div id="solution-slider-mode-slider3">
+            <div
+              id="solution-slider-mode-slider3"
+              style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}
+            >
               {relatedProduct.products.map((item, index) => (
                 <div key={index} className="our-solution-card">
                   <img src={item.thumbnail} />
                   <div>
                     <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
-                    <p>{item.shortDescription}</p>
+                    <p>{trimToTwoLines(item.shortDescription)}</p>
                     {/* <a href="#" className="main-btn">
                         Enquire now
                       </a> */}

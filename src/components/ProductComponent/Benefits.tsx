@@ -1,6 +1,7 @@
 import { ProductBenefits } from "@/services/types/productDetailType";
 import React, { useState, useRef, useEffect } from "react";
 import Slider from "react-slick";
+import benefitDefImage from "/public/img/benefits-tick.png";
 
 interface IPropsBenefitData {
   benefits: ProductBenefits;
@@ -99,7 +100,20 @@ const Benefits = ({ benefits }: IPropsBenefitData) => {
                 className="w-[23.2%] items-center justify-center"
               >
                 <div className="gap-x-6 dektopBenfitSlider">
-                  <img src={item.image} alt="" style={{ marginBottom: "0" }} />
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt=""
+                      style={{ marginBottom: "0" }}
+                    />
+                  ) : (
+                    <img
+                      src={benefitDefImage.src}
+                      alt=""
+                      style={{ marginBottom: "0" }}
+                    />
+                  )}
+
                   <p className="h-[72px]">{item.title}</p>
                 </div>
               </div>
@@ -110,7 +124,15 @@ const Benefits = ({ benefits }: IPropsBenefitData) => {
             {benefits?.benefits.map((item: any, index) => (
               <div key={index} className="w-ful items-center justify-center">
                 <div className="gap-x-4 px-4">
-                  <img src={item.image} alt="" style={{ width: "100%" }} />
+                  {item.image ? (
+                    <img src={item.image} alt="" style={{ width: "100%" }} />
+                  ) : (
+                    <img
+                      src={benefitDefImage.src}
+                      alt=""
+                      className="lg:w-full w-[40%]"
+                    />
+                  )}
                   <p>{item.title}</p>
                 </div>
               </div>

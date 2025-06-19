@@ -64,10 +64,10 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
       {productData?.data?.relatedProduct?.status == "1" ? (
         <RelatedProductSec relatedProduct={productData.data.relatedProduct} />
       ) : (
-        <div className="mb-20"></div>
+        <div className="lg:mb-20 mb-10"></div>
       )}
 
-      <div className="mb-20">
+      <div className="lg:mb-20 mb-10">
         <button
           onClick={() => router.back()}
           className="main-btn product-detail-main-btn"

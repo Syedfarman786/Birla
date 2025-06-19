@@ -1,3 +1,33 @@
+.charminar-slider-sec .our-solution-card p {
+  min-height: 72px;
+}
+/* #solution-slider-mode-slider3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+} */
+.charminar-slider-sec .our-solution-card {
+  background: #f9f9f9;
+}
+.charminar-slider-sec .our-solution-card h3 {
+  font-size: var(--font-24px);
+  margin-top: 11%;
+}
+/* #solution-slider-mode-slider3 .slick-slide {
+  margin: 0 40px;
+} */
+#specification-content table {
+  border: 1px solid #ccc;
+  width: 100%;
+}
+#specification-content tr {
+  border-bottom: 1px solid #ccc;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#specification-content td {
+  border-right: 1px solid #ccc;
+  padding: 4px 12px;
+}
 .benfitDesktopMain {
   display: flex;
   justify-content: center;
@@ -476,6 +506,7 @@
 }
 .related-product-sec .main-heading {
   margin-bottom: 25px;
+  text-transform: uppercase;
 }
 .related-product-sec .slick-slide img {
   width: 100%;
@@ -517,6 +548,15 @@
 }
 
 @media (max-width: 991px) {
+  .productDetailsMain .forBorder {
+    margin-bottom: 0;
+  }
+  .productDetailSlider .productDetailsMain h5 {
+    font-size: 18px !important;
+  }
+  .productDetailSlider .productDetailsMain h1 {
+    font-size: 20px;
+  }
   .mobFlex img {
     width: 70px !important;
   }
@@ -528,12 +568,16 @@
   }
   .adjustMobileSlider h2 {
     margin-bottom: 20px;
+    font-size: 20px;
   }
   .productDetailSlider .productDetailsMain h3 {
-    font-size: 21px;
+    font-size: 16px;
   }
   .productDetailsMain p {
-    font-size: 19px;
+    font-size: 14px;
+  }
+  .productDetailSliderMain .text-\[17px\] {
+    font-size: 14px;
   }
   .our-solution-card {
     margin-top: 0;
@@ -574,9 +618,12 @@
 }
 
 @media (max-width: 767.99px) {
+  #solution-slider-mode-slider3 {
+    grid-template-columns: 1fr !important;
+  }
   .state-sec-main img {
     height: auto;
-    width: 100px;
+    width: 50px;
   }
   .ProductDetailBenefitSec img {
     height: auto;
@@ -604,6 +651,8 @@
   }
   .ProductDetailPage .company-tab-heading.for-mobile a {
     display: block;
+    padding: 8px 28px;
+    font-size: 13px;
   }
   .ProductDetailPage {
     padding: 11% 0;
@@ -640,7 +689,8 @@
     width: 100%;
   }
   .related-product-sec .main-heading {
-    margin-bottom: 8px;
+    margin-bottom: 30px;
+    font-size: 20px;
   }
   .related-product-sec .our-solution-card h3 {
     margin-top: 12px;
@@ -655,7 +705,7 @@
     font-size: 18px;
   }
   .state-sec-main.ProductDetailBenefitSec p {
-    font-size: 18px;
+    font-size: 15px;
     text-align: center;
     height: 100%;
     margin-top: 12px;
@@ -713,7 +763,7 @@
     margin: 0;
   }
   .state-sec-main.ProductDetailBenefitSec {
-    padding: 6% 19% 0;
+    padding: 6% 19% 8%;
   }
   .state-sec-main.ProductDetailBenefitSec .slider-right-btn {
     right: -36%;

@@ -98,6 +98,12 @@ const ProductCard = ({
 
   if (!productData?.productAndCategory.length) return null;
 
+  const trimToTwoLines = (text: string, maxCharsPerLine: number = 50) => {
+    const maxChars = maxCharsPerLine * 2;
+    if (text.length <= maxChars) return text;
+    return text.substring(0, maxChars).trim() + "...";
+  };
+
   return (
     <section className="about-page-center-mode-slider-sec productListings charminar-slider-sec mb-20">
       <div className="charminar-slider-sec-main">
@@ -108,14 +114,12 @@ const ProductCard = ({
               <Slider {...settings}>
                 {productData?.productAndCategory.map((item, index) => {
                   return (
-                    <div
-                      className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]"
-                      key={index}
-                    >
+                    <div className="our-solution-card w-[100%]" key={index}>
                       <img src={item.thumbnail} />
                       <div>
                         <h3>{item.title}</h3>
-                        <p>{item.shortDescription}</p>
+                        {/* <p>{item.shortDescription}</p> */}
+                        <p>{trimToTwoLines(item.shortDescription)}</p>
                         <Link href="#" className="main-btn">
                           Enquire now
                         </Link>
@@ -123,40 +127,21 @@ const ProductCard = ({
                     </div>
                   );
                 })}
-                {/* <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div> */}
               </Slider>
             ) : (
               <div
                 id="solution-slider-mode-slider3"
+                style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}
                 className="flex flex-wrap md:gap-x-[10%] lg:gap-x-[5%] gap-y-[48px]"
               >
                 {productData?.productAndCategory.map((item, index) => {
                   return (
-                    <div
-                      className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]"
-                      key={index}
-                    >
+                    <div className="our-solution-card w-[100%]" key={index}>
                       <img src={item.thumbnail} />
                       <div>
                         <h3>{item.title}</h3>
-                        <p>{item.shortDescription}</p>
+                        {/* <p>{item.shortDescription}</p> */}
+                        <p>{trimToTwoLines(item.shortDescription)}</p>
                         {item.template === "product" && (
                           <Link href={`/${item.slug}`} className="main-btn">
                             Enquire now
@@ -184,60 +169,6 @@ const ProductCard = ({
                     </div>
                   );
                 })}
-                {/* <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div>
-                                <div className="our-solution-card w-[100%] sm:w-[100%] md:w-[45%] lg:w-[30%]">
-                                    <img src="img/sub-category-img.png" />
-                                    <div>
-                                        <h3>Lorem ipsum doler sit amet  is
-                                            simply dummy text</h3>
-                                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been...</p>
-                                        <a href="#" className="main-btn">Enquire now</a>
-                                    </div>
-                                </div> */}
               </div>
             )}
           </div>
