@@ -111,26 +111,92 @@ const ProductCard = ({
           <p className="pagination-content">{productData?.description}</p>
           <div className="sub-category-card-listing">
             {isMobile ? (
-              <Slider {...settings}>
-                {productData?.productAndCategory.map((item, index) => {
-                  return (
-                    <div className="our-solution-card w-[100%]" key={index}>
-                      <img src={item.thumbnail} />
-                      <div>
-                        <h3>{item.title}</h3>
-                        {/* <p>{item.shortDescription}</p> */}
-                        {item.shortDescription && (
-                          <p>{trimToTwoLines(item.shortDescription)}</p>
-                        )}
+              productData?.productAndCategory?.length > 1 ? (
+                <Slider {...settings}>
+                  {productData?.productAndCategory.map((item, index) => {
+                    return (
+                      <div className="our-solution-card w-[100%]" key={index}>
+                        <img src={item.thumbnail} />
+                        <div>
+                          <h3>{item.title}</h3>
+                          {/* <p>{item.shortDescription}</p> */}
+                          {item.shortDescription && (
+                            <p>{trimToTwoLines(item.shortDescription)}</p>
+                          )}
 
-                        <Link href="#" className="main-btn">
-                          Enquire now
-                        </Link>
+                          {item.template === "product" && (
+                            <Link href={`/${item.slug}`} className="main-btn">
+                              Enquire now
+                            </Link>
+                          )}
+
+                          {item.template === "subcategory" && (
+                            <Link
+                              href={`${productData.slug}/${item.slug}`}
+                              className="main-btn"
+                            >
+                              Enquire now
+                            </Link>
+                          )}
+
+                          {item.template === "childcategory" && (
+                            <Link
+                              href={`${productData.slug}/${item.slug}`}
+                              className="main-btn"
+                            >
+                              Enquire now
+                            </Link>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </Slider>
+                    );
+                  })}
+                </Slider>
+              ) : (
+                <div className="our-solution-card w-[100%]">
+                  <img src={productData?.productAndCategory?.[0]?.thumbnail} />
+                  <div>
+                    <h3>{productData?.productAndCategory?.[0]?.title}</h3>
+                    {productData?.productAndCategory?.[0]?.shortDescription && (
+                      <p>
+                        {trimToTwoLines(
+                          productData.productAndCategory[0].shortDescription
+                        )}
+                      </p>
+                    )}
+
+                    {productData?.productAndCategory[0]?.template ===
+                      "product" && (
+                      <Link
+                        href={`/${productData?.productAndCategory[0]?.slug}`}
+                        className="main-btn"
+                      >
+                        Enquire now
+                      </Link>
+                    )}
+
+                    {productData?.productAndCategory[0]?.template ===
+                      "subcategory" && (
+                      <Link
+                        href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
+                        className="main-btn"
+                      >
+                        Enquire now
+                      </Link>
+                    )}
+
+                    {productData?.productAndCategory[0]?.template ===
+                      "childcategory" && (
+                      <Link
+                        href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
+                        className="main-btn"
+                      >
+                        Enquire now
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              )
             ) : (
               <div
                 id="solution-slider-mode-slider3"

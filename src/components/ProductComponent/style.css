@@ -1,3 +1,9 @@
+.company-tab-heading a {
+  /* display: flex; */
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
 .charminar-slider-sec .our-solution-card p {
   min-height: 72px;
 }
@@ -650,7 +656,8 @@
     row-gap: 10px;
   }
   .ProductDetailPage .company-tab-heading.for-mobile a {
-    display: block;
+    display: flex;
+    width: 100%;
     padding: 8px 28px;
     font-size: 13px;
   }

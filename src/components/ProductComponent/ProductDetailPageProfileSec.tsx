@@ -9,6 +9,7 @@ import {
   ProductFaqs,
   ProductVideo,
 } from "@/services/types/productDetailType";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 // const tabs = [
 //   { id: "tab1", label: "Certifications" },
@@ -110,7 +111,7 @@ const ProductDetailPageProfileSec = ({
   if (information && information.length > 0) {
     tabs.push({
       id: "tab5",
-      label: "Additional Information (if any)",
+      label: "Additional Information",
     });
   }
 
@@ -302,7 +303,7 @@ const ProductDetailPageProfileSec = ({
                   className={`${activeTab == 4 ? "active" : ""}`}
                   onClick={() => setActivetab(4)}
                 >
-                  Additional Information (if any)
+                  Additional Information
                 </Link>
               )}
             </div>
@@ -313,11 +314,16 @@ const ProductDetailPageProfileSec = ({
                 onClick={toggleDropdown}
               >
                 {selectedTab.label}{" "}
-                <i
+                {/* <i
                   className={`fa-solid fa-chevron-${
                     isDropdownOpen ? "up" : "down"
                   } mobile-dropdown-for-tab`}
-                ></i>
+                ></i> */}
+                {isDropdownOpen ? (
+                  <FaChevronDown className="" />
+                ) : (
+                  <FaChevronUp className="" />
+                )}
               </Link>
               {isDropdownOpen && (
                 <div className="tab-heading-slides bg-white">
