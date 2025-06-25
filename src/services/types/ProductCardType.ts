@@ -77,6 +77,7 @@ export interface ProductAndCategory {
   description: string;
   thumbnail: string;
   banner: string | null;
+  label?: string | null;
   template: string;
 }
 
@@ -123,6 +124,7 @@ export interface Data {
 export interface ProductAndCategoryResponse {
   title: string;
   slug: string;
+  label?: string | null;
   shortDescription: string;
   description: string;
   productAndCategory: ProductAndCategory[];

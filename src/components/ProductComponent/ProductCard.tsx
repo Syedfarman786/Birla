@@ -120,8 +120,20 @@ const ProductCard = ({
                         <div>
                           <h3>{item.title}</h3>
                           {/* <p>{item.shortDescription}</p> */}
-                          {item.shortDescription && (
+                          {/* {item.shortDescription && (
                             <p>{trimToTwoLines(item.shortDescription)}</p>
+                          )} */}
+
+                          {item.label ? (
+                            <p>{item.label}</p>
+                          ) : (
+                            item.shortDescription && (
+                              <p
+                                dangerouslySetInnerHTML={{
+                                  __html: trimToTwoLines(item.shortDescription),
+                                }}
+                              />
+                            )
                           )}
 
                           {item.template === "product" && (
@@ -157,12 +169,28 @@ const ProductCard = ({
                   <img src={productData?.productAndCategory?.[0]?.thumbnail} />
                   <div>
                     <h3>{productData?.productAndCategory?.[0]?.title}</h3>
-                    {productData?.productAndCategory?.[0]?.shortDescription && (
+
+                    {/* {productData?.productAndCategory?.[0]?.shortDescription && (
                       <p>
                         {trimToTwoLines(
                           productData.productAndCategory[0].shortDescription
                         )}
                       </p>
+                    )} */}
+
+                    {productData?.productAndCategory?.[0]?.label ? (
+                      <p>{productData.productAndCategory[0].label}</p>
+                    ) : (
+                      productData?.productAndCategory?.[0]
+                        ?.shortDescription && (
+                        <p
+                          dangerouslySetInnerHTML={{
+                            __html: trimToTwoLines(
+                              productData.productAndCategory[0].shortDescription
+                            ),
+                          }}
+                        />
+                      )
                     )}
 
                     {productData?.productAndCategory[0]?.template ===
@@ -210,9 +238,23 @@ const ProductCard = ({
                       <div>
                         <h3>{item.title}</h3>
                         {/* <p>{item.shortDescription}</p> */}
-                        {item.shortDescription && (
+
+                        {/* {item.shortDescription && (
                           <p>{trimToTwoLines(item.shortDescription)}</p>
+                        )} */}
+
+                        {item.label ? (
+                          <p>{item.label}</p>
+                        ) : (
+                          item.shortDescription && (
+                            <p
+                              dangerouslySetInnerHTML={{
+                                __html: trimToTwoLines(item.shortDescription),
+                              }}
+                            />
+                          )
                         )}
+
                         {item.template === "product" && (
                           <Link href={`/${item.slug}`} className="main-btn">
                             Enquire now

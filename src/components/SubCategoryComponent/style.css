@@ -1,102 +1,103 @@
-.pagination-content{
-    width: 89%;
-    margin: 3% auto 5%;
+.pagination-content {
+  width: 89%;
+  margin: 3% auto 5%;
 }
 .charminar-slider-sec .our-solution-card h3 {
-    color: #464646;
-    font-size: var(--font-26px);
-    font-family: var(--AvenirLTStd-Heavy);
-    text-align: left;
-    margin-top: 5%;
-    min-height: 50px
+  color: #464646;
+  font-size: var(--font-26px);
+  font-family: var(--AvenirLTStd-Heavy);
+  text-align: left;
+  margin-top: 5%;
+  min-height: 50px;
 }
 .charminar-slider-sec .our-solution-card p {
-    color: #333;
-    font-size: var(--font-16px);
-    font-family: var(--Avenir-Regular);
-    text-align: left;
-    margin: 9px 0 16px
+  color: #333;
+  font-size: var(--font-16px);
+  font-family: var(--Avenir-Regular);
+  text-align: left;
+  margin: 9px 0 16px;
 }
 .productListings .our-solution-card {
-    background: #f9f9f9;
-    /* box-shadow: 6px 26px 11px -23px rgba(32,33,36,.28) */
+  /* background: #f9f9f9; */
+  background: #ece9e4;
+  /* box-shadow: 6px 26px 11px -23px rgba(32,33,36,.28) */
 }
 .our-solution-card {
-    background-color: transparent;
-    padding:32px 32px 48px
+  background-color: transparent;
+  padding: 32px 32px 48px;
 }
 .charminar-slider-sec .our-solution-card h3 {
-    color: #464646;
-    font-size: var(--font-26px);
-    font-family: var(--AvenirLTStd-Heavy);
-    text-align: left;
-    margin-top: 5%;
-    min-height: 50px
+  color: #464646;
+  font-size: var(--font-26px);
+  font-family: var(--AvenirLTStd-Heavy);
+  text-align: left;
+  margin-top: 5%;
+  min-height: 50px;
 }
 .charminar-slider-sec .our-solution-card p {
-    color: #333;
-    font-size: var(--font-16px);
-    font-family: var(--Avenir-Regular);
-    text-align: left;
-    margin: 9px 0 16px
+  color: #333;
+  font-size: var(--font-16px);
+  font-family: var(--Avenir-Regular);
+  text-align: left;
+  margin: 9px 0 16px;
 }
 .charminar-slider-sec .our-solution-card a {
-    border: 1px solid var(--red-color);
-    color: var(--red-color);
-    font-family: var(--AvenirLTStd-Heavy)
+  border: 1px solid var(--red-color);
+  color: var(--red-color);
+  font-family: var(--AvenirLTStd-Heavy);
 }
 .charminar-slider-sec .our-solution-sec {
-    padding-top: 0!important
+  padding-top: 0 !important;
 }
 .product-detail-main-btn {
-    background: var(--red-color);
-    border: 1px solid var(--red-color);
-    color: #fff;
-    margin: 4% auto 0;
-    font-family: var(--AvenirLTStd-Heavy);
-    font-size: var(--font-18px)
-  }
-  .product-detail-main-btn:hover {
-    background: #fff;
-    color: var(--red-color)
-  }
+  background: var(--red-color);
+  border: 1px solid var(--red-color);
+  color: #fff;
+  margin: 4% auto 0;
+  font-family: var(--AvenirLTStd-Heavy);
+  font-size: var(--font-18px);
+}
+.product-detail-main-btn:hover {
+  background: #fff;
+  color: var(--red-color);
+}
 
-  /* start media */
-  @media(max-width:991px){
-    .banner-slide-content {
-        top: 50%;
-        transform: translate(-50%,-50%);
-        align-items: center;
-        left: 50%;
-        padding-left: 0;
-        padding-top: 7%;
-        justify-content: center;
-    }
-    .banner-slide-content h1{
-        text-align: center;
-        line-height:1.2;
-    }
-    .pagination-content{
-        text-align: center;
-    }
-    .charminar-slider-sec .our-solution-card {
-        padding: 25px 20px  38px;
-    }
-    .sub-category-card-listing{
-        width:80%;
-        margin: auto;
-    }
-    .sub-category-card-listing .slider-left-btn{
-        left: -16%;
-    }
-    .sub-category-card-listing .slider-right-btn{
-        right: -16%;
-    }
-    .productListings .mb-20{
-        margin-bottom:4rem;
-    }
-    .product-detail-main-btn{
-        padding: 10px 12px 8px 17px;
-        margin: 11% auto 0;
-    }
+/* start media */
+@media (max-width: 991px) {
+  .banner-slide-content {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    left: 50%;
+    padding-left: 0;
+    padding-top: 7%;
+    justify-content: center;
   }
+  .banner-slide-content h1 {
+    text-align: center;
+    line-height: 1.2;
+  }
+  .pagination-content {
+    text-align: center;
+  }
+  .charminar-slider-sec .our-solution-card {
+    padding: 25px 20px 38px;
+  }
+  .sub-category-card-listing {
+    width: 80%;
+    margin: auto;
+  }
+  .sub-category-card-listing .slider-left-btn {
+    left: -16%;
+  }
+  .sub-category-card-listing .slider-right-btn {
+    right: -16%;
+  }
+  .productListings .mb-20 {
+    margin-bottom: 4rem;
+  }
+  .product-detail-main-btn {
+    padding: 10px 12px 8px 17px;
+    margin: 11% auto 0;
+  }
+}
