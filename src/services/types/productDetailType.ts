@@ -51,6 +51,7 @@ export interface RelatedProduct {
     title: string;
     slug: string;
     thumbnail: string;
+    label?: string | null;
     shortDescription: string;
   }[];
 }

@@ -106,7 +106,17 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                       <h3 className="lg:text-[26px] mt-5 uppercase">
                         {item.title}
                       </h3>
-                      <p>{trimToTwoLines(item.shortDescription)}</p>
+                      {item.label ? (
+                        <p>{item.label}</p>
+                      ) : (
+                        item.shortDescription && (
+                          <p
+                            dangerouslySetInnerHTML={{
+                              __html: trimToTwoLines(item.shortDescription),
+                            }}
+                          />
+                        )
+                      )}
                       {/* <a href="#" className="main-btn">
                         Enquire now
                       </a> */}
@@ -131,7 +141,17 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                   <img src={item.thumbnail} />
                   <div>
                     <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
-                    <p>{trimToTwoLines(item.shortDescription)}</p>
+                    {item.label ? (
+                      <p>{item.label}</p>
+                    ) : (
+                      item.shortDescription && (
+                        <p
+                          dangerouslySetInnerHTML={{
+                            __html: trimToTwoLines(item.shortDescription),
+                          }}
+                        />
+                      )
+                    )}
                     {/* <a href="#" className="main-btn">
                         Enquire now
                       </a> */}
