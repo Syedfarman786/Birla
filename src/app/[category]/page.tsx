@@ -73,16 +73,28 @@ export async function generateMetadata({
 
 export default async function SolutionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ category: string }>;
+  searchParams: { preview?: string };
 }) {
   try {
     const resolvedParams = await params;
     const categorySlug = resolvedParams.category;
+    const isPreview = searchParams.preview === "true";
+
+    let apiUrl = `category/${categorySlug}`;
+    if (isPreview) {
+      apiUrl += "?preview=true";
+    }
+
+    // const response = await PageService.getPageContent<
+    //   CategoryData | PrivacyData
+    // >(`category/${categorySlug}`);
 
     const response = await PageService.getPageContent<
       CategoryData | PrivacyData
-    >(`category/${categorySlug}`);
+    >(apiUrl);
 
     if (
       !response ||

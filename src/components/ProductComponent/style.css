@@ -81,6 +81,14 @@
   height: 100%;
   object-position: center;
 }
+.bottomSlider .slick-slide {
+  background: #eceae4;
+  margin: 0 5px;
+  border: 1px solid #b8a7a7;
+}
+.topSlider .slick-slide {
+  border: 1px solid #b8a7a7;
+}
 .productTopSec {
   height: 100%;
   display: flex;
@@ -380,20 +388,26 @@
 .product-detail-company-tab-sec .our-solution-card {
   text-align: center;
   box-shadow: none;
-  padding: 6%;
+  /* padding: 6%; */
+  padding: 0;
   background: none;
   margin-top: 10px;
 }
 .product-detail-company-tab-sec .our-solution-card img {
   margin: 0 auto 0;
-  width: 55%;
+  /* width: 55%; */
+  width: 180px;
 }
 .product-detail-company-tab-sec .slick-slide {
   margin: 0 25px;
 }
 .company-business-slider-for-product-detail {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  /* display: grid;
+  grid-template-columns: 1fr 1fr 1fr; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 .company-business-slider-for-product-detail p {
   text-align: center;
@@ -500,7 +514,7 @@
   display: none;
 }
 .ProductDetailPage .product-detail-solution-card p {
-  margin-top: 4%;
+  /* margin-top: 4%; */
   text-align: center;
 }
 .productDetailSliderMain .enquire-btn-for-mobile {

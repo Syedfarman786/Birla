@@ -138,7 +138,7 @@ const ProductCard = ({
 
                           {item.template === "product" && (
                             <Link href={`/${item.slug}`} className="main-btn">
-                              Enquire now
+                              Know more
                             </Link>
                           )}
 
@@ -147,7 +147,7 @@ const ProductCard = ({
                               href={`${productData.slug}/${item.slug}`}
                               className="main-btn"
                             >
-                              Enquire now
+                              Know more
                             </Link>
                           )}
 
@@ -156,7 +156,7 @@ const ProductCard = ({
                               href={`${productData.slug}/${item.slug}`}
                               className="main-btn"
                             >
-                              Enquire now
+                              Know more
                             </Link>
                           )}
                         </div>
@@ -199,7 +199,7 @@ const ProductCard = ({
                         href={`/${productData?.productAndCategory[0]?.slug}`}
                         className="main-btn"
                       >
-                        Enquire now
+                        Know more
                       </Link>
                     )}
 
@@ -209,7 +209,7 @@ const ProductCard = ({
                         href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
                         className="main-btn"
                       >
-                        Enquire now
+                        Know more
                       </Link>
                     )}
 
@@ -219,7 +219,7 @@ const ProductCard = ({
                         href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
                         className="main-btn"
                       >
-                        Enquire now
+                        Know more
                       </Link>
                     )}
                   </div>
@@ -257,7 +257,7 @@ const ProductCard = ({
 
                         {item.template === "product" && (
                           <Link href={`/${item.slug}`} className="main-btn">
-                            Enquire now
+                            Know more
                           </Link>
                         )}
 
@@ -266,7 +266,7 @@ const ProductCard = ({
                             href={`${productData.slug}/${item.slug}`}
                             className="main-btn"
                           >
-                            Enquire now
+                            Know more
                           </Link>
                         )}
 
@@ -275,7 +275,7 @@ const ProductCard = ({
                             href={`${productData.slug}/${item.slug}`}
                             className="main-btn"
                           >
-                            Enquire now
+                            Know more
                           </Link>
                         )}
                       </div>

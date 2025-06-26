@@ -118,13 +118,13 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                         )
                       )}
                       {/* <a href="#" className="main-btn">
-                        Enquire now
+                        Know more
                       </a> */}
                       <Link
                         href={`/${item.slug}`}
                         className="main-btn bg-white"
                       >
-                        Enquire now
+                        Know more
                       </Link>
                     </div>
                   </div>
@@ -153,10 +153,10 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                       )
                     )}
                     {/* <a href="#" className="main-btn">
-                        Enquire now
+                        Know more
                       </a> */}
                     <Link href={`/${item.slug}`} className="main-btn">
-                      Enquire now
+                      Know more
                     </Link>
                   </div>
                 </div>
