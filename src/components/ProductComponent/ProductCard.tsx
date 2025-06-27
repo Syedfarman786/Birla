@@ -108,7 +108,10 @@ const ProductCard = ({
     <section className="about-page-center-mode-slider-sec productListings charminar-slider-sec mb-20">
       <div className="charminar-slider-sec-main">
         <div className="container_">
-          <p className="pagination-content">{productData?.description}</p>
+          {/* <p
+            className="pagination-content"
+            dangerouslySetInnerHTML={{ __html: productData?.description || "" }}
+          ></p> */}
           <div className="sub-category-card-listing">
             {isMobile ? (
               productData?.productAndCategory?.length > 1 ? (

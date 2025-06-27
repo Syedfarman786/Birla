@@ -42,6 +42,19 @@ const SolutionScreen = ({ categoryData }: IPropsCategoryData) => {
       {/* <ProductListing productData={categoryData?.data} /> */}
       {/* {console.log(categoryData?.data, "productAndCategory")} */}
 
+      {categoryData?.data?.description && (
+        <div className="charminar-slider-sec-main">
+          <div className="container_">
+            <p
+              className="pagination-content"
+              dangerouslySetInnerHTML={{
+                __html: categoryData?.data?.description || "",
+              }}
+            ></p>
+          </div>
+        </div>
+      )}
+
       <ProductCard isParent={true} productData={categoryData?.data} />
 
       <CharminarPromiseSec promiseData={categoryData?.data.promise} />
