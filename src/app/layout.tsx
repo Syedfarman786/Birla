@@ -9,6 +9,7 @@ import Footer from "@/components/HeaderFooter/Footer";
 import Header from "@/components/HeaderFooter/Header";
 import Link from "next/link";
 import PopUp from "@/components/HomeComponents/PopUp";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 // export const dynamic = 'force-dynamic';
 
@@ -171,12 +172,15 @@ export default async function RootLayout({
           websiteLogo2={settingsData?.data.websiteLogo2}
           header={settingsData?.data.header}
         />
-        <Link
+        {/* <Link
           href={settingsData?.data.reachUsButtonLink || ""}
           className="fixes-label"
         >
           {settingsData?.data.reachUsButtonName}
-        </Link>
+        </Link> */}
+
+        <WhatsAppIcon whatsapp={settingsData?.data?.social?.whatsapp} />
+
         <PopUp settingsData={settingsData} />
 
         {/* CLIENT COMPONENTS (like cookie popup) */}

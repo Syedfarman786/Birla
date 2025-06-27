@@ -10,10 +10,14 @@ import { useEffect, useState } from "react";
 // import PopUp from "@/components/HomeComponents/PopUp";
 import AlertPopUp from "@/components/HomeComponents/AlertPopUp";
 
-export default function ClientLayout({ children }: { children: React.ReactNode }) {
+export default function ClientLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   // const [settingsData, setSettingsData] = useState<Settings | null>(null);
   const [showCookieAlert, setShowCookieAlert] = useState(false);
-  
+
   // const getSettingsData = async () => {
   //   try {
   //     const response = await PageService.getPageContent<Settings>("/setting");
@@ -24,21 +28,20 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   // };
 
   const getCookie = (name: string) => {
-    const cookies = document.cookie.split('; ');
+    const cookies = document.cookie.split("; ");
     const cookie = cookies.find((row) => row.startsWith(`${name}=`));
-    return cookie ? cookie.split('=')[1] : null;
+    return cookie ? cookie.split("=")[1] : null;
   };
-  
+
   useEffect(() => {
     // getSettingsData();
 
-    const userConsent = getCookie('userConsent');
+    const userConsent = getCookie("userConsent");
 
-    const consent = localStorage.getItem('userConsent');
+    const consent = localStorage.getItem("userConsent");
 
-    if(!userConsent){
-
-      if (consent === 'accepted' || consent === 'rejected') {
+    if (!userConsent) {
+      if (consent === "accepted" || consent === "rejected") {
         setShowCookieAlert(false);
       } else {
         const timer = setTimeout(() => {
@@ -46,11 +49,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         }, 3000);
         return () => clearTimeout(timer);
       }
-      
     }
     return;
   }, []);
-
 
   return (
     <>
@@ -67,8 +68,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
       {children}
 
-      {showCookieAlert && <AlertPopUp showCookieAlert={showCookieAlert} setShowCookieAlert={setShowCookieAlert} />}
-      
+      {showCookieAlert && (
+        <AlertPopUp
+          showCookieAlert={showCookieAlert}
+          setShowCookieAlert={setShowCookieAlert}
+        />
+      )}
+
       {/* <Footer
         footer1={settingsData?.data.footer1}
         footer3={settingsData?.data.footer3}
