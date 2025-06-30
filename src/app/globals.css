@@ -837,5 +837,11 @@ svg.rotate {
 .forCategoyFullWidth .slider-right-btn {
   right: -5%;
 }
+.forGridSecRoofs {
+  gap: 40px;
+}
+.forGridSecRoofs .change-product-card-color {
+  width: 23%;
+}
 
 /* Css only for production end */

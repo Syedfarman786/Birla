@@ -261,9 +261,9 @@ const ProductCard = ({
                 className="forCategoyFullWidth"
               >
                 {isParent ? (
-                  <Slider {...desktopSliderSettings}>
-                    {productData?.productAndCategory.map((item, index) => {
-                      return (
+                  productData?.productAndCategory.length > 4 ? (
+                    <Slider {...desktopSliderSettings}>
+                      {productData.productAndCategory.map((item, index) => (
                         <div
                           className="change-product-card-color our-solution-card w-[100%]"
                           key={index}
@@ -271,11 +271,6 @@ const ProductCard = ({
                           <img src={item.thumbnail} />
                           <div>
                             <h3>{item.title}</h3>
-                            {/* <p>{item.shortDescription}</p> */}
-
-                            {/* {item.shortDescription && (
-                          <p>{trimToTwoLines(item.shortDescription)}</p>
-                        )} */}
 
                             {item.label ? (
                               <p>{item.label}</p>
@@ -290,45 +285,42 @@ const ProductCard = ({
                                 />
                               )
                             )}
+                          </div>
+                        </div>
+                      ))}
+                    </Slider>
+                  ) : (
+                    <div className="flex justify-center gap-4 forGridSecRoofs">
+                      {productData.productAndCategory.map((item, index) => (
+                        <div
+                          className="change-product-card-color our-solution-card w-[100%]"
+                          key={index}
+                        >
+                          <img src={item.thumbnail} />
+                          <div>
+                            <h3>{item.title}</h3>
 
-                            {!isParent && (
-                              <>
-                                {item.template === "product" && (
-                                  <Link
-                                    href={`/${item.slug}`}
-                                    className="main-btn"
-                                  >
-                                    Know more
-                                  </Link>
-                                )}
-
-                                {item.template === "subcategory" && (
-                                  <Link
-                                    href={`${productData.slug}/${item.slug}`}
-                                    className="main-btn"
-                                  >
-                                    Know more
-                                  </Link>
-                                )}
-
-                                {item.template === "childcategory" && (
-                                  <Link
-                                    href={`${productData.slug}/${item.slug}`}
-                                    className="main-btn"
-                                  >
-                                    Know more
-                                  </Link>
-                                )}
-                              </>
+                            {item.label ? (
+                              <p>{item.label}</p>
+                            ) : (
+                              item.shortDescription && (
+                                <p
+                                  dangerouslySetInnerHTML={{
+                                    __html: trimToTwoLines(
+                                      item.shortDescription
+                                    ),
+                                  }}
+                                />
+                              )
                             )}
                           </div>
                         </div>
-                      );
-                    })}
-                  </Slider>
+                      ))}
+                    </div>
+                  )
                 ) : (
-                  productData?.productAndCategory.map((item, index) => {
-                    return (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {productData?.productAndCategory.map((item, index) => (
                       <div
                         className="change-product-card-color our-solution-card w-[100%]"
                         key={index}
@@ -336,11 +328,6 @@ const ProductCard = ({
                         <img src={item.thumbnail} />
                         <div>
                           <h3>{item.title}</h3>
-                          {/* <p>{item.shortDescription}</p> */}
-
-                          {/* {item.shortDescription && (
-                        <p>{trimToTwoLines(item.shortDescription)}</p>
-                      )} */}
 
                           {item.label ? (
                             <p>{item.label}</p>
@@ -354,40 +341,24 @@ const ProductCard = ({
                             )
                           )}
 
-                          {!isParent && (
-                            <>
-                              {item.template === "product" && (
-                                <Link
-                                  href={`/${item.slug}`}
-                                  className="main-btn"
-                                >
-                                  Know more
-                                </Link>
-                              )}
-
-                              {item.template === "subcategory" && (
-                                <Link
-                                  href={`${productData.slug}/${item.slug}`}
-                                  className="main-btn"
-                                >
-                                  Know more
-                                </Link>
-                              )}
-
-                              {item.template === "childcategory" && (
-                                <Link
-                                  href={`${productData.slug}/${item.slug}`}
-                                  className="main-btn"
-                                >
-                                  Know more
-                                </Link>
-                              )}
-                            </>
+                          {item.template === "product" && (
+                            <Link href={`/${item.slug}`} className="main-btn">
+                              Know more
+                            </Link>
+                          )}
+                          {(item.template === "subcategory" ||
+                            item.template === "childcategory") && (
+                            <Link
+                              href={`${productData.slug}/${item.slug}`}
+                              className="main-btn"
+                            >
+                              Know more
+                            </Link>
                           )}
                         </div>
                       </div>
-                    );
-                  })
+                    ))}
+                  </div>
                 )}
               </div>
             )}
