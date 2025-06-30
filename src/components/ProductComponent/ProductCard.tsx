@@ -6,6 +6,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { SubCategoryData } from "@/services/types/subCategoryPageType";
 import { ProductAndCategoryResponse } from "@/services/types/ProductCardType";
 import Link from "next/link";
+import PopupForm from "../CategoryComponent/PopUpForm";
 
 interface IPropsProduct {
   isParent?: boolean;
@@ -97,7 +98,7 @@ const ProductCard = ({
   };
 
   const desktopSliderSettings = {
-    slidesToShow: 3,
+    slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2500,
@@ -151,28 +152,35 @@ const ProductCard = ({
                             )
                           )}
 
-                          {item.template === "product" && (
-                            <Link href={`/${item.slug}`} className="main-btn">
-                              Know more
-                            </Link>
-                          )}
+                          {!isParent && (
+                            <>
+                              {item.template === "product" && (
+                                <Link
+                                  href={`/${item.slug}`}
+                                  className="main-btn"
+                                >
+                                  Know more
+                                </Link>
+                              )}
 
-                          {item.template === "subcategory" && (
-                            <Link
-                              href={`${productData.slug}/${item.slug}`}
-                              className="main-btn"
-                            >
-                              Know more
-                            </Link>
-                          )}
+                              {item.template === "subcategory" && (
+                                <Link
+                                  href={`${productData.slug}/${item.slug}`}
+                                  className="main-btn"
+                                >
+                                  Know more
+                                </Link>
+                              )}
 
-                          {item.template === "childcategory" && (
-                            <Link
-                              href={`${productData.slug}/${item.slug}`}
-                              className="main-btn"
-                            >
-                              Know more
-                            </Link>
+                              {item.template === "childcategory" && (
+                                <Link
+                                  href={`${productData.slug}/${item.slug}`}
+                                  className="main-btn"
+                                >
+                                  Know more
+                                </Link>
+                              )}
+                            </>
                           )}
                         </div>
                       </div>
@@ -208,40 +216,47 @@ const ProductCard = ({
                       )
                     )}
 
-                    {productData?.productAndCategory[0]?.template ===
-                      "product" && (
-                      <Link
-                        href={`/${productData?.productAndCategory[0]?.slug}`}
-                        className="main-btn"
-                      >
-                        Know more
-                      </Link>
-                    )}
+                    {!isParent && (
+                      <>
+                        {productData?.productAndCategory[0]?.template ===
+                          "product" && (
+                          <Link
+                            href={`/${productData?.productAndCategory[0]?.slug}`}
+                            className="main-btn"
+                          >
+                            Know more
+                          </Link>
+                        )}
 
-                    {productData?.productAndCategory[0]?.template ===
-                      "subcategory" && (
-                      <Link
-                        href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
-                        className="main-btn"
-                      >
-                        Know more
-                      </Link>
-                    )}
+                        {productData?.productAndCategory[0]?.template ===
+                          "subcategory" && (
+                          <Link
+                            href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
+                            className="main-btn"
+                          >
+                            Know more
+                          </Link>
+                        )}
 
-                    {productData?.productAndCategory[0]?.template ===
-                      "childcategory" && (
-                      <Link
-                        href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
-                        className="main-btn"
-                      >
-                        Know more
-                      </Link>
+                        {productData?.productAndCategory[0]?.template ===
+                          "childcategory" && (
+                          <Link
+                            href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
+                            className="main-btn"
+                          >
+                            Know more
+                          </Link>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
               )
             ) : (
-              <div id="solution-slider-mode-slider3" className="">
+              <div
+                id="solution-slider-mode-slider3"
+                className="forCategoyFullWidth"
+              >
                 {isParent ? (
                   <Slider {...desktopSliderSettings}>
                     {productData?.productAndCategory.map((item, index) => {
@@ -273,28 +288,35 @@ const ProductCard = ({
                               )
                             )}
 
-                            {item.template === "product" && (
-                              <Link href={`/${item.slug}`} className="main-btn">
-                                Know more
-                              </Link>
-                            )}
+                            {!isParent && (
+                              <>
+                                {item.template === "product" && (
+                                  <Link
+                                    href={`/${item.slug}`}
+                                    className="main-btn"
+                                  >
+                                    Know more
+                                  </Link>
+                                )}
 
-                            {item.template === "subcategory" && (
-                              <Link
-                                href={`${productData.slug}/${item.slug}`}
-                                className="main-btn"
-                              >
-                                Know more
-                              </Link>
-                            )}
+                                {item.template === "subcategory" && (
+                                  <Link
+                                    href={`${productData.slug}/${item.slug}`}
+                                    className="main-btn"
+                                  >
+                                    Know more
+                                  </Link>
+                                )}
 
-                            {item.template === "childcategory" && (
-                              <Link
-                                href={`${productData.slug}/${item.slug}`}
-                                className="main-btn"
-                              >
-                                Know more
-                              </Link>
+                                {item.template === "childcategory" && (
+                                  <Link
+                                    href={`${productData.slug}/${item.slug}`}
+                                    className="main-btn"
+                                  >
+                                    Know more
+                                  </Link>
+                                )}
+                              </>
                             )}
                           </div>
                         </div>
@@ -329,28 +351,35 @@ const ProductCard = ({
                             )
                           )}
 
-                          {item.template === "product" && (
-                            <Link href={`/${item.slug}`} className="main-btn">
-                              Know more
-                            </Link>
-                          )}
+                          {!isParent && (
+                            <>
+                              {item.template === "product" && (
+                                <Link
+                                  href={`/${item.slug}`}
+                                  className="main-btn"
+                                >
+                                  Know more
+                                </Link>
+                              )}
 
-                          {item.template === "subcategory" && (
-                            <Link
-                              href={`${productData.slug}/${item.slug}`}
-                              className="main-btn"
-                            >
-                              Know more
-                            </Link>
-                          )}
+                              {item.template === "subcategory" && (
+                                <Link
+                                  href={`${productData.slug}/${item.slug}`}
+                                  className="main-btn"
+                                >
+                                  Know more
+                                </Link>
+                              )}
 
-                          {item.template === "childcategory" && (
-                            <Link
-                              href={`${productData.slug}/${item.slug}`}
-                              className="main-btn"
-                            >
-                              Know more
-                            </Link>
+                              {item.template === "childcategory" && (
+                                <Link
+                                  href={`${productData.slug}/${item.slug}`}
+                                  className="main-btn"
+                                >
+                                  Know more
+                                </Link>
+                              )}
+                            </>
                           )}
                         </div>
                       </div>
@@ -360,6 +389,10 @@ const ProductCard = ({
               </div>
             )}
           </div>
+
+          {isParent && (
+            <PopupForm options={["General", "Support", "Sales", "Feedback"]} />
+          )}
 
           {!isParent && (
             <Link

@@ -809,6 +809,7 @@ svg.rotate {
   font-size: 13px;
 }
 
+/* Css only for production start */
 .removeKeyClientBgColor {
   background-color: white !important;
   display: flex !important;
@@ -827,3 +828,14 @@ svg.rotate {
 .charminar-slider-sec .change-product-card-color {
   background-color: white !important;
 }
+.forCategoyFullWidth {
+  width: 100% !important;
+}
+.forCategoyFullWidth .slider-left-btn {
+  left: -5%;
+}
+.forCategoyFullWidth .slider-right-btn {
+  right: -5%;
+}
+
+/* Css only for production end */

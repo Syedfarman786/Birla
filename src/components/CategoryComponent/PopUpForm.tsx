@@ -149,7 +149,7 @@ const PopupForm = ({ options }: any) => {
     <div>
       {isOpen && (
         <div
-          className="bg-[rgba(0,_0,_0,_0.7)] w-full h-full fixed top-0 flex justify-center items-center z-[9999999]"
+          className="bg-[rgba(0,_0,_0,_0.7)] w-full h-full fixed top-0 flex justify-center items-center z-[9999999] left-0"
           onClick={closePopup}
         >
           <div
