@@ -131,7 +131,10 @@ const ProductCard = ({
                 <Slider {...settings}>
                   {productData?.productAndCategory.map((item, index) => {
                     return (
-                      <div className="our-solution-card w-[100%]" key={index}>
+                      <div
+                        className="our-solution-card change-product-card-color w-[100%]"
+                        key={index}
+                      >
                         <img src={item.thumbnail} />
                         <div>
                           <h3>{item.title}</h3>
@@ -188,7 +191,7 @@ const ProductCard = ({
                   })}
                 </Slider>
               ) : (
-                <div className="our-solution-card w-[100%]">
+                <div className="our-solution-card change-product-card-color w-[100%]">
                   <img src={productData?.productAndCategory?.[0]?.thumbnail} />
                   <div>
                     <h3>{productData?.productAndCategory?.[0]?.title}</h3>
