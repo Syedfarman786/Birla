@@ -808,3 +808,22 @@ svg.rotate {
   color: #707070;
   font-size: 13px;
 }
+
+.removeKeyClientBgColor {
+  background-color: white !important;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+
+.soluionSliderCardSec .slider-left-btn {
+  transform: unset;
+}
+
+.soluionSliderCardSec .slider-right-btn {
+  transform: unset;
+}
+
+.charminar-slider-sec .change-product-card-color {
+  background-color: white !important;
+}
