@@ -42,6 +42,8 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
         areaOfUsageDetails={productData.data.areaOfUsageDetails}
         brochure={productData.data.brochure}
         technicalDataSheet={productData.data.technicalDataSheet}
+        externalButtonName={productData.data.externalButtonName}
+        externalButtonLink={productData.data.externalButtonLink}
       />
 
       {productData?.data?.features?.status == "1" && (

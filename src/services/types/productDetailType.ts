@@ -75,10 +75,11 @@ export interface ProductDetailDataItem {
   sizeDetails: string | null;
   standardSpecificationDetails: string | null;
   areaOfUsageDetails: string | null;
-
   areaOfUsage: string;
   brochure: string | null;
   technicalDataSheet: string | null;
+  externalButtonName: string | null;
+  externalButtonLink: string | null;
   image1: string;
   image2: string;
   image3: string;

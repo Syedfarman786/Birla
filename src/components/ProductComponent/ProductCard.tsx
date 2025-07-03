@@ -319,7 +319,11 @@ const ProductCard = ({
                     </div>
                   )
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div
+                    className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 ${
+                      !isParent ? "subcategory" : ""
+                    }`}
+                  >
                     {productData?.productAndCategory.map((item, index) => (
                       <div
                         className="change-product-card-color our-solution-card w-[100%]"

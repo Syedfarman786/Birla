@@ -20,6 +20,8 @@ interface IPropsProductIntroSection {
   areaOfUsageDetails: string | null;
   brochure?: string | null;
   technicalDataSheet?: string | null;
+  externalButtonName?: string | null;
+  externalButtonLink?: string | null;
 }
 
 const ProductDetailSlider = ({
@@ -38,6 +40,8 @@ const ProductDetailSlider = ({
   areaOfUsageDetails,
   brochure,
   technicalDataSheet,
+  externalButtonName,
+  externalButtonLink,
 }: IPropsProductIntroSection) => {
   // Create a ref for the slider
   const mainSliderRef = useRef<Slider>(null);
@@ -329,6 +333,12 @@ const ProductDetailSlider = ({
                     </svg>
                     Technical Data Sheet
                   </div>
+                </Link>
+              )}
+
+              {externalButtonName && externalButtonLink && (
+                <Link href={externalButtonLink} target="_blank">
+                  <div className="btn">{externalButtonName}</div>
                 </Link>
               )}
             </div>

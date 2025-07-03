@@ -575,6 +575,9 @@ svg.rotate {
     --font-28px: 22px;
     --font-20px: 14px;
   }
+  .subcategory .change-product-card-color p {
+    min-height: auto;
+  }
   .banner-slide-content {
     width: 86% !important;
     margin: auto !important;
@@ -842,6 +845,13 @@ svg.rotate {
 }
 .forGridSecRoofs .change-product-card-color {
   width: 23%;
+}
+
+.subcategory .change-product-card-color {
+  background-color: #ece9e4 !important;
+}
+.subcategory .change-product-card-color p {
+  min-height: 52px;
 }
 
 /* Css only for production end */
