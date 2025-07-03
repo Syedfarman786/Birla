@@ -575,6 +575,9 @@ svg.rotate {
     --font-28px: 22px;
     --font-20px: 14px;
   }
+  .related-prod-section .our-solution-card h3 {
+    min-height: auto !important;
+  }
   .subcategory .change-product-card-color p {
     min-height: auto;
   }
@@ -852,6 +855,9 @@ svg.rotate {
 }
 .subcategory .change-product-card-color p {
   min-height: 52px;
+}
+.related-prod-section .our-solution-card h3 {
+  min-height: 72px !important;
 }
 
 /* Css only for production end */

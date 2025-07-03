@@ -97,7 +97,10 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
             {relatedProduct?.heading || "Related Products"}
           </h2>
           {relatedProduct.products?.length > 1 ? (
-            <div id="solution-slider-mode-slider3">
+            <div
+              id="solution-slider-mode-slider3"
+              className="related-prod-section"
+            >
               <Slider {...settings}>
                 {relatedProduct.products.map((item, index) => (
                   <div key={index} className="our-solution-card">
@@ -134,6 +137,7 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
           ) : (
             <div
               id="solution-slider-mode-slider3"
+              className="related-prod-section"
               style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}
             >
               {relatedProduct.products.map((item, index) => (
