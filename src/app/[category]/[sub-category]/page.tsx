@@ -75,6 +75,20 @@ const SubCategory = () => {
         status={data?.status}
       />
       <AboutPagePagination items={breadcrumbData} />
+
+      {data?.data?.description && (
+        <div className="charminar-slider-sec-main">
+          <div className="container_">
+            <p
+              className="pagination-content"
+              dangerouslySetInnerHTML={{
+                __html: data?.data?.description || "",
+              }}
+            ></p>
+          </div>
+        </div>
+      )}
+
       {/* <ProductListing productData={data?.data} /> */}
       <ProductCard
         backTitle={data?.data?.categoryTitle}
