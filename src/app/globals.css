@@ -773,8 +773,9 @@ svg.rotate {
 .floating_btn {
   position: fixed;
   bottom: 30px;
-  left: 5%;
+  /* left: 5%; */
   /* right: 30px; */
+  right: 0px;
   width: 100px;
   height: 100px;
   display: flex;
@@ -801,7 +802,7 @@ svg.rotate {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
+  /* animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1); */
   box-shadow: 0 0 0 0 #42db87;
   font-weight: normal;
   font-family: sans-serif;
@@ -858,6 +859,19 @@ svg.rotate {
 }
 .related-prod-section .our-solution-card h3 {
   min-height: 72px !important;
+}
+
+.single-thumb-img img {
+  background: #eceae4;
+  margin: 0 5px;
+  border: 1px solid #b8a7a7;
+}
+
+.disable-slider-transform .slick-track {
+  transform: none !important;
+}
+.productBottomSec img {
+  margin-bottom: 0 !important;
 }
 
 /* Css only for production end */

@@ -97,6 +97,7 @@ export interface ProductDetailDataItem {
   subcategoryTitle: string;
   images: string[];
   meta: Meta;
+  redirectSlug: string | null;
 }
 
 export interface ProductDetailData {

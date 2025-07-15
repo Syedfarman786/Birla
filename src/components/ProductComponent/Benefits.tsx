@@ -89,7 +89,7 @@ const Benefits = ({ benefits }: IPropsBenefitData) => {
   return (
     <section className="state-sec-main ProductDetailBenefitSec adjustMobileSlider">
       <div className="container_">
-        <h2 className="text-center mb-[60px] uppercase">{benefits?.heading}</h2>
+        <h2 className="text-center mb-[60px]">{benefits?.heading}</h2>
         {/* {isMobile ? ( */}
 
         {!isMobile ? (

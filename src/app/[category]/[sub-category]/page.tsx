@@ -80,7 +80,7 @@ const SubCategory = () => {
         <div className="charminar-slider-sec-main">
           <div className="container_">
             <p
-              className="pagination-content"
+              className="pagination-content text-center"
               dangerouslySetInnerHTML={{
                 __html: data?.data?.description || "",
               }}

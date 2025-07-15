@@ -130,7 +130,53 @@ const ProductCard = ({
               productData?.productAndCategory?.length > 1 ? (
                 <Slider {...settings}>
                   {productData?.productAndCategory.map((item, index) => {
-                    return (
+                    const getLinkHref = () => {
+                      if (item.template === "product") return `/${item.slug}`;
+                      if (
+                        item.template === "subcategory" ||
+                        item.template === "childcategory"
+                      )
+                        return `${productData.slug}/${item.slug}`;
+                      return "#";
+                    };
+
+                    const shouldLink =
+                      !isParent &&
+                      (item.template === "product" ||
+                        item.template === "subcategory" ||
+                        item.template === "childcategory");
+
+                    const linkHref = getLinkHref();
+
+                    return shouldLink ? (
+                      <Link href={linkHref} key={index} className="block">
+                        <div className="our-solution-card change-product-card-color w-[100%] cursor-pointer">
+                          <img src={item.thumbnail} />
+                          <div>
+                            <h3>{item.title}</h3>
+
+                            {item.label ? (
+                              <p>{item.label}</p>
+                            ) : (
+                              item.shortDescription && (
+                                <p
+                                  dangerouslySetInnerHTML={{
+                                    __html: trimToTwoLines(
+                                      item.shortDescription
+                                    ),
+                                  }}
+                                />
+                              )
+                            )}
+
+                            {/* Button styled span, inside full clickable link */}
+                            <Link className="main-btn" href={linkHref}>
+                              View Details
+                            </Link>
+                          </div>
+                        </div>
+                      </Link>
+                    ) : (
                       <div
                         className="our-solution-card change-product-card-color w-[100%]"
                         key={index}
@@ -138,10 +184,6 @@ const ProductCard = ({
                         <img src={item.thumbnail} />
                         <div>
                           <h3>{item.title}</h3>
-                          {/* <p>{item.shortDescription}</p> */}
-                          {/* {item.shortDescription && (
-                            <p>{trimToTwoLines(item.shortDescription)}</p>
-                          )} */}
 
                           {item.label ? (
                             <p>{item.label}</p>
@@ -153,37 +195,6 @@ const ProductCard = ({
                                 }}
                               />
                             )
-                          )}
-
-                          {!isParent && (
-                            <>
-                              {item.template === "product" && (
-                                <Link
-                                  href={`/${item.slug}`}
-                                  className="main-btn"
-                                >
-                                  Know more
-                                </Link>
-                              )}
-
-                              {item.template === "subcategory" && (
-                                <Link
-                                  href={`${productData.slug}/${item.slug}`}
-                                  className="main-btn"
-                                >
-                                  Know more
-                                </Link>
-                              )}
-
-                              {item.template === "childcategory" && (
-                                <Link
-                                  href={`${productData.slug}/${item.slug}`}
-                                  className="main-btn"
-                                >
-                                  Know more
-                                </Link>
-                              )}
-                            </>
                           )}
                         </div>
                       </div>
@@ -227,7 +238,7 @@ const ProductCard = ({
                             href={`/${productData?.productAndCategory[0]?.slug}`}
                             className="main-btn"
                           >
-                            Know more
+                            View Details
                           </Link>
                         )}
 
@@ -237,7 +248,7 @@ const ProductCard = ({
                             href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
                             className="main-btn"
                           >
-                            Know more
+                            View Details
                           </Link>
                         )}
 
@@ -247,7 +258,7 @@ const ProductCard = ({
                             href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
                             className="main-btn"
                           >
-                            Know more
+                            View Details
                           </Link>
                         )}
                       </>
@@ -324,44 +335,52 @@ const ProductCard = ({
                       !isParent ? "subcategory" : ""
                     }`}
                   >
-                    {productData?.productAndCategory.map((item, index) => (
-                      <div
-                        className="change-product-card-color our-solution-card w-[100%]"
-                        key={index}
-                      >
-                        <img src={item.thumbnail} />
-                        <div>
-                          <h3>{item.title}</h3>
+                    {productData?.productAndCategory.map((item, index) => {
+                      // Determine the href based on template
+                      const getLinkHref = () => {
+                        if (item.template === "product") return `/${item.slug}`;
+                        if (
+                          item.template === "subcategory" ||
+                          item.template === "childcategory"
+                        )
+                          return `${productData.slug}/${item.slug}`;
+                        return "#";
+                      };
 
-                          {item.label ? (
-                            <p>{item.label}</p>
-                          ) : (
-                            item.shortDescription && (
-                              <p
-                                dangerouslySetInnerHTML={{
-                                  __html: trimToTwoLines(item.shortDescription),
-                                }}
-                              />
-                            )
-                          )}
+                      return (
+                        <Link
+                          href={getLinkHref()}
+                          key={index}
+                          className="block"
+                        >
+                          <div className="change-product-card-color our-solution-card w-[100%] cursor-pointer">
+                            <img src={item.thumbnail} />
+                            <div>
+                              <h3>{item.title}</h3>
 
-                          {item.template === "product" && (
-                            <Link href={`/${item.slug}`} className="main-btn">
-                              Know more
-                            </Link>
-                          )}
-                          {(item.template === "subcategory" ||
-                            item.template === "childcategory") && (
-                            <Link
-                              href={`${productData.slug}/${item.slug}`}
-                              className="main-btn"
-                            >
-                              Know more
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+                              {item.label ? (
+                                <p>{item.label}</p>
+                              ) : (
+                                item.shortDescription && (
+                                  <p
+                                    dangerouslySetInnerHTML={{
+                                      __html: trimToTwoLines(
+                                        item.shortDescription
+                                      ),
+                                    }}
+                                  />
+                                )
+                              )}
+
+                              {/* Use a styled <span> instead of <Link> since the outer div is already a link */}
+                              <Link className="main-btn" href={getLinkHref()}>
+                                View Details
+                              </Link>
+                            </div>
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </div>

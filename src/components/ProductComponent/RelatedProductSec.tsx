@@ -96,19 +96,56 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
           <h2 className="main-heading">
             {relatedProduct?.heading || "Related Products"}
           </h2>
-          {relatedProduct.products?.length > 1 ? (
+          {relatedProduct.products?.length > 2 ? (
             <div
               id="solution-slider-mode-slider3"
               className="related-prod-section"
             >
               <Slider {...settings}>
                 {relatedProduct.products.map((item, index) => (
+                  <Link key={index} href={`/${item.slug}`}>
+                    <div key={index} className="our-solution-card">
+                      <img src={item.thumbnail} />
+                      <div>
+                        <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
+                        {item.label ? (
+                          <p>{item.label}</p>
+                        ) : (
+                          item.shortDescription && (
+                            <p
+                              dangerouslySetInnerHTML={{
+                                __html: trimToTwoLines(item.shortDescription),
+                              }}
+                            />
+                          )
+                        )}
+                        {/* <a href="#" className="main-btn">
+                        View Details
+                      </a> */}
+                        <Link
+                          href={`/${item.slug}`}
+                          className="main-btn bg-white"
+                        >
+                          View Details
+                        </Link>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </Slider>
+            </div>
+          ) : (
+            <div
+              id="solution-slider-mode-slider3"
+              className="related-prod-section"
+              style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}
+            >
+              {relatedProduct.products.map((item, index) => (
+                <Link key={index} href={`/${item.slug}`}>
                   <div key={index} className="our-solution-card">
                     <img src={item.thumbnail} />
                     <div>
-                      <h3 className="lg:text-[26px] mt-5 uppercase">
-                        {item.title}
-                      </h3>
+                      <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
                       {item.label ? (
                         <p>{item.label}</p>
                       ) : (
@@ -121,49 +158,14 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                         )
                       )}
                       {/* <a href="#" className="main-btn">
-                        Know more
+                        View Details
                       </a> */}
-                      <Link
-                        href={`/${item.slug}`}
-                        className="main-btn bg-white"
-                      >
-                        Know more
+                      <Link href={`/${item.slug}`} className="main-btn">
+                        View Details
                       </Link>
                     </div>
                   </div>
-                ))}
-              </Slider>
-            </div>
-          ) : (
-            <div
-              id="solution-slider-mode-slider3"
-              className="related-prod-section"
-              style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}
-            >
-              {relatedProduct.products.map((item, index) => (
-                <div key={index} className="our-solution-card">
-                  <img src={item.thumbnail} />
-                  <div>
-                    <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
-                    {item.label ? (
-                      <p>{item.label}</p>
-                    ) : (
-                      item.shortDescription && (
-                        <p
-                          dangerouslySetInnerHTML={{
-                            __html: trimToTwoLines(item.shortDescription),
-                          }}
-                        />
-                      )
-                    )}
-                    {/* <a href="#" className="main-btn">
-                        Know more
-                      </a> */}
-                    <Link href={`/${item.slug}`} className="main-btn">
-                      Know more
-                    </Link>
-                  </div>
-                </div>
+                </Link>
               ))}
             </div>
           )}

@@ -116,12 +116,14 @@ const ProductDetailSlider = ({
     asNavFor: thumbnailSlider,
   };
 
+  const isSliderNeeded = images.length >= 4;
+
   const thumbnailSliderSettings = {
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: false,
     arrows: false,
-    infinite: true,
+    infinite: isSliderNeeded,
     speed: 300,
     autoplaySpeed: 5000,
     dots: false,
@@ -136,7 +138,7 @@ const ProductDetailSlider = ({
           <div className="productSlidercontainer">
             {/* main slider */}
             <div className="productSliderMain">
-              {images.length > 0 ? (
+              {images.length > 1 ? (
                 <Slider
                   ref={mainSliderRef}
                   {...mainSliderSettings}
@@ -164,7 +166,11 @@ const ProductDetailSlider = ({
               )}
             </div>
             {/* thumbnail slider */}
-            <div className="productSliderThumbnail">
+            <div
+              className={`productSliderThumbnail ${
+                images.length < 4 ? "disable-slider-transform" : ""
+              }`}
+            >
               {images.length > 0 ? (
                 <Slider
                   ref={thumbnailSliderRef}
@@ -182,7 +188,7 @@ const ProductDetailSlider = ({
                     ))}
                 </Slider>
               ) : (
-                <div className="thumb ThubnailSliderImage productBottomSec">
+                <div className="thumb ThubnailSliderImage productBottomSec single-thumb-img">
                   <img src={thumbnail} alt="" />
                 </div>
               )}

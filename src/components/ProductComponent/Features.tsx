@@ -98,7 +98,7 @@ const Features = ({ feature }: IPropsProductFeature) => {
   return (
     <section className="state-sec-main ProductDetailFeatures">
       <div className="container_">
-        <h2 className="text-center uppercase" style={{ marginBottom: "60px" }}>
+        <h2 className="text-center" style={{ marginBottom: "60px" }}>
           {feature.heading}
         </h2>
         {/* {feature.features.length > 0 && (

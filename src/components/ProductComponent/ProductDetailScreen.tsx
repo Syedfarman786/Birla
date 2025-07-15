@@ -70,8 +70,18 @@ const ProductDetailScreen = ({ productData }: IPropsProductData) => {
       )}
 
       <div className="lg:mb-20 mb-10">
-        <button
+        {/* <button
           onClick={() => router.back()}
+          className="main-btn product-detail-main-btn"
+        >
+          Go Back
+        </button> */}
+        <button
+          onClick={
+            productData?.data?.redirectSlug
+              ? () => router.push(`/${productData.data.redirectSlug}`)
+              : () => router.back()
+          }
           className="main-btn product-detail-main-btn"
         >
           Go Back
