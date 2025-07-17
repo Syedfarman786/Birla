@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Link from "next/link";
+import PopupForm from "../CategoryComponent/PopUpForm";
 
 interface IPropsProductIntroSection {
   thumbnail: string;
@@ -287,9 +288,13 @@ const ProductDetailSlider = ({
             <p>{areaOfUsage || "Home, factory, Bus stop, Warehouse, Gain"}</p> */}
 
             <div className="ProductDetailBtn">
-              <div className="btn active enquire-btn-for-desktop">
+              {/* <div className="btn active enquire-btn-for-desktop">
                 Enquire now
-              </div>
+              </div> */}
+              <PopupForm
+                options={["General", "Support", "Sales", "Feedback"]}
+                isDetail={true}
+              />
               {brochure && (
                 <Link href={brochure} target="_blank">
                   <div className="btn">

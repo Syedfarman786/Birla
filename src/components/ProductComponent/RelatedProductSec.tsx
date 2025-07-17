@@ -124,7 +124,7 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                       </a> */}
                         <Link
                           href={`/${item.slug}`}
-                          className="main-btn bg-white"
+                          className="main-btn hover:bg-[--red-color] hover:!text-white"
                         >
                           View Details
                         </Link>
@@ -138,19 +138,29 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
             <div
               id="solution-slider-mode-slider3"
               className="related-prod-section"
-              style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+              }}
             >
               {relatedProduct.products.map((item, index) => (
-                <Link key={index} href={`/${item.slug}`}>
+                <Link
+                  key={index}
+                  href={`/${item.slug}`}
+                  style={{ width: "33%" }}
+                >
                   <div key={index} className="our-solution-card">
                     <img src={item.thumbnail} />
                     <div>
-                      <h3 className="lg:text-[26px] mt-5">{item.title}</h3>
+                      <h3 className="lg:text-[26px] mt-5 heightAuto">
+                        {item.title}
+                      </h3>
                       {item.label ? (
-                        <p>{item.label}</p>
+                        <p style={{ minHeight: "auto" }}>{item.label}</p>
                       ) : (
                         item.shortDescription && (
                           <p
+                            style={{ minHeight: "auto" }}
                             dangerouslySetInnerHTML={{
                               __html: trimToTwoLines(item.shortDescription),
                             }}
@@ -160,7 +170,10 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
                       {/* <a href="#" className="main-btn">
                         View Details
                       </a> */}
-                      <Link href={`/${item.slug}`} className="main-btn">
+                      <Link
+                        href={`/${item.slug}`}
+                        className="main-btn hover:bg-[--red-color] hover:!text-white"
+                      >
                         View Details
                       </Link>
                     </div>

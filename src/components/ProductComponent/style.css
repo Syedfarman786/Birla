@@ -17,6 +17,10 @@
 .charminar-slider-sec .our-solution-card {
   /* background: #f9f9f9; */
   background: #ece9e4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .charminar-slider-sec .our-solution-card h3 {
   font-size: var(--font-24px);
@@ -555,6 +559,9 @@
   color: #6d6d6d;
   font-size: var(--font-19px);
   padding-bottom: 2%;
+}
+.related-prod-section .our-solution-card .heightAuto {
+  min-height: auto !important;
 }
 
 /* start media */

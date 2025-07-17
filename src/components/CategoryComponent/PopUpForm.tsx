@@ -109,7 +109,7 @@ interface ContactUsResponse {
 //     );
 // };
 
-const PopupForm = ({ options }: any) => {
+const PopupForm = ({ options, isDetail }: any) => {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -333,12 +333,20 @@ const PopupForm = ({ options }: any) => {
       )}
 
       <div
-        className="border border-[--red-color] text-lg xs:text-sm mx-auto justify-center text-[--red-color] flex py-4 xl:px-6 px-6 w-fit hover:bg-[--red-color] hover:text-white transition-all duration-300"
+        className={`cursor-pointer border border-[--red-color] text-lg xs:text-sm mx-auto justify-center flex w-fit ${
+          isDetail
+            ? "bg-[--red-color] hover:bg-white text-white hover:text-[--red-color] py-3 xl:px-4 px-4"
+            : "hover:bg-[--red-color] text-[--red-color] hover:text-white py-4 xl:px-6 px-6"
+        } transition-all duration-300`}
         onClick={openPopup}
       >
-        <Link href="#" className="text-inherit">
-          Know More
-        </Link>
+        {!isDetail ? (
+          <Link href="#" className="text-inherit">
+            Know More
+          </Link>
+        ) : (
+          "Enquire Now"
+        )}
       </div>
     </div>
   );

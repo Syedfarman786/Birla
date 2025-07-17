@@ -170,7 +170,10 @@ const ProductCard = ({
                             )}
 
                             {/* Button styled span, inside full clickable link */}
-                            <Link className="main-btn" href={linkHref}>
+                            <Link
+                              className="main-btn hover:bg-[--red-color] hover:!text-white"
+                              href={linkHref}
+                            >
                               View Details
                             </Link>
                           </div>
@@ -236,7 +239,7 @@ const ProductCard = ({
                           "product" && (
                           <Link
                             href={`/${productData?.productAndCategory[0]?.slug}`}
-                            className="main-btn"
+                            className="main-btn hover:bg-[--red-color] hover:!text-white"
                           >
                             View Details
                           </Link>
@@ -246,7 +249,7 @@ const ProductCard = ({
                           "subcategory" && (
                           <Link
                             href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
-                            className="main-btn"
+                            className="main-btn hover:bg-[--red-color] hover:!text-white"
                           >
                             View Details
                           </Link>
@@ -256,7 +259,7 @@ const ProductCard = ({
                           "childcategory" && (
                           <Link
                             href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
-                            className="main-btn"
+                            className="main-btn hover:bg-[--red-color] hover:!text-white"
                           >
                             View Details
                           </Link>
@@ -373,7 +376,10 @@ const ProductCard = ({
                               )}
 
                               {/* Use a styled <span> instead of <Link> since the outer div is already a link */}
-                              <Link className="main-btn" href={getLinkHref()}>
+                              <Link
+                                className="main-btn hover:bg-[--red-color] hover:!text-white"
+                                href={getLinkHref()}
+                              >
                                 View Details
                               </Link>
                             </div>
