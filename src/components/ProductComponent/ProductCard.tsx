@@ -275,66 +275,154 @@ const ProductCard = ({
                 className="forCategoyFullWidth"
               >
                 {isParent ? (
-                  productData?.productAndCategory.length > 4 ? (
-                    <Slider {...desktopSliderSettings}>
-                      {productData.productAndCategory.map((item, index) => (
-                        <div
-                          className="change-product-card-color our-solution-card w-[100%]"
-                          key={index}
-                        >
-                          <img src={item.thumbnail} />
-                          <div>
-                            <h3>{item.title}</h3>
+                  // productData?.productAndCategory.length > 4 ? (
+                  //   <Slider {...desktopSliderSettings}>
+                  //     {productData.productAndCategory.map((item, index) => (
+                  //       <div
+                  //         className="change-product-card-color our-solution-card w-[100%]"
+                  //         key={index}
+                  //       >
+                  //         <img src={item.thumbnail} />
+                  //         <div>
+                  //           <h3>{item.title}</h3>
 
-                            {item.label ? (
-                              <p>{item.label}</p>
-                            ) : (
-                              item.shortDescription && (
-                                <p
-                                  dangerouslySetInnerHTML={{
-                                    __html: trimToTwoLines(
-                                      item.shortDescription
-                                    ),
-                                  }}
-                                />
-                              )
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </Slider>
-                  ) : (
-                    <div className="flex justify-center gap-4 forGridSecRoofs">
-                      {productData.productAndCategory.map((item, index) => (
-                        <div
-                          className="change-product-card-color our-solution-card w-[100%]"
-                          key={index}
-                        >
-                          <img src={item.thumbnail} />
-                          <div>
-                            <h3>{item.title}</h3>
+                  //           {item.label ? (
+                  //             <p>{item.label}</p>
+                  //           ) : (
+                  //             item.shortDescription && (
+                  //               <p
+                  //                 dangerouslySetInnerHTML={{
+                  //                   __html: trimToTwoLines(
+                  //                     item.shortDescription
+                  //                   ),
+                  //                 }}
+                  //               />
+                  //             )
+                  //           )}
+                  //         </div>
+                  //       </div>
+                  //     ))}
+                  //   </Slider>
+                  // ) : (
+                  //   <div className="flex justify-center gap-4 forGridSecRoofs">
+                  //     {productData.productAndCategory.map((item, index) => (
+                  //       <div
+                  //         className="change-product-card-color our-solution-card w-[100%]"
+                  //         key={index}
+                  //       >
+                  //         <img src={item.thumbnail} />
+                  //         <div>
+                  //           <h3>{item.title}</h3>
 
-                            {item.label ? (
-                              <p>{item.label}</p>
-                            ) : (
-                              item.shortDescription && (
-                                <p
-                                  dangerouslySetInnerHTML={{
-                                    __html: trimToTwoLines(
-                                      item.shortDescription
-                                    ),
-                                  }}
-                                />
-                              )
-                            )}
+                  //           {item.label ? (
+                  //             <p>{item.label}</p>
+                  //           ) : (
+                  //             item.shortDescription && (
+                  //               <p
+                  //                 dangerouslySetInnerHTML={{
+                  //                   __html: trimToTwoLines(
+                  //                     item.shortDescription
+                  //                   ),
+                  //                 }}
+                  //               />
+                  //             )
+                  //           )}
+                  //         </div>
+                  //       </div>
+                  //     ))}
+                  //   </div>
+                  // )
+
+                  <div
+                    className={`flex justify-center flex-wrap gap-4 subcategory`}
+                  >
+                    {productData?.productAndCategory.map((item, index) => {
+                      {
+                        console.log(item?.externalLink, "externalLink");
+                      }
+                      // Determine the href based on template
+                      // const getLinkHref = () => {
+                      //   if (item.template === "product") return `/${item.slug}`;
+                      //   if (
+                      //     item.template === "subcategory" ||
+                      //     item.template === "childcategory"
+                      //   )
+                      //     return `${productData.slug}/${item.slug}`;
+                      //   return "#";
+                      // };
+
+                      const getLinkHref = () => {
+                        if (item.template === "product") {
+                          return `/${item.slug}`;
+                        }
+
+                        if (item.template === "subcategory") {
+                          if (item?.externalLink) {
+                            return item.externalLink;
+                          }
+                          return `${productData.slug}/${item.slug}`;
+                        }
+
+                        if (item.template === "childcategory") {
+                          return `${productData.slug}/${item.slug}`;
+                        }
+
+                        return "#";
+                      };
+
+                      return (
+                        <Link
+                          href={getLinkHref()}
+                          key={index}
+                          target={
+                            item.template === "subcategory" &&
+                            item?.externalLink
+                              ? "_blank"
+                              : "_self"
+                          }
+                          className="block w-full md:w-[32%] lg:w-[24%]"
+                        >
+                          <div className="change-product-card-color our-solution-card w-[100%] cursor-pointer">
+                            <img src={item.thumbnail} />
+                            <div>
+                              <h3>{item.title}</h3>
+
+                              {item.label ? (
+                                <p>{item.label}</p>
+                              ) : (
+                                item.shortDescription && (
+                                  <p
+                                    dangerouslySetInnerHTML={{
+                                      __html: trimToTwoLines(
+                                        item.shortDescription
+                                      ),
+                                    }}
+                                  />
+                                )
+                              )}
+
+                              {/* Use a styled <span> instead of <Link> since the outer div is already a link */}
+                              <Link
+                                className="main-btn hover:bg-[--red-color] hover:!text-white"
+                                href={getLinkHref()}
+                                target={
+                                  item.template === "subcategory" &&
+                                  item?.externalLink
+                                    ? "_blank"
+                                    : "_self"
+                                }
+                              >
+                                View Details
+                              </Link>
+                            </div>
                           </div>
-                        </div>
-                      ))}
-                    </div>
-                  )
+                        </Link>
+                      );
+                    })}
+                  </div>
                 ) : (
                   <div
-                    className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 ${
+                    className={`flex justify-center flex-wrap gap-4 ${
                       !isParent ? "subcategory" : ""
                     }`}
                   >
@@ -354,7 +442,7 @@ const ProductCard = ({
                         <Link
                           href={getLinkHref()}
                           key={index}
-                          className="block"
+                          className="block w-full md:w-[32%] lg:w-[24%]"
                         >
                           <div className="change-product-card-color our-solution-card w-[100%] cursor-pointer">
                             <img src={item.thumbnail} />
@@ -393,9 +481,9 @@ const ProductCard = ({
             )}
           </div>
 
-          {isParent && (
+          {/* {isParent && (
             <PopupForm options={["General", "Support", "Sales", "Feedback"]} />
-          )}
+          )} */}
 
           {!isParent && (
             <Link

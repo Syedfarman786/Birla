@@ -79,6 +79,7 @@ export interface ProductAndCategory {
   banner: string | null;
   label?: string | null;
   template: string;
+  externalLink?: string | null;
 }
 
 export interface Meta {
