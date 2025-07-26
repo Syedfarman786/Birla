@@ -98,7 +98,8 @@ const ProductCard = ({
   };
 
   const desktopSliderSettings = {
-    slidesToShow: 4,
+    // slidesToShow: 4,
+    slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2500,
@@ -130,26 +131,59 @@ const ProductCard = ({
               productData?.productAndCategory?.length > 1 ? (
                 <Slider {...settings}>
                   {productData?.productAndCategory.map((item, index) => {
+                    // const getLinkHref = () => {
+                    //   if (item.template === "product") return `/${item.slug}`;
+                    //   if (
+                    //     item.template === "subcategory" ||
+                    //     item.template === "childcategory"
+                    //   )
+                    //     return `${productData.slug}/${item.slug}`;
+                    //   return "#";
+                    // };
+
                     const getLinkHref = () => {
-                      if (item.template === "product") return `/${item.slug}`;
-                      if (
-                        item.template === "subcategory" ||
-                        item.template === "childcategory"
-                      )
+                      if (item.template === "product") {
+                        return `/${item.slug}`;
+                      }
+
+                      if (item.template === "subcategory") {
+                        if (item?.externalLink) {
+                          return item.externalLink;
+                        }
                         return `${productData.slug}/${item.slug}`;
+                      }
+
+                      if (item.template === "childcategory") {
+                        return `${productData.slug}/${item.slug}`;
+                      }
+
                       return "#";
                     };
 
+                    // const shouldLink =
+                    //   !isParent &&
+                    //   (item.template === "product" ||
+                    //     item.template === "subcategory" ||
+                    //     item.template === "childcategory");
+
                     const shouldLink =
-                      !isParent &&
-                      (item.template === "product" ||
-                        item.template === "subcategory" ||
-                        item.template === "childcategory");
+                      item.template === "product" ||
+                      item.template === "subcategory" ||
+                      item.template === "childcategory";
 
                     const linkHref = getLinkHref();
 
                     return shouldLink ? (
-                      <Link href={linkHref} key={index} className="block">
+                      <Link
+                        href={linkHref}
+                        target={
+                          item.template === "subcategory" && item?.externalLink
+                            ? "_blank"
+                            : "_self"
+                        }
+                        key={index}
+                        className="block"
+                      >
                         <div className="our-solution-card change-product-card-color w-[100%] cursor-pointer">
                           <img src={item.thumbnail} />
                           <div>
@@ -429,18 +463,33 @@ const ProductCard = ({
                     {productData?.productAndCategory.map((item, index) => {
                       // Determine the href based on template
                       const getLinkHref = () => {
-                        if (item.template === "product") return `/${item.slug}`;
-                        if (
-                          item.template === "subcategory" ||
-                          item.template === "childcategory"
-                        )
+                        if (item.template === "product") {
+                          return `/${item.slug}`;
+                        }
+
+                        if (item.template === "subcategory") {
+                          if (item?.externalLink) {
+                            return item.externalLink;
+                          }
                           return `${productData.slug}/${item.slug}`;
+                        }
+
+                        if (item.template === "childcategory") {
+                          return `${productData.slug}/${item.slug}`;
+                        }
+
                         return "#";
                       };
 
                       return (
                         <Link
                           href={getLinkHref()}
+                          target={
+                            item.template === "subcategory" &&
+                            item?.externalLink
+                              ? "_blank"
+                              : "_self"
+                          }
                           key={index}
                           className="block w-full md:w-[32%] lg:w-[24%]"
                         >

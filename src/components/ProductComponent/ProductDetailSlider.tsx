@@ -248,7 +248,9 @@ const ProductDetailSlider = ({
               )}
             </div>
 
-            <div className="btn active enquire-btn-for-mobile">Enquire now</div>
+            <div className="btn active enquire-btn-for-mobile hidden">
+              Enquire now
+            </div>
 
             {/* <div dangerouslySetInnerHTML={{ __html: sizeDetails || "" }} />
             <div
