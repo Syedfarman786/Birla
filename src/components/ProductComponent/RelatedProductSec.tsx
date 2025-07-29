@@ -65,7 +65,7 @@ const RelatedProductSec = ({ relatedProduct }: RelatedProductDetail) => {
   const settings = {
     slidesToShow: 3,
     slidestoScroll: 1,
-    autoplay: true,
+    autoplay: false,
     autoplaySpeed: 2500,
     infinite: true,
     arrows: true,

@@ -369,7 +369,7 @@ const ProductDetailPageProfileSec = ({
                             (item: any, index) => {
                               return (
                                 <div
-                                  className="product-detail-solution-card"
+                                  className="product-detail-solution-card bgNone"
                                   key={index}
                                 >
                                   <div className="our-solution-card">
