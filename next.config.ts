@@ -31,11 +31,25 @@ const imgSrcDomains = imageDomains.join(" ");
 
 const ContentSecurityPolicy = [
   "default-src 'self';",
-  `connect-src 'self' ${getApiOrigin()} https://fonts.googleapis.com https://fonts.gstatic.com;`,
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval';",
+
+  // UPDATED: Added domains for Google Ads and DoubleClick data transmission
+  `connect-src 'self' ${getApiOrigin()} https://*.google-analytics.com https://*.analytics.google.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://fonts.gstatic.com;`,
+
+  // UPDATED: Added domains for Ads, GTM, GA, and other Google scripts
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.google.com https://*.gstatic.com;",
+
+  // UPDATED: Added Google Fonts domain
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;",
-  `img-src 'self' data: ${imgSrcDomains};`,
+
+  // UPDATED: Added domains for tracking pixels from Ads, GA, etc.
+  `img-src 'self' data: ${imgSrcDomains} https://*.google-analytics.com https://*.doubleclick.net https://*.google.com https://www.googletagmanager.com;`,
+
+  // UPDATED: Broadened gstatic for fonts and other assets
   "font-src 'self' https://fonts.gstatic.com;",
+
+  // UPDATED: Added DoubleClick for Ads conversion iframes
+  "frame-src https://www.googletagmanager.com https://*.doubleclick.net;",
+
   "object-src 'none';",
   "base-uri 'self';",
   "form-action 'self';",
