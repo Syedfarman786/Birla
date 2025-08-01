@@ -220,7 +220,6 @@ interface IPropsHeader {
 const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   const [state, setState] = useState({
     showHeader: false,
-    isSticky: false,
     showSubCategory: false,
     showMobielSubCategory: false,
     showMobileCategory: false,
@@ -228,21 +227,22 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
     selectedSubCategory: null as SubHeader | null,
     selectedMobileSubCategory: null as SubHeader | null,
   });
+  const [isSticky, setIsSticky] = useState(false);
 
   const pathname = usePathname();
 
   // Memoized scroll handler
-  const handleScroll = useCallback(() => {
-    setState((prev) => ({
-      ...prev,
-      isSticky: window.scrollY > 100,
-    }));
-  }, []);
+  // const handleScroll = useCallback(() => {
+  //   setState((prev) => ({
+  //     ...prev,
+  //     isSticky: window.scrollY > 100,
+  //   }));
+  // }, []);
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+  // useEffect(() => {
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, [handleScroll]);
 
   // State updaters
   const toggleHeader = useCallback(() => {
@@ -314,10 +314,23 @@ const Header = memo(({ websiteLogo, websiteLogo2, header }: IPropsHeader) => {
   );
   const hasChildren = header?.some((menu) => menu.children?.length > 0);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      setIsSticky(scrollTop > 100); // Add sticky class when scroll > 0
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <header
       id="stickyHeader"
-      className={`${state.isSticky ? "stickyHead" : ""} shadow-lg`}
+      className={`${isSticky ? "stickyHead" : ""} shadow-lg`}
     >
       <div className="container_">
         {/* Desktop Header */}
