@@ -63,3 +63,8 @@
 .blog-detail-content h4 {
     margin-top: 1rem;
 }
+
+.blog-detail-content ul li {
+    list-style: disc;
+    margin-left: 18px;
+}

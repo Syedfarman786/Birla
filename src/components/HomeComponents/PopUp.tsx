@@ -4,7 +4,6 @@ import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { usePathname } from "next/navigation";
-import path from "path";
 
 interface PopupProps {
   settingsData: any;
@@ -265,7 +264,7 @@ const PopUp: React.FC<PopupProps> = ({ settingsData }) => {
                     {...register("enquiry")}
                   />
 
-                  <input type="hidden" value={"Home"} {...register("source")} />
+                  <input type="hidden" value={pathname} {...register("source")} />
 
                   <button
                     type="submit"
