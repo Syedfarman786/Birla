@@ -208,7 +208,9 @@ const ProductCard = ({
                               className="main-btn hover:bg-[--red-color] hover:!text-white"
                               href={linkHref}
                             >
-                              View Details
+                              {item?.externalLink
+                                ? `Explore More`
+                                : `View Details`}
                             </Link>
                           </div>
                         </div>
@@ -285,7 +287,9 @@ const ProductCard = ({
                             href={`${productData.slug}/${productData?.productAndCategory[0]?.slug}`}
                             className="main-btn hover:bg-[--red-color] hover:!text-white"
                           >
-                            View Details
+                            {productData?.productAndCategory[0]?.externalLink
+                              ? `Explore More`
+                              : `View Details`}
                           </Link>
                         )}
 
@@ -371,9 +375,9 @@ const ProductCard = ({
                     className={`flex justify-center flex-wrap gap-4 subcategory`}
                   >
                     {productData?.productAndCategory.map((item, index) => {
-                      {
-                        console.log(item?.externalLink, "externalLink");
-                      }
+                      // {
+                      //   console.log(item?.externalLink, "externalLink");
+                      // }
                       // Determine the href based on template
                       // const getLinkHref = () => {
                       //   if (item.template === "product") return `/${item.slug}`;
@@ -446,7 +450,9 @@ const ProductCard = ({
                                     : "_self"
                                 }
                               >
-                                View Details
+                                {item?.externalLink
+                                  ? `Explore More`
+                                  : `View Details`}
                               </Link>
                             </div>
                           </div>
