@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import React from "react";
 
 interface IPropsLifeBanner {
@@ -10,6 +11,8 @@ interface IPropsLifeBanner {
 }
 
 const AboutBanner = ({heading,description,desktopImg,mobileImg,status} : IPropsLifeBanner) => {
+  const pathName = usePathname();
+  const isBlogDetailPage = pathName.startsWith("/blog/") && pathName !== "/blog";
   if(!status){
     return null;
   }
@@ -28,8 +31,8 @@ const AboutBanner = ({heading,description,desktopImg,mobileImg,status} : IPropsL
             className="about-us-mobile-banner xs:block xs:h-full xs:w-full md:hidden lg:hidden"
           />
           <div className="banner-slide-content">
-            <h1 className="w-full text-center">{heading}</h1>
-            <p className="text-white text-[24px] lg:mx-[10%] text-center" dangerouslySetInnerHTML={{__html : description || ""}} />
+            <h1 className={`w-full text-center ${isBlogDetailPage && "xs:!text-[26px]"}`}>{heading}</h1>
+            <p className={`text-white text-[24px] lg:mx-[10%] text-center ${isBlogDetailPage && "xs:!text-[16px]"}`} dangerouslySetInnerHTML={{__html : description || ""}} />
           </div>
         </div>
       </div>
